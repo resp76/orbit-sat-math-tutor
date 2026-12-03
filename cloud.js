@@ -10,7 +10,7 @@ const Cloud = (() => {
   const enabled = configured && Boolean(window.supabase?.createClient);
   const client = enabled
     ? window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'orbitSatMathAuth' }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'orbitSatMathAuth' }
     })
     : null;
   const QUEUE_KEY = 'orbitSatMathSyncQueue';
@@ -101,7 +101,7 @@ const Cloud = (() => {
     signedIn: () => Boolean(session),
     lastSyncedAt: () => lastSyncedAt,
     pendingCount: () => Object.keys(readQueue()).length,
-    sendCode: email => client.auth.signInWithOtp({ email, options: { shouldCreateUser: true } }),
+    sendCode: email => client.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } }),
     verifyCode: (email, token) => client.auth.verifyOtp({ email, token, type: 'email' }),
     signOut: () => client.auth.signOut()
   };
