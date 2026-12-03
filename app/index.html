@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Scoreleap is an adaptive SAT Math, private study coach designed to help learners grow from a 540 toward a 680.">
+  <title>Scoreleap · SAT Math</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="cloud.js" defer></script>
+  <script src="questions-extra.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to study content</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" type="button" data-route="home" aria-label="Scoreleap SAT Math home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33 C 11 9, 27 5, 33 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="33" cy="13" r="4.5" fill="currentColor"/></svg>
+        <strong>Scoreleap</strong>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button class="nav-button active" type="button" data-route="home">Today</button>
+        <button class="nav-button" type="button" data-route="practice">Practice</button>
+        <button class="nav-button" type="button" data-route="review">Review</button>
+        <button class="nav-button" type="button" data-route="progress">Progress</button>
+      </nav>
+
+      <button class="profile-button" id="profile-button" type="button" aria-label="Open learner settings" aria-expanded="false" aria-controls="profile-panel">
+        <span id="profile-initial">S</span>
+      </button>
+    </header>
+
+    <aside class="profile-panel" id="profile-panel" hidden>
+      <div class="panel-heading"><h2>Learner settings</h2><button class="close-button" type="button" data-close-profile aria-label="Close settings">×</button></div>
+      <label for="learner-name-setting">First name</label>
+      <input id="learner-name-setting" maxlength="24" autocomplete="given-name">
+      <label for="test-date-setting">SAT date</label>
+      <input id="test-date-setting" type="date">
+      <div class="setting-grid">
+        <label>Starting score<input id="start-score-setting" type="number" min="200" max="800" step="10"></label>
+        <label>Goal score<input id="goal-score-setting" type="number" min="200" max="800" step="10"></label>
+      </div>
+      <label for="pin-setting">New PIN <small>Optional, 4–8 digits. Leave blank to keep the current one.</small></label>
+      <input id="pin-setting" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" autocomplete="new-password">
+      <button class="primary-button full" type="button" id="save-settings">Save changes</button>
+      <button class="text-button full" type="button" id="switch-learner">Switch learner</button>
+      <button class="text-button full" type="button" data-open-account hidden>Account and sync</button>
+      <p class="account-status" id="account-status"></p>
+      <button class="text-button full" type="button" data-open-pass hidden id="profile-pass-button">Season Pass</button>
+      <button class="danger-link" type="button" id="reset-data">Delete this learner</button>
+      <p class="privacy-note" id="profile-privacy-note">Each learner’s progress is stored only on this device. Scoreleap does not collect or sell learner data.</p>
+    </aside>
+
+    <main id="main-content" tabindex="-1">
+      <section class="view active" id="view-home" aria-labelledby="home-title">
+        <div class="welcome-row">
+          <div>
+            <h1 id="home-title">Let’s build your next 140 points.</h1>
+            <p class="page-lede" id="home-lede">Short, focused practice based on what you need most.</p>
+          </div>
+          <div class="goal-chip" aria-label="SAT Math score goal"><span id="goal-current">540</span><i aria-hidden="true">→</i><strong id="goal-target">680</strong></div>
+        </div>
+        <button class="review-due-chip" id="review-due-chip" type="button" data-review-due hidden></button>
+
+        <div class="dashboard-grid">
+          <section class="mission-card" aria-labelledby="mission-title">
+            <svg class="mission-arc" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M330 470 C 370 210, 470 60, 596 46" pathLength="1"/><circle cx="600" cy="46" r="15"/></svg>
+            <h2 id="mission-title">Find your starting point</h2>
+            <p id="mission-copy">Take a 10-question diagnostic so Scoreleap can build a study path around your strengths and gaps.</p>
+            <button class="white-button" type="button" id="mission-button">Start diagnostic <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="score-card" aria-labelledby="score-title">
+            <div class="card-heading"><h2 id="score-title">Your reported score</h2><span class="trend-badge" id="trend-badge">Baseline</span></div>
+            <div class="score-visual">
+              <div class="score-ring" id="score-ring"><span id="estimated-score">540</span><small>reported</small></div>
+              <div class="score-copy"><strong id="points-to-go">140 points to go</strong><p id="score-message">Complete the diagnostic to calibrate your plan.</p></div>
+            </div>
+            <div class="score-track" aria-hidden="true"><i id="score-track-fill"></i></div>
+            <div class="track-labels"><span id="track-start">540 start</span><span id="track-goal">680 goal</span></div>
+          </section>
+        </div>
+
+        <section class="section-block" aria-labelledby="plan-title">
+          <div class="section-heading"><h2 id="plan-title">Today’s focus</h2><button class="text-button" type="button" data-route="practice">All practice →</button></div>
+          <div class="focus-grid" id="focus-grid"></div>
+        </section>
+
+        <div class="streak-strip" role="region" aria-label="Weekly study activity">
+          <div><p><strong id="streak-count">Start your streak</strong><small>Consistency beats cramming</small></p></div>
+          <div class="week-dots" id="week-dots"></div>
+          <p class="weekly-stat"><strong id="weekly-minutes">0</strong><small>minutes this week</small></p>
+        </div>
+      </section>
+
+      <section class="view" id="view-practice" aria-labelledby="practice-title">
+        <div class="page-heading">
+          <div><h1 id="practice-title">Practice with purpose.</h1><p class="page-lede">Scoreleap chooses questions from the skills that will move your score most.</p></div>
+          <button class="secondary-button" type="button" id="open-diagnostic">Retake diagnostic</button>
+        </div>
+
+        <div class="practice-layout">
+          <aside class="practice-controls" aria-label="Practice settings">
+            <h2>Build a session</h2>
+            <fieldset><legend>Question mix</legend>
+              <label class="radio-card"><input type="radio" name="practice-mode" value="adaptive" checked><span><strong>Smart mix</strong><small>Targets weaker skills</small></span></label>
+              <label class="radio-card"><input type="radio" name="practice-mode" value="mixed"><span><strong>Mixed review</strong><small>All four domains</small></span></label>
+              <label class="radio-card"><input type="radio" name="practice-mode" value="mistakes"><span><strong>Retry mistakes</strong><small>Questions you missed</small></span></label>
+              <label class="radio-card"><input type="radio" name="practice-mode" value="due"><span><strong>Spaced review</strong><small>Missed questions due today</small></span></label>
+            </fieldset>
+            <label for="domain-select">Focus domain</label>
+            <select id="domain-select"><option value="all">All domains</option><option value="algebra">Algebra</option><option value="advanced">Advanced Math</option><option value="data">Problem-Solving & Data</option><option value="geometry">Geometry & Trigonometry</option></select>
+            <label for="difficulty-select">Difficulty</label>
+            <select id="difficulty-select"><option value="all">All levels</option><option value="foundation">Build foundations</option><option value="medium">Build confidence</option><option value="advanced">Challenge yourself</option></select>
+            <label class="timer-toggle"><input type="checkbox" id="timer-toggle"><span><strong>Test-day timer</strong><small>About 95 seconds per question</small></span></label>
+            <button class="primary-button full" type="button" id="new-question">Start practice</button>
+            <button class="secondary-button full" type="button" data-route="test">Timed practice: module or full section</button>
+          </aside>
+
+          <article class="question-card" id="question-card" aria-live="polite">
+            <div class="empty-practice">
+              <h2>Ready when you are</h2>
+              <p>Choose a session style, then start with one question at a time.</p>
+              <button class="primary-button" type="button" data-start-practice>Start smart practice</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-test" aria-labelledby="test-title">
+        <div id="test-content"></div>
+      </section>
+
+      <section class="view" id="view-review" aria-labelledby="review-title">
+        <div class="page-heading"><div><h1 id="review-title">Turn misses into points.</h1><p class="page-lede">Every incorrect answer becomes a short lesson you can retry.</p></div></div>
+        <div class="review-summary" id="review-summary"></div>
+        <div class="review-due-panel" id="review-due-panel"></div>
+        <div class="mistake-list" id="mistake-list"></div>
+      </section>
+
+      <section class="view" id="view-progress" aria-labelledby="progress-title">
+        <div class="page-heading"><div><h1 id="progress-title">Progress you can understand.</h1><p class="page-lede">Watch accuracy, pacing, and mastery—not just time spent.</p></div><button class="secondary-button" type="button" id="print-progress">Print summary</button></div>
+        <div class="metrics-grid" id="metrics-grid"></div>
+        <section class="progress-panel"><div class="section-heading"><h2>Skill mastery across the four domains</h2></div><div class="domain-progress-list" id="domain-progress-list"></div></section>
+        <section class="progress-panel"><div class="section-heading"><h2>Study history</h2></div><div class="history-list" id="history-list"></div></section>
+        <section class="progress-panel"><div class="section-heading"><h2>Free study resources</h2></div><p class="page-lede">Free resources for each domain, for when you want a full lesson on a topic.</p><div class="resource-list" id="resource-list"></div></section>
+        <aside class="checkpoint-card"><div><h2>Use Bluebook every two weeks</h2><p>Scoreleap is for daily coaching. Use an official, scored Bluebook practice test to measure the real score and update the starting score in settings.</p></div><a href="https://satsuite.collegeboard.org/practice/practice-tests/bluebook" target="_blank" rel="noopener noreferrer">Open College Board <span aria-hidden="true">↗</span></a></aside>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-button active" type="button" data-route="home">Today</button>
+      <button class="mobile-nav-button" type="button" data-route="practice">Practice</button>
+      <button class="mobile-nav-button" type="button" data-route="review">Review</button>
+      <button class="mobile-nav-button" type="button" data-route="progress">Progress</button>
+    </nav>
+  </div>
+
+  <dialog class="onboarding" id="onboarding-dialog" aria-labelledby="onboarding-title">
+    <form method="dialog" id="onboarding-form">
+      <div class="onboarding-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33 C 11 9, 27 5, 33 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="33" cy="13" r="4.5" fill="currentColor"/></svg><strong>Scoreleap</strong></div>
+      <div class="onboarding-step active" data-onboarding-step="1">
+        <h1 id="onboarding-title">Let’s make 680 feel possible.</h1>
+        <p>We’ll build a private, focused plan from where you are now to where you want to go.</p>
+        <label for="learner-name">What should we call you?</label>
+        <input id="learner-name" name="learnerName" maxlength="24" placeholder="First name" autocomplete="given-name" required>
+        <label for="learner-pin">PIN <small>Optional, 4–8 digits, keeps other learners on this device out of your profile</small></label>
+        <input id="learner-pin" name="learnerPin" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" autocomplete="new-password">
+        <button class="primary-button full" type="button" data-next-onboarding>Continue</button>
+        <button class="text-button full" type="button" data-open-account hidden>Already have an account? Sign in</button>
+      </div>
+      <div class="onboarding-step" data-onboarding-step="2">
+        <h1>What are we working toward?</h1>
+        <div class="score-inputs"><label>Latest Math score<input id="starting-score" name="startingScore" type="number" value="540" min="200" max="800" step="10" required></label><span aria-hidden="true">→</span><label>Goal Math score<input id="target-score" name="targetScore" type="number" value="680" min="200" max="800" step="10" required></label></div>
+        <label for="test-date">When is the test? <small>Optional</small></label>
+        <input id="test-date" name="testDate" type="date">
+        <div class="onboarding-actions"><button class="text-button" type="button" data-prev-onboarding>Back</button><button class="primary-button" type="submit">Build my study plan</button></div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="onboarding" id="login-dialog" aria-labelledby="login-title">
+    <div class="onboarding-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33 C 11 9, 27 5, 33 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="33" cy="13" r="4.5" fill="currentColor"/></svg><strong>Scoreleap</strong></div>
+    <h1 id="login-title">Who’s studying today?</h1>
+    <div class="learner-list" id="learner-list"></div>
+    <form id="pin-form" hidden>
+      <label for="pin-input">PIN for <span id="pin-name"></span></label>
+      <input id="pin-input" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" autocomplete="current-password" required>
+      <div class="onboarding-actions"><button class="text-button" type="button" id="pin-cancel">Back</button><button class="primary-button" type="submit">Log in</button></div>
+    </form>
+    <button class="primary-button full" type="button" id="add-learner">Add a new learner</button>
+    <button class="text-button full" type="button" data-open-account hidden>Sign in to load your account</button>
+  </dialog>
+
+  <dialog class="onboarding account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <div class="panel-heading"><h2 id="account-title">Account and sync</h2><button class="close-button" type="button" data-close-account aria-label="Close">×</button></div>
+    <div id="account-signed-out">
+      <p class="pass-reason" id="account-checkout-note" hidden>Sign in first, so the Season Pass is saved to your account. We’ll take you straight to checkout after.</p>
+      <p>Sign in with your email to keep progress safe and pick it up on any phone, tablet, or computer. Learners on this device are saved to the account.</p>
+      <form id="account-email-form">
+        <label for="account-email">Email</label>
+        <input id="account-email" type="email" autocomplete="email" required>
+        <button class="primary-button full" type="submit">Email me a sign-in code</button>
+      </form>
+      <form id="account-code-form" hidden>
+        <p>We emailed <strong id="account-code-email"></strong>. Type the code from the email below, or open the email's link on this device.</p>
+        <label for="account-code">Code</label>
+        <input id="account-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6,10}" maxlength="10" required>
+        <button class="primary-button full" type="submit">Sign in</button>
+        <button class="text-button full" type="button" id="account-change-email">Use a different email</button>
+      </form>
+    </div>
+    <div id="account-signed-in" hidden>
+      <p>Signed in as <strong id="account-email-label"></strong>.</p>
+      <p class="account-status" id="account-sync-status"></p>
+      <p class="account-status" id="account-pass-status" hidden></p>
+      <button class="text-button full" type="button" id="account-sign-out">Sign out on this device</button>
+    </div>
+  </dialog>
+
+  <dialog class="onboarding pass-dialog" id="pass-dialog" aria-labelledby="pass-title">
+    <div class="panel-heading"><h2 id="pass-title">Season Pass</h2><button class="close-button" type="button" data-close-pass aria-label="Close">×</button></div>
+    <p class="pass-reason" id="pass-reason"></p>
+    <div id="pass-offer">
+      <p class="pass-price"><strong>$29</strong> one time · 3 months · no subscription</p>
+      <ul class="pass-features">
+        <li>Unlimited practice, aimed at the topics the diagnostic found weakest</li>
+        <li>Timed practice modules and full math sections, scored like the real test</li>
+        <li>Mistake review that brings back missed questions until they stick</li>
+        <li>Covers every learner on your account, on any device</li>
+      </ul>
+      <p class="pass-note">Free accounts keep the diagnostic, progress tracking and <span id="pass-free-limit">10</span> practice questions a day.</p>
+      <p class="pass-note">Not happy? Full refund within 14 days. <a href="../terms.html#refunds" target="_blank" rel="noopener">Terms</a> · <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+      <p class="account-status" id="pass-signin-note" hidden>First, sign in with the email you want the pass on. Then come back here to pay.</p>
+      <button class="primary-button full" type="button" id="pass-buy">Get the Season Pass · $29</button>
+    </div>
+    <div id="pass-active" hidden>
+      <p>Your Season Pass is active until <strong id="pass-until"></strong>. Everything in Scoreleap is unlocked for every learner on this account.</p>
+      <button class="primary-button full" type="button" id="pass-extend">Add 3 more months · $15</button>
+    </div>
+    <button class="text-button full" type="button" id="pass-refresh">Already paid? Check again</button>
+  </dialog>
+
+  <dialog class="diagnostic-dialog" id="diagnostic-dialog" aria-labelledby="diagnostic-title">
+    <div class="diagnostic-shell" id="diagnostic-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
