@@ -2,6 +2,10 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-03 — Checkout continues after sign-in
+
+- Tapping "Get the Season Pass" while signed out now opens sign-in with a note, and goes straight to checkout once the code (or email link) signs you in. No second tap needed.
+
 ## 2026-12-03 — Real payments
 
 - `config.js` now uses the live Stripe payment links ($29 Season Pass, $15 extension, tax included).
