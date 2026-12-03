@@ -72,6 +72,14 @@ const Cloud = (() => {
     }
   }
 
+  // The account's Season Pass end date (ISO string) or null. Returns undefined when it couldn't be checked.
+  async function pass() {
+    if (!session) return null;
+    const { data, error } = await client.from('passes').select('pass_until').maybeSingle();
+    if (error) { console.warn('Scoreleap could not check the Season Pass.', error); return undefined; }
+    return data?.pass_until || null;
+  }
+
   async function pull() {
     if (!session) return [];
     const { data, error } = await client.from(TABLE).select('id, name, pin_hash, state, deleted, updated_at');
@@ -110,6 +118,8 @@ const Cloud = (() => {
     queue,
     flush,
     pull,
+    pass,
+    userId: () => session?.user?.id || null,
     email: () => session?.user?.email || null,
     signedIn: () => Boolean(session),
     lastSyncedAt: () => lastSyncedAt,

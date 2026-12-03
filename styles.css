@@ -80,6 +80,18 @@ input:focus, select:focus { border-color: var(--ink); outline: none; }
 #account-dialog { width: min(460px, calc(100vw - 28px)); padding: clamp(22px, 5vw, 36px); }
 #account-dialog form { padding: 0; }
 .account-dialog .account-status { text-align: left; margin-top: 0; }
+#pass-dialog { width: min(480px, calc(100vw - 28px)); padding: clamp(22px, 5vw, 36px); }
+#pass-dialog > p, #pass-dialog div > p { line-height: 1.5; }
+.pass-reason { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface); font-weight: 600; }
+.pass-reason[hidden] { display: none; }
+.pass-price { margin: 0 0 10px; color: var(--muted); }
+.pass-price strong { color: var(--ink); font-size: 2rem; margin-right: 4px; }
+.pass-features { margin: 0 0 14px; padding-left: 20px; line-height: 1.5; }
+.pass-features li + li { margin-top: 6px; }
+.pass-note { color: var(--muted); font-size: var(--t-small); }
+#pass-dialog .account-status { margin-top: 12px; }
+.practice-locked { text-align: center; padding: 12px 0; }
+.practice-locked p { color: var(--muted); line-height: 1.5; }
 .privacy-note { margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface); color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
 
 main { width: min(var(--content), calc(100% - 48px)); margin: 0 auto; padding: 48px 0 120px; }
