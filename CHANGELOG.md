@@ -2,6 +2,13 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-03 — Landing page and scoreleap.app
+
+- New landing page for parents at `/`: how it works, why not just Khan Academy or Bluebook, pricing, FAQ.
+- Privacy policy (`privacy.html`) and terms with the 14-day refund policy (`terms.html`), linked from the Season Pass dialog.
+- The app moved to `/app/` (files under `app/`); the service worker cache is now `orbit-tutor-v6-scoreleap-app`.
+- `CNAME` serves the site at https://scoreleap.app.
+
 ## 2026-12-03 — Checkout continues after sign-in
 
 - Tapping "Get the Season Pass" while signed out now opens sign-in with a note, and goes straight to checkout once the code (or email link) signs you in. No second tap needed.

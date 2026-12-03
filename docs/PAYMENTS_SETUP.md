@@ -33,13 +33,13 @@ Use the test card `4242 4242 4242 4242`, any future date, any CVC. After paying 
 ## Live setup (2026-12-03)
 
 - Business verified in Stripe by the owner. Stripe Tax is on, with **tax included in the price**, so parents pay exactly $29 / $15.
-- Live links: Season Pass https://buy.stripe.com/9B614n7NVcrV1DV4xv3cc00, extension https://buy.stripe.com/dRmaEX1px1Nh5Ub5Bz3cc01. Both redirect to the GitHub Pages app with `?pass=thanks`. Change the redirect to `https://scoreleap.app/?pass=thanks` when the site moves.
+- Live links: Season Pass https://buy.stripe.com/9B614n7NVcrV1DV4xv3cc00, extension https://buy.stripe.com/dRmaEX1px1Nh5Ub5Bz3cc01. Both redirect to the GitHub Pages app with `?pass=thanks`. Change the redirect to `https://scoreleap.app/app/?pass=thanks` when the site moves.
 - Live webhook destination `scoreleap-season-pass-live` → the same Edge Function. `STRIPE_WEBHOOK_SECRET` in Supabase holds the **live** signing secret, so test-mode webhooks now fail the signature check. Swap the secret back if you need to test again.
 
 ## Going live (checklist)
 
 1. In Stripe, **Verify your business** (bank account, identity, tax details). Only the owner should enter these.
-2. Recreate the two products and payment links in live mode (Stripe can copy test products to live), with the redirect pointing at `https://scoreleap.app/?pass=thanks`.
+2. Recreate the two products and payment links in live mode (Stripe can copy test products to live), with the redirect pointing at `https://scoreleap.app/app/?pass=thanks`.
 3. Create the same webhook destination in live mode and replace `STRIPE_WEBHOOK_SECRET` in Supabase with the live signing secret.
 4. Put the live payment links in `config.js`.
 5. Raise Supabase's auth email rate limit (Authentication → Rate Limits) before marketing.

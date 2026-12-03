@@ -10,7 +10,14 @@ From the project root:
 python3 -m http.server 4173
 ```
 
-Open `http://localhost:4173/`.
+Open `http://localhost:4173/` for the landing page and `http://localhost:4173/app/` for the app.
+
+## Site layout
+
+- `/` (`index.html`, `site.css`): the landing page for parents.
+- `/privacy.html` and `/terms.html`: privacy policy, terms and the 14-day refund policy.
+- `/app/`: the study app and PWA (service worker scope `/app/`).
+- `CNAME`: serves the site at https://scoreleap.app.
 
 On iPhone or iPad, use Safari’s **Share → Add to Home Screen**. On Android, use the browser’s **Install app** action. The service worker makes the core experience available offline after its first successful load.
 
@@ -18,7 +25,7 @@ On iPhone or iPad, use Safari’s **Share → Add to Home Screen**. On Android, 
 
 In repository Settings → Pages, choose **Deploy from a branch**, select **main** and **/ (root)**, then save.
 
-After deployment, the app address is https://resp76.github.io/orbit-sat-math-tutor/.
+The site is served at https://scoreleap.app (custom domain, `CNAME`), with the app at https://scoreleap.app/app/. DNS is on Cloudflare: the apex `A`/`AAAA` records point at GitHub Pages and are set to **DNS only** (grey cloud) so GitHub can issue the HTTPS certificate.
 
 ## Repository scope
 
@@ -33,7 +40,7 @@ Learner data remains in browser local storage, not in this repository. Optional 
 - Smart practice prioritizes the learner’s weaker domains.
 - Hints precede explanations, and missed questions enter a retry journal.
 - Multiple learners can share a device. Each has a separate profile with an optional PIN. Progress, goals, and study history are stored only in local browser/app storage, per learner.
-- 746 questions: the originals in `app.js` plus 580 generated ones in `questions-extra.js`, 120 of them grid-in (`node tools/generate-questions.mjs` rebuilds them).
+- 746 questions: the originals in `app.js` plus 580 generated ones in `app/questions-extra.js`, 120 of them grid-in (`node tools/generate-questions.mjs` rebuilds them).
 - Grid-in answers follow the digital SAT answer-box rules (fractions or decimals, 5 characters, repeating decimals fill the box).
 - Missed questions return on a spaced-review schedule of 1, 3, 7, and 21 days.
 - Generated questions explain why each wrong answer is tempting and name the rule behind the answer. 76 geometry questions include diagrams.
