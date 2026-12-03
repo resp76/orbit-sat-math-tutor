@@ -1,5 +1,5 @@
-const CACHE = 'orbit-tutor-v1-gridin';
-const ASSETS = ['./', './index.html', './styles.css', './questions-extra.js', './app.js', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'orbit-tutor-v2-cloud';
+const ASSETS = ['./', './index.html', './styles.css', './config.js', './cloud.js', './questions-extra.js', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
@@ -13,6 +13,8 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  // Account data and sign-in always go to the network, never the cache.
+  if (new URL(event.request.url).hostname.endsWith('.supabase.co')) return;
   event.respondWith(fetch(event.request).then(response => {
     const copy = response.clone();
     caches.open(CACHE).then(cache => cache.put(event.request, copy));

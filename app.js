@@ -2295,7 +2295,9 @@ let toastTimeout = null;
 
 function saveState() {
   if (!currentUserId) return;
+  state.updatedAt = new Date().toISOString();
   localStorage.setItem(stateKey(currentUserId), JSON.stringify(state));
+  Cloud.queue(currentUserId);
 }
 
 function clamp(value, min, max) {
@@ -2839,6 +2841,7 @@ function handleClick(event) {
   if (event.target.closest('#profile-button')) {
     const panel = document.querySelector('#profile-panel');
     panel.hidden = !panel.hidden;
+    renderAccount();
     event.target.closest('#profile-button').setAttribute('aria-expanded', String(!panel.hidden));
     return;
   }
@@ -2851,6 +2854,7 @@ function handleClick(event) {
   if (event.target.closest('#reset-data')) {
     if (!confirm(`Delete ${state.profile?.name || 'this learner'} and all of their study history from this device?`)) return;
     localStorage.removeItem(stateKey(currentUserId));
+    Cloud.queue(currentUserId, 'delete');
     users = users.filter(user => user.id !== currentUserId);
     saveUsers();
     sessionStorage.removeItem(SESSION_KEY);
@@ -2870,6 +2874,10 @@ function handleClick(event) {
     return;
   }
   if (event.target.closest('#pin-cancel')) return renderLogin();
+  if (event.target.closest('[data-open-account]')) return openAccount();
+  if (event.target.closest('[data-close-account]')) { document.querySelector('#account-dialog').close(); return; }
+  if (event.target.closest('#account-change-email')) return openAccount();
+  if (event.target.closest('#account-sign-out')) { Cloud.signOut().finally(renderAccount); showToast('Signed out. Progress on this device stays here.'); return; }
   if (event.target.closest('#mission-button')) return state.diagnostic.completed ? (routeTo('practice'), chooseQuestion()) : openDiagnostic();
   if (event.target.closest('#open-diagnostic')) return openDiagnostic();
   if (event.target.closest('#begin-diagnostic')) { diagnosticIndex = 0; renderDiagnostic(); return; }
@@ -3374,6 +3382,122 @@ async function submitPin() {
   enterApp();
 }
 
+// ---- Accounts and cloud sync (see cloud.js) ----
+
+function readLearnerState(id) {
+  try { return JSON.parse(localStorage.getItem(stateKey(id))); } catch { return null; }
+}
+
+function learnerRecord(id) {
+  const user = users.find(item => item.id === id);
+  const saved = readLearnerState(id);
+  if (!user || !saved) return null;
+  return { id, name: user.name, pin_hash: user.pinHash, state: saved, updated_at: saved.updatedAt || new Date(0).toISOString() };
+}
+
+// Merges the account's learners with this device's: for each learner the newer copy wins.
+async function syncFromCloud() {
+  const rows = await Cloud.pull();
+  if (!rows) return;
+  const remoteIds = new Set(rows.map(row => row.id));
+  let currentChanged = false;
+  let currentDeleted = false;
+  rows.forEach(row => {
+    const localTime = Date.parse(readLearnerState(row.id)?.updatedAt || 0) || 0;
+    const remoteTime = Date.parse(row.updated_at) || 0;
+    const local = users.find(user => user.id === row.id);
+    if (row.deleted) {
+      if (local && remoteTime >= localTime) {
+        localStorage.removeItem(stateKey(row.id));
+        users = users.filter(user => user.id !== row.id);
+        if (row.id === currentUserId) currentDeleted = true;
+      }
+      return;
+    }
+    if (!local || remoteTime > localTime) {
+      localStorage.setItem(stateKey(row.id), JSON.stringify({ ...row.state, updatedAt: row.updated_at }));
+      if (local) Object.assign(local, { name: row.name, pinHash: row.pin_hash });
+      else users.push({ id: row.id, name: row.name, pinHash: row.pin_hash });
+      if (row.id === currentUserId) currentChanged = true;
+    } else if (localTime > remoteTime) {
+      Cloud.queue(row.id);
+    }
+  });
+  users.filter(user => !remoteIds.has(user.id)).forEach(user => Cloud.queue(user.id));
+  saveUsers();
+  Cloud.flush();
+  renderAccount();
+  if (currentDeleted) {
+    sessionStorage.removeItem(SESSION_KEY);
+    location.reload();
+    return;
+  }
+  if (currentChanged) {
+    state = loadState();
+    populateSettings();
+    renderHome();
+    renderReview();
+    renderProgress();
+  }
+  if (!currentUserId && users.length) {
+    const onboarding = document.querySelector('#onboarding-dialog');
+    if (onboarding.open) onboarding.close();
+    openLogin();
+  }
+}
+
+function renderAccount() {
+  document.querySelectorAll('[data-open-account]').forEach(button => { button.hidden = !Cloud.enabled; });
+  if (!Cloud.enabled) return;
+  const signedIn = Cloud.signedIn();
+  const synced = Cloud.lastSyncedAt();
+  const pending = Cloud.pendingCount();
+  const status = !signedIn ? 'Not signed in. Progress is saved only on this device.'
+    : pending ? (navigator.onLine ? 'Saving your latest progress…' : 'Offline. Progress will sync when you reconnect.')
+      : synced ? `All progress saved to your account (last synced ${synced.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}).`
+        : 'Signed in. Syncing…';
+  document.querySelector('#account-status').textContent = status;
+  document.querySelector('#account-sync-status').textContent = status;
+  document.querySelector('#account-signed-out').hidden = signedIn;
+  document.querySelector('#account-signed-in').hidden = !signedIn;
+  document.querySelector('#account-email-label').textContent = Cloud.email() || '';
+  document.querySelector('#profile-privacy-note').textContent = signedIn
+    ? 'Progress is saved on this device and to your account, so it is there on any device you sign in on. Scores and history are never sold or shared.'
+    : 'Each learner’s progress is stored only on this device. Sign in to keep it safe and use it on other devices. Orbit does not collect or sell learner data.';
+}
+
+function openAccount() {
+  document.querySelector('#account-email-form').hidden = false;
+  document.querySelector('#account-code-form').hidden = true;
+  renderAccount();
+  document.querySelector('#account-dialog').showModal();
+}
+
+let accountEmail = '';
+
+async function sendAccountCode() {
+  const email = document.querySelector('#account-email').value.trim();
+  const button = document.querySelector('#account-email-form [type="submit"]');
+  button.disabled = true;
+  const { error } = await Cloud.sendCode(email).catch(failure => ({ error: failure }));
+  button.disabled = false;
+  if (error) { showToast(navigator.onLine ? 'Couldn’t send the code. Try again in a minute.' : 'You’re offline. Connect to sign in.'); return; }
+  accountEmail = email;
+  document.querySelector('#account-code-email').textContent = email;
+  document.querySelector('#account-email-form').hidden = true;
+  document.querySelector('#account-code-form').hidden = false;
+  document.querySelector('#account-code').value = '';
+  document.querySelector('#account-code').focus();
+}
+
+async function verifyAccountCode() {
+  const token = document.querySelector('#account-code').value.trim();
+  const { error } = await Cloud.verifyCode(accountEmail, token).catch(failure => ({ error: failure }));
+  if (error) { showToast('That code didn’t work. Check it or send a new one.'); return; }
+  document.querySelector('#account-dialog').close();
+  showToast('Signed in. Your progress is now saved to your account.');
+}
+
 function init() {
   document.addEventListener('click', handleClick);
   document.querySelector('#onboarding-form').addEventListener('submit', event => {
@@ -3412,6 +3536,18 @@ function init() {
     event.preventDefault();
     submitPin();
   });
+  document.querySelector('#account-email-form').addEventListener('submit', event => {
+    event.preventDefault();
+    sendAccountCode();
+  });
+  document.querySelector('#account-code-form').addEventListener('submit', event => {
+    event.preventDefault();
+    verifyAccountCode();
+  });
+  window.addEventListener('online', renderAccount);
+  window.addEventListener('offline', renderAccount);
+  renderAccount();
+  Cloud.init({ recordFor: learnerRecord, onSignedIn: syncFromCloud, onStatus: renderAccount });
   document.querySelector('#login-dialog').addEventListener('cancel', event => event.preventDefault());
   document.querySelector('#onboarding-dialog').addEventListener('cancel', event => {
     if (currentUserId) return;

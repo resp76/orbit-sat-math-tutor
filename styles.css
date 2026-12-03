@@ -84,6 +84,11 @@ input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); 
 .setting-grid label { color: var(--muted); font-size: 12px; font-weight: 800; }
 .setting-grid input { margin-top: 6px; }
 .danger-link { margin: 15px auto 0; display: block; border: 0; background: transparent; color: var(--red); font-size: 12px; text-decoration: underline; cursor: pointer; }
+.account-status { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; text-align: center; }
+.account-status:empty { display: none; }
+#account-dialog { width: min(460px, calc(100vw - 28px)); padding: clamp(22px, 5vw, 36px); }
+#account-dialog form { padding: 0; }
+.account-dialog .account-status { text-align: left; margin-top: 0; }
 .privacy-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; }
 
 main { width: min(var(--content), calc(100% - 44px)); margin: 0 auto; padding: 44px 0 110px; }
