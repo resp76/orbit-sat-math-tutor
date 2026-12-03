@@ -1,4 +1,4 @@
-const CACHE = 'orbit-tutor-v5-flow';
+const CACHE = 'orbit-tutor-v5-checkout';
 const ASSETS = ['./', './index.html', './styles.css', './config.js', './cloud.js', './questions-extra.js', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {

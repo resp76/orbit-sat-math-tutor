@@ -2881,7 +2881,11 @@ function handleClick(event) {
   if (event.target.closest('#pass-buy')) return buyPass(CONFIG.seasonPassUrl);
   if (event.target.closest('#pass-extend')) return buyPass(CONFIG.extendPassUrl);
   if (event.target.closest('#pass-refresh')) return refreshPass(true);
-  if (event.target.closest('[data-close-account]')) { document.querySelector('#account-dialog').close(); return; }
+  if (event.target.closest('[data-close-account]')) {
+    if (!Cloud.signedIn()) localStorage.removeItem(PENDING_PURCHASE_KEY);
+    document.querySelector('#account-dialog').close();
+    return;
+  }
   if (event.target.closest('#account-change-email')) return openAccount();
   if (event.target.closest('#account-sign-out')) { Cloud.signOut().finally(renderAccount); showToast('Signed out. Progress on this device stays here.'); return; }
   if (event.target.closest('#mission-button')) return state.diagnostic.completed ? (routeTo('practice'), chooseQuestion()) : openDiagnostic();
@@ -3477,6 +3481,7 @@ function renderAccount() {
 }
 
 function openAccount() {
+  document.querySelector('#account-checkout-note').hidden = !localStorage.getItem(PENDING_PURCHASE_KEY);
   document.querySelector('#account-email-form').hidden = false;
   document.querySelector('#account-code-form').hidden = true;
   renderAccount();
@@ -3584,12 +3589,31 @@ function openPass(reason = '') {
   if (!dialog.open) dialog.showModal();
 }
 
+// Remembers which pass a signed-out buyer chose, so checkout continues by itself once they sign in
+// (by code in this tab, or by the email link in a new tab). Expires after 30 minutes.
+const PENDING_PURCHASE_KEY = 'orbitSatMathPendingPurchase';
+
+function takePendingPurchase() {
+  let pending = null;
+  try { pending = JSON.parse(localStorage.getItem(PENDING_PURCHASE_KEY)); } catch {}
+  localStorage.removeItem(PENDING_PURCHASE_KEY);
+  return pending && Date.now() - pending.at < 30 * 60 * 1000 ? pending.link : null;
+}
+
+async function continuePendingPurchase() {
+  const link = takePendingPurchase();
+  if (!link) return;
+  if (passActive() && link !== CONFIG.extendPassUrl) { openPass(); showToast('This account already has an active Season Pass.'); return; }
+  showToast('Signed in. Taking you to checkout…');
+  setTimeout(() => buyPass(link), 800);
+}
+
 function buyPass(link) {
   if (!link) return;
   if (!Cloud.signedIn()) {
+    localStorage.setItem(PENDING_PURCHASE_KEY, JSON.stringify({ link, at: Date.now() }));
     document.querySelector('#pass-dialog').close();
     openAccount();
-    showToast('Sign in first, so the Season Pass is saved to your account.');
     return;
   }
   if (!navigator.onLine) { showToast('You’re offline. Connect to buy the Season Pass.'); return; }
@@ -3675,7 +3699,7 @@ function init() {
   renderAccount();
   Cloud.init({
     recordFor: learnerRecord,
-    onSignedIn: () => { syncFromCloud(); refreshPass().then(welcomeBackFromCheckout); },
+    onSignedIn: () => { syncFromCloud(); refreshPass().then(welcomeBackFromCheckout).then(continuePendingPurchase); },
     onStatus: () => { renderAccount(); renderPass(); }
   });
   renderPass();
