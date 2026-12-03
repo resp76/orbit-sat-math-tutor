@@ -3447,9 +3447,12 @@ async function syncFromCloud() {
 }
 
 function renderAccount() {
-  document.querySelectorAll('[data-open-account]').forEach(button => { button.hidden = !Cloud.enabled; });
+  const signedIn = Cloud.enabled && Cloud.signedIn();
+  // The "sign in" prompts on the welcome and learner screens make no sense once signed in.
+  document.querySelectorAll('[data-open-account]').forEach(button => {
+    button.hidden = !Cloud.enabled || (signedIn && Boolean(button.closest('#onboarding-dialog, #login-dialog')));
+  });
   if (!Cloud.enabled) return;
-  const signedIn = Cloud.signedIn();
   const synced = Cloud.lastSyncedAt();
   const pending = Cloud.pendingCount();
   const status = !signedIn ? 'Not signed in. Progress is saved only on this device.'
