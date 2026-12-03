@@ -2483,6 +2483,7 @@ function practicePool() {
 
 function chooseQuestion(preferredId = null) {
   clearInterval(timerInterval);
+  if (!canPractice()) { renderPracticeLocked(); openPass('daily'); return; }
   let pool = practicePool();
   const level = document.querySelector('#difficulty-select')?.value || 'all';
   if (level !== 'all') {
@@ -2875,6 +2876,11 @@ function handleClick(event) {
   }
   if (event.target.closest('#pin-cancel')) return renderLogin();
   if (event.target.closest('[data-open-account]')) return openAccount();
+  if (event.target.closest('[data-open-pass]')) return openPass();
+  if (event.target.closest('[data-close-pass]')) { document.querySelector('#pass-dialog').close(); return; }
+  if (event.target.closest('#pass-buy')) return buyPass(CONFIG.seasonPassUrl);
+  if (event.target.closest('#pass-extend')) return buyPass(CONFIG.extendPassUrl);
+  if (event.target.closest('#pass-refresh')) return refreshPass(true);
   if (event.target.closest('[data-close-account]')) { document.querySelector('#account-dialog').close(); return; }
   if (event.target.closest('#account-change-email')) return openAccount();
   if (event.target.closest('#account-sign-out')) { Cloud.signOut().finally(renderAccount); showToast('Signed out. Progress on this device stays here.'); return; }
@@ -3173,6 +3179,7 @@ function beginModule(test, ids) {
 }
 
 function startTest(kind = 'module') {
+  if (!passActive()) return openPass('test');
   state.activeTest = { kind, moduleNumber: 1, route: 'standard', completed: [] };
   beginModule(state.activeTest, pickTestQuestions());
 }
@@ -3501,6 +3508,122 @@ async function verifyAccountCode() {
   showToast('Signed in. Your progress is now saved to your account.');
 }
 
+// ---------- Season Pass (paywall) ----------
+// Off unless config.js has a Season Pass payment link and accounts are on. Then free accounts get the diagnostic,
+// progress tracking and FREE_DAILY_QUESTIONS practice questions a day; the pass unlocks everything for every learner
+// on the account. The pass end date is cached on the device so a paid account keeps working offline.
+
+const CONFIG = window.ORBIT_CONFIG || {};
+const FREE_DAILY_QUESTIONS = 10;
+const PASS_CACHE_KEY = 'orbitSatMathPass';
+const paywallOn = Boolean(Cloud.enabled && CONFIG.seasonPassUrl);
+
+function cachedPass() {
+  try { return JSON.parse(localStorage.getItem(PASS_CACHE_KEY)) || {}; } catch { return {}; }
+}
+
+function passUntil() {
+  const cache = cachedPass();
+  return Cloud.signedIn() && cache.userId === Cloud.userId() && cache.until ? new Date(cache.until) : null;
+}
+
+function passActive() {
+  if (!paywallOn) return true;
+  const until = passUntil();
+  return Boolean(until && until > new Date());
+}
+
+function practiceAnsweredToday() {
+  const today = todayKey();
+  return state.attempts.filter(attempt => attempt.source !== 'test' && attempt.date?.slice(0, 10) === today).length;
+}
+
+function canPractice() {
+  return passActive() || practiceAnsweredToday() < FREE_DAILY_QUESTIONS;
+}
+
+async function refreshPass(userAsked = false) {
+  if (!paywallOn || !Cloud.signedIn()) { renderPass(); return; }
+  const until = await Cloud.pass().catch(() => undefined);
+  if (until !== undefined) localStorage.setItem(PASS_CACHE_KEY, JSON.stringify({ userId: Cloud.userId(), until }));
+  renderPass();
+  if (userAsked) showToast(passActive() ? 'Your Season Pass is active.' : until === undefined ? 'Couldn’t check right now. Try again when you’re online.' : 'No Season Pass on this account yet. Payments can take a minute to arrive.');
+}
+
+function renderPass() {
+  document.querySelectorAll('[data-open-pass]').forEach(button => { button.hidden = !paywallOn; });
+  if (!paywallOn) return;
+  const active = passActive();
+  const until = passUntil();
+  const untilText = until ? until.toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+  document.querySelector('#pass-offer').hidden = active;
+  document.querySelector('#pass-active').hidden = !active;
+  document.querySelector('#pass-until').textContent = untilText;
+  document.querySelector('#pass-extend').hidden = !CONFIG.extendPassUrl;
+  document.querySelector('#pass-free-limit').textContent = FREE_DAILY_QUESTIONS;
+  document.querySelector('#pass-signin-note').hidden = Cloud.signedIn();
+  document.querySelector('#pass-refresh').hidden = !Cloud.signedIn() || active;
+  document.querySelector('#profile-pass-button').textContent = active ? `Season Pass · active until ${untilText}` : 'Get the Season Pass';
+  const status = document.querySelector('#account-pass-status');
+  status.hidden = !Cloud.signedIn();
+  status.textContent = active ? `Season Pass active until ${untilText}.` : 'Free plan.';
+}
+
+const PASS_REASONS = {
+  daily: `That’s today’s ${FREE_DAILY_QUESTIONS} free questions. Come back tomorrow for more, or unlock unlimited practice now.`,
+  test: 'Timed practice modules and full sections come with the Season Pass.',
+  thanks: 'Thanks! We’re confirming your payment. This usually takes a few seconds.'
+};
+
+function openPass(reason = '') {
+  if (!paywallOn) return;
+  document.querySelector('#pass-reason').textContent = PASS_REASONS[reason] || '';
+  document.querySelector('#pass-reason').hidden = !PASS_REASONS[reason];
+  renderPass();
+  const dialog = document.querySelector('#pass-dialog');
+  if (!dialog.open) dialog.showModal();
+}
+
+function buyPass(link) {
+  if (!link) return;
+  if (!Cloud.signedIn()) {
+    document.querySelector('#pass-dialog').close();
+    openAccount();
+    showToast('Sign in first, so the Season Pass is saved to your account.');
+    return;
+  }
+  if (!navigator.onLine) { showToast('You’re offline. Connect to buy the Season Pass.'); return; }
+  const url = new URL(link);
+  url.searchParams.set('client_reference_id', Cloud.userId());
+  if (Cloud.email()) url.searchParams.set('prefilled_email', Cloud.email());
+  location.href = url.toString();
+}
+
+function renderPracticeLocked() {
+  currentQuestion = null;
+  document.querySelector('#question-card').innerHTML = `
+    <div class="practice-locked">
+      <h2 class="question-prompt">You’ve done today’s ${FREE_DAILY_QUESTIONS} free questions.</h2>
+      <p>Nice work. Your review list and progress are still open, and ${FREE_DAILY_QUESTIONS} more questions unlock tomorrow.</p>
+      <button class="primary-button" type="button" data-open-pass>Unlock unlimited practice</button>
+    </div>`;
+}
+
+// Stripe sends the buyer back with ?pass=thanks. The webhook may land a moment later, so check a few times.
+async function welcomeBackFromCheckout() {
+  const params = new URLSearchParams(location.search);
+  if (params.get('pass') !== 'thanks') return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  openPass('thanks');
+  for (let tries = 0; tries < 8 && !passActive(); tries++) {
+    await new Promise(resolve => setTimeout(resolve, tries ? 3000 : 1000));
+    await refreshPass();
+  }
+  document.querySelector('#pass-reason').textContent = passActive()
+    ? 'You’re all set. Everything is unlocked.'
+    : 'Payment received by Stripe, but your pass hasn’t shown up yet. Tap “Already paid? Check again” in a minute. Your receipt email has the details if you need help.';
+}
+
 function init() {
   document.addEventListener('click', handleClick);
   document.querySelector('#onboarding-form').addEventListener('submit', event => {
@@ -3550,7 +3673,12 @@ function init() {
   window.addEventListener('online', renderAccount);
   window.addEventListener('offline', renderAccount);
   renderAccount();
-  Cloud.init({ recordFor: learnerRecord, onSignedIn: syncFromCloud, onStatus: renderAccount });
+  Cloud.init({
+    recordFor: learnerRecord,
+    onSignedIn: () => { syncFromCloud(); refreshPass().then(welcomeBackFromCheckout); },
+    onStatus: () => { renderAccount(); renderPass(); }
+  });
+  renderPass();
   document.querySelector('#login-dialog').addEventListener('cancel', event => event.preventDefault());
   document.querySelector('#onboarding-dialog').addEventListener('cancel', event => {
     if (currentUserId) return;

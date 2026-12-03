@@ -2,6 +2,12 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-03 — Season Pass (paywall)
+
+- Free accounts keep the diagnostic, progress and 10 practice questions a day. A $29 one-time Season Pass unlocks 3 months of unlimited practice and timed practice tests for every learner on the account; a $15 extension adds 3 more months.
+- Payment through Stripe Payment Links; a Supabase Edge Function (`supabase/functions/stripe-webhook`) records the payment and the pass end date (`supabase/passes.sql`). See `docs/PAYMENTS_SETUP.md`.
+- The paywall only turns on when `config.js` has a Season Pass link. Currently Stripe test-mode links.
+
 ## 2026-12-03 — Sign-in by emailed code
 
 - Sign-in emails now come from noreply@scoreleap.app (Resend) and include a one-time code. The account dialog asks for the code first; the link in the email still works on the same device.

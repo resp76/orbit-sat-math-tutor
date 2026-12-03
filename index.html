@@ -53,6 +53,7 @@
       <button class="text-button full" type="button" id="switch-learner">Switch learner</button>
       <button class="text-button full" type="button" data-open-account hidden>Account and sync</button>
       <p class="account-status" id="account-status"></p>
+      <button class="text-button full" type="button" data-open-pass hidden id="profile-pass-button">Season Pass</button>
       <button class="danger-link" type="button" id="reset-data">Delete this learner</button>
       <p class="privacy-note" id="profile-privacy-note">Each learner’s progress is stored only on this device. Scoreleap does not collect or sell learner data.</p>
     </aside>
@@ -218,8 +219,31 @@
     <div id="account-signed-in" hidden>
       <p>Signed in as <strong id="account-email-label"></strong>.</p>
       <p class="account-status" id="account-sync-status"></p>
+      <p class="account-status" id="account-pass-status" hidden></p>
       <button class="text-button full" type="button" id="account-sign-out">Sign out on this device</button>
     </div>
+  </dialog>
+
+  <dialog class="onboarding pass-dialog" id="pass-dialog" aria-labelledby="pass-title">
+    <div class="panel-heading"><h2 id="pass-title">Season Pass</h2><button class="close-button" type="button" data-close-pass aria-label="Close">×</button></div>
+    <p class="pass-reason" id="pass-reason"></p>
+    <div id="pass-offer">
+      <p class="pass-price"><strong>$29</strong> one time · 3 months · no subscription</p>
+      <ul class="pass-features">
+        <li>Unlimited practice, aimed at the topics the diagnostic found weakest</li>
+        <li>Timed practice modules and full math sections, scored like the real test</li>
+        <li>Mistake review that brings back missed questions until they stick</li>
+        <li>Covers every learner on your account, on any device</li>
+      </ul>
+      <p class="pass-note">Free accounts keep the diagnostic, progress tracking and <span id="pass-free-limit">10</span> practice questions a day.</p>
+      <button class="primary-button full" type="button" id="pass-buy">Get the Season Pass · $29</button>
+    </div>
+    <div id="pass-active" hidden>
+      <p>Your Season Pass is active until <strong id="pass-until"></strong>. Everything in Scoreleap is unlocked for every learner on this account.</p>
+      <button class="primary-button full" type="button" id="pass-extend">Add 3 more months · $15</button>
+    </div>
+    <p class="account-status" id="pass-signin-note" hidden>First, sign in with the email you want the pass on. Then come back here to pay.</p>
+    <button class="text-button full" type="button" id="pass-refresh">Already paid? Check again</button>
   </dialog>
 
   <dialog class="diagnostic-dialog" id="diagnostic-dialog" aria-labelledby="diagnostic-title">
