@@ -2,6 +2,10 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-03 — Real payments
+
+- `config.js` now uses the live Stripe payment links ($29 Season Pass, $15 extension, tax included).
+
 ## 2026-12-03 — Season Pass (paywall)
 
 - Free accounts keep the diagnostic, progress and 10 practice questions a day. A $29 one-time Season Pass unlocks 3 months of unlimited practice and timed practice tests for every learner on the account; a $15 extension adds 3 more months.

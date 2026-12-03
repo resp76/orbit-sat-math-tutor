@@ -1,6 +1,6 @@
 # Season Pass payments (Stripe + Supabase)
 
-How the paywall works and how it is set up. Everything below is in Stripe **test mode** until you go live.
+How the paywall works and how it is set up. Live since 2026-12-03: `config.js` holds the **live** payment links. The test-mode products, links and webhook (`scoreleap-season-pass`) still exist for testing.
 
 ## What's free and what's paid
 
@@ -30,7 +30,13 @@ If someone pays through a bare link with no account id, the webhook logs it (Edg
 
 Use the test card `4242 4242 4242 4242`, any future date, any CVC. After paying you land back in the app and the pass should show as active within a few seconds. Check Supabase → Table Editor → `passes`.
 
-## Going live
+## Live setup (2026-12-03)
+
+- Business verified in Stripe by the owner. Stripe Tax is on, with **tax included in the price**, so parents pay exactly $29 / $15.
+- Live links: Season Pass https://buy.stripe.com/9B614n7NVcrV1DV4xv3cc00, extension https://buy.stripe.com/dRmaEX1px1Nh5Ub5Bz3cc01. Both redirect to the GitHub Pages app with `?pass=thanks`. Change the redirect to `https://scoreleap.app/?pass=thanks` when the site moves.
+- Live webhook destination `scoreleap-season-pass-live` → the same Edge Function. `STRIPE_WEBHOOK_SECRET` in Supabase holds the **live** signing secret, so test-mode webhooks now fail the signature check. Swap the secret back if you need to test again.
+
+## Going live (checklist)
 
 1. In Stripe, **Verify your business** (bank account, identity, tax details). Only the owner should enter these.
 2. Recreate the two products and payment links in live mode (Stripe can copy test products to live), with the redirect pointing at `https://scoreleap.app/?pass=thanks`.
