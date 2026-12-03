@@ -16,17 +16,17 @@ Already done (Dec 3, 2026): project `scoreleap` (ref `wjfdmjbevppthvpzdcya`, Eas
 
 ## 3. Email sign-in
 
-Out of the box, Supabase emails a **sign-in link**. The app handles it: opening the link on the same device signs the student in.
-A typed **6-digit code** works better inside the installed app, because a link opens the browser instead. The app already has a code box, but Supabase only lets you change the email to include a code after a custom email sender is connected (step 4). Then:
+Sign-in emails come from `noreply@scoreleap.app` through Resend (step 4) and carry both a one-time code and a sign-in link. The code (8 digits by default) is the main path, because it works inside the installed app where a link would open the browser; the link still works on the same device.
 
-1. **Authentication → Emails → Templates → Magic link or OTP**: add the code to the body, for example `<p>Or enter this code in the app: <strong>{{ .Token }}</strong></p>`.
-2. Do the same for **Confirm sign up**, so a brand-new email also gets a code.
+Templates (**Authentication → Emails → Templates**), set 2026-12-03:
+1. **Magic link or OTP**: subject `Your Scoreleap sign-in code: {{ .Token }}`, body shows `{{ .Token }}` large plus a `{{ .ConfirmationURL }}` link.
+2. **Confirm sign up** (brand-new emails): subject `Your Scoreleap code: {{ .Token }}`, same layout.
 
 **Authentication → URL Configuration** must list every address the app runs at. It is set to: Site URL `https://resp76.github.io/orbit-sat-math-tutor/`, plus redirect URLs `https://resp76.github.io/orbit-sat-math-tutor/**`, `https://scoreleap.app/**` and `http://localhost:4173/**`.
 
 ## 4. Before real students use it: your own email sender
 
-Supabase's built-in email is only for testing and sends just a few emails an hour. Before launch, connect a sender such as [Resend](https://resend.com) (free for 3,000 emails/month) under **Authentication → Emails → SMTP Settings**, sending from an address on `scoreleap.app`. Resend shows the DNS records to add in Cloudflare.
+Done 2026-12-03. Supabase's built-in email sends only a few emails an hour, so **Authentication → Emails → SMTP Settings** uses Resend: host `smtp.resend.com`, port 465, username `resend`, password = a Resend API key with sending access to `scoreleap.app`, sender `noreply@scoreleap.app` ("Scoreleap"). Resend's free plan covers 3,000 emails/month. The domain's DNS records (DKIM TXT `resend._domainkey`, CNAMEs `rsend` and `send`, DMARC TXT `_dmarc`) are in Cloudflare, set to DNS only. Supabase's own limit on auth emails starts at 30/hour; raise it under **Authentication → Rate Limits** before launch.
 
 ## 5. Connect the app
 

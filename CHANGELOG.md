@@ -2,6 +2,10 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-03 — Sign-in by emailed code
+
+- Sign-in emails now come from noreply@scoreleap.app (Resend) and include a one-time code. The account dialog asks for the code first; the link in the email still works on the same device.
+
 ## 2026-12-03 — Accounts and cloud sync (optional)
 
 - Email sign-in through Supabase, by sign-in link (Supabase default email) or one-time code (once a custom email sender is set up). Turned on by filling in `config.js`; with it empty the app stays local-only, exactly as before.
