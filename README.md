@@ -24,7 +24,7 @@ After deployment, the app address is https://resp76.github.io/orbit-sat-math-tut
 
 This repository contains the standalone web app and installable PWA, imported from `resp76/promptcept-site/sat/`. Native Capacitor wrappers were not present in that source repository and are not included here. Earlier Git history remains in the source repository; `CHANGELOG.md` preserves the app's change notes. The previous site is retained during migration.
 
-Learner data remains in browser local storage, not in this repository. The GitHub Pages addresses share an origin, and storage keys are unchanged; use the same browser and profile to retain access to existing progress. Different browsers/devices do not synchronize.
+Learner data remains in browser local storage, not in this repository. Optional accounts and cloud sync can be turned on with Supabase; see `docs/SUPABASE_SETUP.md`. The GitHub Pages addresses share an origin, and storage keys are unchanged; use the same browser and profile to retain access to existing progress. Different browsers/devices do not synchronize.
 
 ## Product behavior
 

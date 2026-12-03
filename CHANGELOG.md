@@ -2,6 +2,15 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-03 — Accounts and cloud sync (optional)
+
+- Email sign-in through Supabase, by sign-in link (Supabase default email) or one-time code (once a custom email sender is set up). Turned on by filling in `config.js`; with it empty the app stays local-only, exactly as before.
+- One account (a parent or a student) holds every learner on the device. Progress syncs to the account and appears on any device that signs in.
+- Offline-first: progress is always saved on the device first and uploaded when online. For each learner the newer copy wins.
+- Deleting a learner removes it on the account's other devices too.
+- New files: `cloud.js` (sync), `config.js` (public keys), `supabase/schema.sql` (table and row-level security), `docs/SUPABASE_SETUP.md`.
+- The service worker never caches account requests.
+
 ## 2026-12-02 — Standalone repository
 
 - Imported the SAT web app into `resp76/orbit-sat-math-tutor`, at the repository root.

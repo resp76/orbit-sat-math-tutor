@@ -9,6 +9,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="cloud.js" defer></script>
   <script src="questions-extra.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -48,8 +51,10 @@
       <input id="pin-setting" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" autocomplete="new-password">
       <button class="primary-button full" type="button" id="save-settings">Save changes</button>
       <button class="text-button full" type="button" id="switch-learner">Switch learner</button>
+      <button class="text-button full" type="button" data-open-account hidden>Account and sync</button>
+      <p class="account-status" id="account-status"></p>
       <button class="danger-link" type="button" id="reset-data">Delete this learner</button>
-      <p class="privacy-note">Each learner’s progress is stored only on this device. Orbit does not collect or sell learner data.</p>
+      <p class="privacy-note" id="profile-privacy-note">Each learner’s progress is stored only on this device. Orbit does not collect or sell learner data.</p>
     </aside>
 
     <main id="main-content" tabindex="-1">
@@ -175,6 +180,7 @@
         <label for="learner-pin">PIN <small>Optional, 4–8 digits, keeps other learners on this device out of your profile</small></label>
         <input id="learner-pin" name="learnerPin" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" autocomplete="new-password">
         <button class="primary-button full" type="button" data-next-onboarding>Continue</button>
+        <button class="text-button full" type="button" data-open-account hidden>Already have an account? Sign in</button>
       </div>
       <div class="onboarding-step" data-onboarding-step="2">
         <span class="eyebrow">Set the destination</span>
@@ -198,6 +204,31 @@
       <div class="onboarding-actions"><button class="text-button" type="button" id="pin-cancel">Back</button><button class="primary-button" type="submit">Log in</button></div>
     </form>
     <button class="primary-button full" type="button" id="add-learner">Add a new learner</button>
+    <button class="text-button full" type="button" data-open-account hidden>Sign in to load your account</button>
+  </dialog>
+
+  <dialog class="onboarding account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <div class="panel-heading"><h2 id="account-title">Account and sync</h2><button class="close-button" type="button" data-close-account aria-label="Close">×</button></div>
+    <div id="account-signed-out">
+      <p>Sign in with your email to keep progress safe and pick it up on any phone, tablet, or computer. Learners on this device are saved to the account.</p>
+      <form id="account-email-form">
+        <label for="account-email">Email</label>
+        <input id="account-email" type="email" autocomplete="email" required>
+        <button class="primary-button full" type="submit">Email me a sign-in link</button>
+      </form>
+      <form id="account-code-form" hidden>
+        <p>We emailed <strong id="account-code-email"></strong>. Open the sign-in link on this device, or type the code if the email has one.</p>
+        <label for="account-code">Code</label>
+        <input id="account-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6,10}" maxlength="10" required>
+        <button class="primary-button full" type="submit">Sign in</button>
+        <button class="text-button full" type="button" id="account-change-email">Use a different email</button>
+      </form>
+    </div>
+    <div id="account-signed-in" hidden>
+      <p>Signed in as <strong id="account-email-label"></strong>.</p>
+      <p class="account-status" id="account-sync-status"></p>
+      <button class="text-button full" type="button" id="account-sign-out">Sign out on this device</button>
+    </div>
   </dialog>
 
   <dialog class="diagnostic-dialog" id="diagnostic-dialog" aria-labelledby="diagnostic-title">
