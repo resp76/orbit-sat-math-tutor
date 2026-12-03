@@ -1,12 +1,12 @@
 {
-  "name": "Orbit SAT Math Coach",
-  "short_name": "Orbit Math",
+  "name": "Scoreleap SAT Math",
+  "short_name": "Scoreleap",
   "description": "Adaptive SAT Math practice, mistake review, and progress tracking.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f4ee",
-  "theme_color": "#14213d",
+  "background_color": "#e6dbc7",
+  "theme_color": "#e6dbc7",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
