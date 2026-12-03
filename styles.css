@@ -7,8 +7,8 @@
   --paper: #f3f3f1;
   --ink: #121212;
   --muted: #595957;
-  --accent: #1a4be0;
-  --accent-hover: #133cbc;
+  --accent: #1743d0;
+  --accent-hover: #1234a8;
   --accent-soft: #e8eefd;
   --accent-ink: #ffffff;
   --green: #17683f;
@@ -143,7 +143,7 @@ h1 { max-width: 16ch; margin-bottom: 14px; font-size: var(--t-display); line-hei
 .white-button, .primary-button, .secondary-button { border: 0; border-radius: 99px; cursor: pointer; font-weight: 650; transition: transform .15s ease, background-color .15s ease; }
 .white-button:active, .primary-button:active, .secondary-button:active { transform: scale(.97); }
 .white-button { position: relative; z-index: 1; align-self: flex-start; margin-top: 10px; padding: 15px 24px; background: var(--bg); color: var(--ink); font-size: var(--t-body); }
-.white-button:hover { background: #fff7e8; }
+.white-button:hover { background: var(--accent-soft); }
 .primary-button { padding: 15px 24px; background: var(--accent); color: var(--accent-ink); font-size: var(--t-body); }
 .primary-button:hover { background: var(--accent-hover); }
 .primary-button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
