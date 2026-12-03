@@ -70,22 +70,22 @@
         <button class="review-due-chip" id="review-due-chip" type="button" data-review-due hidden></button>
 
         <div class="dashboard-grid">
-          <article class="mission-card">
+          <section class="mission-card" aria-labelledby="mission-title">
             <svg class="mission-arc" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M330 470 C 370 210, 470 60, 596 46" pathLength="1"/><circle cx="600" cy="46" r="15"/></svg>
             <h2 id="mission-title">Find your starting point</h2>
             <p id="mission-copy">Take a 10-question diagnostic so Scoreleap can build a study path around your strengths and gaps.</p>
             <button class="white-button" type="button" id="mission-button">Start diagnostic <span aria-hidden="true">→</span></button>
-          </article>
+          </section>
 
-          <article class="score-card">
-            <div class="card-heading"><h2>Your reported score</h2><span class="trend-badge" id="trend-badge">Baseline</span></div>
+          <section class="score-card" aria-labelledby="score-title">
+            <div class="card-heading"><h2 id="score-title">Your reported score</h2><span class="trend-badge" id="trend-badge">Baseline</span></div>
             <div class="score-visual">
               <div class="score-ring" id="score-ring"><span id="estimated-score">540</span><small>reported</small></div>
               <div class="score-copy"><strong id="points-to-go">140 points to go</strong><p id="score-message">Complete the diagnostic to calibrate your plan.</p></div>
             </div>
             <div class="score-track" aria-hidden="true"><i id="score-track-fill"></i></div>
             <div class="track-labels"><span id="track-start">540 start</span><span id="track-goal">680 goal</span></div>
-          </article>
+          </section>
         </div>
 
         <section class="section-block" aria-labelledby="plan-title">
@@ -93,11 +93,11 @@
           <div class="focus-grid" id="focus-grid"></div>
         </section>
 
-        <section class="streak-strip" aria-label="Weekly study activity">
+        <div class="streak-strip" role="region" aria-label="Weekly study activity">
           <div><p><strong id="streak-count">Start your streak</strong><small>Consistency beats cramming</small></p></div>
           <div class="week-dots" id="week-dots"></div>
           <p class="weekly-stat"><strong id="weekly-minutes">0</strong><small>minutes this week</small></p>
-        </section>
+        </div>
       </section>
 
       <section class="view" id="view-practice" aria-labelledby="practice-title">
