@@ -5,12 +5,21 @@
 // the app stays exactly as before: every learner lives only in this browser's storage.
 // Progress is always written locally first; the cloud copy catches up whenever the device is online.
 const Cloud = (() => {
+  // A sign-in link lands on the app with the session in the URL hash (#access_token=…&refresh_token=…).
+  // Read it now, before the app's hash router replaces the hash with #home.
+  const linkSession = (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    if (params.get('error_description')) console.warn('Orbit sign-in link failed:', params.get('error_description'));
+    const access_token = params.get('access_token');
+    const refresh_token = params.get('refresh_token');
+    return access_token && refresh_token ? { access_token, refresh_token } : null;
+  })();
   const config = window.ORBIT_CONFIG || {};
   const configured = Boolean(config.supabaseUrl && config.supabaseAnonKey);
   const enabled = configured && Boolean(window.supabase?.createClient);
   const client = enabled
     ? window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'orbitSatMathAuth' }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'orbitSatMathAuth' }
     })
     : null;
   const QUEUE_KEY = 'orbitSatMathSyncQueue';
@@ -77,6 +86,10 @@ const Cloud = (() => {
     recordFor = options.recordFor;
     onStatus = options.onStatus;
     if (!enabled) return;
+    if (linkSession) {
+      const { error } = await client.auth.setSession(linkSession);
+      if (error) console.warn('Orbit could not finish signing in from the link.', error);
+    }
     const { data } = await client.auth.getSession();
     session = data.session;
     client.auth.onAuthStateChange((event, next) => {
