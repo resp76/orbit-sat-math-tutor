@@ -409,7 +409,7 @@ dialog[open] { animation: enter .3s cubic-bezier(.2, .7, .2, 1) both; }
 .test-bar .secondary-button { background: #1c3f9c; }
 .test-card { min-height: 0; }
 .test-card .question-prompt { margin-top: 0; }
-.test-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; margin-top: 18px; }
+.test-grid { display: grid; grid-template-columns: repeat(11, minmax(0, 52px)); gap: 8px; margin-top: 18px; }
 .test-dot { aspect-ratio: 1; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font-size: var(--t-small); font-weight: 700; cursor: pointer; transition: transform .15s ease; }
 .test-dot:hover { transform: scale(1.08); }
 .test-dot.answered { background: var(--ink); color: var(--accent-ink); }
