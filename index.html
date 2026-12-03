@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14213d">
-  <meta name="description" content="Orbit SAT Math is an adaptive, private study coach designed to help learners grow from a 540 toward a 680.">
-  <title>Orbit SAT Math</title>
+  <meta name="theme-color" content="#e6dbc7">
+  <meta name="description" content="Scoreleap is an adaptive SAT Math, private study coach designed to help learners grow from a 540 toward a 680.">
+  <title>Scoreleap · SAT Math</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -20,9 +20,9 @@
 
   <div class="app-shell">
     <header class="topbar">
-      <button class="brand" type="button" data-route="home" aria-label="Orbit SAT Math home">
-        <span class="brand-orbit" aria-hidden="true"><i></i></span>
-        <span><strong>Orbit</strong><small>SAT Math</small></span>
+      <button class="brand" type="button" data-route="home" aria-label="Scoreleap SAT Math home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33 C 11 9, 27 5, 33 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="33" cy="13" r="4.5" fill="currentColor"/></svg>
+        <strong>Scoreleap</strong>
       </button>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
@@ -54,14 +54,13 @@
       <button class="text-button full" type="button" data-open-account hidden>Account and sync</button>
       <p class="account-status" id="account-status"></p>
       <button class="danger-link" type="button" id="reset-data">Delete this learner</button>
-      <p class="privacy-note" id="profile-privacy-note">Each learner’s progress is stored only on this device. Orbit does not collect or sell learner data.</p>
+      <p class="privacy-note" id="profile-privacy-note">Each learner’s progress is stored only on this device. Scoreleap does not collect or sell learner data.</p>
     </aside>
 
     <main id="main-content" tabindex="-1">
       <section class="view active" id="view-home" aria-labelledby="home-title">
         <div class="welcome-row">
           <div>
-            <p class="eyebrow" id="today-label">Today’s plan</p>
             <h1 id="home-title">Let’s build your next 140 points.</h1>
             <p class="page-lede" id="home-lede">Short, focused practice based on what you need most.</p>
           </div>
@@ -71,18 +70,14 @@
 
         <div class="dashboard-grid">
           <article class="mission-card">
-            <div class="mission-top">
-              <span class="eyebrow light">Recommended next</span>
-              <span class="time-pill">12 min</span>
-            </div>
+            <svg class="mission-arc" viewBox="0 0 640 400" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M150 470 C 230 150, 430 40, 596 46" pathLength="1"/><circle cx="600" cy="46" r="15"/></svg>
             <h2 id="mission-title">Find your starting point</h2>
-            <p id="mission-copy">Take an 10-question diagnostic so Orbit can build a study path around your strengths and gaps.</p>
+            <p id="mission-copy">Take a 10-question diagnostic so Scoreleap can build a study path around your strengths and gaps.</p>
             <button class="white-button" type="button" id="mission-button">Start diagnostic <span aria-hidden="true">→</span></button>
-            <div class="mission-art" aria-hidden="true"><span>ƒ</span><i>x</i><b>+</b></div>
           </article>
 
           <article class="score-card">
-            <div class="card-heading"><div><span class="eyebrow">Reported score</span><h2>Your trajectory</h2></div><span class="trend-badge" id="trend-badge">Baseline</span></div>
+            <div class="card-heading"><h2>Your reported score</h2><span class="trend-badge" id="trend-badge">Baseline</span></div>
             <div class="score-visual">
               <div class="score-ring" id="score-ring"><span id="estimated-score">540</span><small>reported</small></div>
               <div class="score-copy"><strong id="points-to-go">140 points to go</strong><p id="score-message">Complete the diagnostic to calibrate your plan.</p></div>
@@ -93,12 +88,12 @@
         </div>
 
         <section class="section-block" aria-labelledby="plan-title">
-          <div class="section-heading"><div><span class="eyebrow">Smart study path</span><h2 id="plan-title">Today’s focus</h2></div><button class="text-button" type="button" data-route="practice">All practice →</button></div>
+          <div class="section-heading"><h2 id="plan-title">Today’s focus</h2><button class="text-button" type="button" data-route="practice">All practice →</button></div>
           <div class="focus-grid" id="focus-grid"></div>
         </section>
 
         <section class="streak-strip" aria-label="Weekly study activity">
-          <div><span class="streak-icon" aria-hidden="true">✦</span><p><strong id="streak-count">Start your streak</strong><small>Consistency beats cramming</small></p></div>
+          <div><p><strong id="streak-count">Start your streak</strong><small>Consistency beats cramming</small></p></div>
           <div class="week-dots" id="week-dots"></div>
           <p class="weekly-stat"><strong id="weekly-minutes">0</strong><small>minutes this week</small></p>
         </section>
@@ -106,7 +101,7 @@
 
       <section class="view" id="view-practice" aria-labelledby="practice-title">
         <div class="page-heading">
-          <div><span class="eyebrow">Adaptive question lab</span><h1 id="practice-title">Practice with purpose.</h1><p class="page-lede">Orbit chooses questions from the skills that will move your score most.</p></div>
+          <div><h1 id="practice-title">Practice with purpose.</h1><p class="page-lede">Scoreleap chooses questions from the skills that will move your score most.</p></div>
           <button class="secondary-button" type="button" id="open-diagnostic">Retake diagnostic</button>
         </div>
 
@@ -130,7 +125,6 @@
 
           <article class="question-card" id="question-card" aria-live="polite">
             <div class="empty-practice">
-              <span class="empty-icon" aria-hidden="true">∑</span>
               <h2>Ready when you are</h2>
               <p>Choose a session style, then start with one question at a time.</p>
               <button class="primary-button" type="button" data-start-practice>Start smart practice</button>
@@ -144,35 +138,34 @@
       </section>
 
       <section class="view" id="view-review" aria-labelledby="review-title">
-        <div class="page-heading"><div><span class="eyebrow">Mistake journal</span><h1 id="review-title">Turn misses into points.</h1><p class="page-lede">Every incorrect answer becomes a short lesson you can retry.</p></div></div>
+        <div class="page-heading"><div><h1 id="review-title">Turn misses into points.</h1><p class="page-lede">Every incorrect answer becomes a short lesson you can retry.</p></div></div>
         <div class="review-summary" id="review-summary"></div>
         <div class="review-due-panel" id="review-due-panel"></div>
         <div class="mistake-list" id="mistake-list"></div>
       </section>
 
       <section class="view" id="view-progress" aria-labelledby="progress-title">
-        <div class="page-heading"><div><span class="eyebrow">Learner + parent view</span><h1 id="progress-title">Progress you can understand.</h1><p class="page-lede">Watch accuracy, pacing, and mastery—not just time spent.</p></div><button class="secondary-button" type="button" id="print-progress">Print summary</button></div>
+        <div class="page-heading"><div><h1 id="progress-title">Progress you can understand.</h1><p class="page-lede">Watch accuracy, pacing, and mastery—not just time spent.</p></div><button class="secondary-button" type="button" id="print-progress">Print summary</button></div>
         <div class="metrics-grid" id="metrics-grid"></div>
-        <section class="progress-panel"><div class="section-heading"><div><span class="eyebrow">Four test domains</span><h2>Skill mastery</h2></div></div><div class="domain-progress-list" id="domain-progress-list"></div></section>
-        <section class="progress-panel"><div class="section-heading"><div><span class="eyebrow">Recent work</span><h2>Study history</h2></div></div><div class="history-list" id="history-list"></div></section>
-        <section class="progress-panel"><div class="section-heading"><div><span class="eyebrow">Free and trusted</span><h2>Study resources</h2></div></div><p class="page-lede">Free resources for each domain, for when you want a full lesson on a topic.</p><div class="resource-list" id="resource-list"></div></section>
-        <aside class="checkpoint-card"><div><span class="eyebrow light">Official checkpoint</span><h2>Use Bluebook every two weeks</h2><p>Orbit is for daily coaching. Use an official, scored Bluebook practice test to measure the real score and update the starting score in settings.</p></div><a href="https://satsuite.collegeboard.org/practice/practice-tests/bluebook" target="_blank" rel="noopener noreferrer">Open College Board <span aria-hidden="true">↗</span></a></aside>
+        <section class="progress-panel"><div class="section-heading"><h2>Skill mastery across the four domains</h2></div><div class="domain-progress-list" id="domain-progress-list"></div></section>
+        <section class="progress-panel"><div class="section-heading"><h2>Study history</h2></div><div class="history-list" id="history-list"></div></section>
+        <section class="progress-panel"><div class="section-heading"><h2>Free study resources</h2></div><p class="page-lede">Free resources for each domain, for when you want a full lesson on a topic.</p><div class="resource-list" id="resource-list"></div></section>
+        <aside class="checkpoint-card"><div><h2>Use Bluebook every two weeks</h2><p>Scoreleap is for daily coaching. Use an official, scored Bluebook practice test to measure the real score and update the starting score in settings.</p></div><a href="https://satsuite.collegeboard.org/practice/practice-tests/bluebook" target="_blank" rel="noopener noreferrer">Open College Board <span aria-hidden="true">↗</span></a></aside>
       </section>
     </main>
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <button class="mobile-nav-button active" type="button" data-route="home"><span aria-hidden="true">⌂</span>Today</button>
-      <button class="mobile-nav-button" type="button" data-route="practice"><span aria-hidden="true">✎</span>Practice</button>
-      <button class="mobile-nav-button" type="button" data-route="review"><span aria-hidden="true">↻</span>Review</button>
-      <button class="mobile-nav-button" type="button" data-route="progress"><span aria-hidden="true">⌁</span>Progress</button>
+      <button class="mobile-nav-button active" type="button" data-route="home">Today</button>
+      <button class="mobile-nav-button" type="button" data-route="practice">Practice</button>
+      <button class="mobile-nav-button" type="button" data-route="review">Review</button>
+      <button class="mobile-nav-button" type="button" data-route="progress">Progress</button>
     </nav>
   </div>
 
   <dialog class="onboarding" id="onboarding-dialog" aria-labelledby="onboarding-title">
     <form method="dialog" id="onboarding-form">
-      <div class="onboarding-brand"><span class="brand-orbit" aria-hidden="true"><i></i></span><strong>Orbit</strong></div>
+      <div class="onboarding-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33 C 11 9, 27 5, 33 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="33" cy="13" r="4.5" fill="currentColor"/></svg><strong>Scoreleap</strong></div>
       <div class="onboarding-step active" data-onboarding-step="1">
-        <span class="eyebrow">Your personal SAT Math coach</span>
         <h1 id="onboarding-title">Let’s make 680 feel possible.</h1>
         <p>We’ll build a private, focused plan from where you are now to where you want to go.</p>
         <label for="learner-name">What should we call you?</label>
@@ -183,7 +176,6 @@
         <button class="text-button full" type="button" data-open-account hidden>Already have an account? Sign in</button>
       </div>
       <div class="onboarding-step" data-onboarding-step="2">
-        <span class="eyebrow">Set the destination</span>
         <h1>What are we working toward?</h1>
         <div class="score-inputs"><label>Latest Math score<input id="starting-score" name="startingScore" type="number" value="540" min="200" max="800" step="10" required></label><span aria-hidden="true">→</span><label>Goal Math score<input id="target-score" name="targetScore" type="number" value="680" min="200" max="800" step="10" required></label></div>
         <label for="test-date">When is the test? <small>Optional</small></label>
@@ -194,9 +186,8 @@
   </dialog>
 
   <dialog class="onboarding" id="login-dialog" aria-labelledby="login-title">
-    <div class="onboarding-brand"><span class="brand-orbit" aria-hidden="true"><i></i></span><strong>Orbit</strong></div>
-    <span class="eyebrow">Who’s studying?</span>
-    <h1 id="login-title">Choose your learner profile</h1>
+    <div class="onboarding-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33 C 11 9, 27 5, 33 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="33" cy="13" r="4.5" fill="currentColor"/></svg><strong>Scoreleap</strong></div>
+    <h1 id="login-title">Who’s studying today?</h1>
     <div class="learner-list" id="learner-list"></div>
     <form id="pin-form" hidden>
       <label for="pin-input">PIN for <span id="pin-name"></span></label>

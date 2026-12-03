@@ -2408,7 +2408,7 @@ function renderHome() {
   document.querySelector('#track-goal').textContent = `${profile.targetScore} goal`;
 
   const missionTitle = state.diagnostic.completed ? `Strengthen ${DOMAINS[weakest].name}` : 'Find your starting point';
-  const missionCopy = state.diagnostic.completed ? `Your current practice shows the biggest opportunity in ${DOMAINS[weakest].short.toLowerCase()}. Orbit will start there and adjust as you improve.` : 'Take an 10-question diagnostic so Orbit can build a study path around your strengths and gaps.';
+  const missionCopy = state.diagnostic.completed ? `Your current practice shows the biggest opportunity in ${DOMAINS[weakest].short.toLowerCase()}. Scoreleap will start there and adjust as you improve.` : 'Take a 10-question diagnostic so Scoreleap can build a study path around your strengths and gaps.';
   document.querySelector('#mission-title').textContent = missionTitle;
   document.querySelector('#mission-copy').textContent = missionCopy;
   document.querySelector('#mission-button').innerHTML = state.diagnostic.completed ? 'Start focused practice <span aria-hidden="true">→</span>' : 'Start diagnostic <span aria-hidden="true">→</span>';
@@ -2774,7 +2774,7 @@ async function completeOnboarding() {
   document.querySelector('#onboarding-dialog').close();
   populateSettings();
   renderHome();
-  showToast(`Welcome to Orbit, ${name}.`);
+  showToast(`Welcome to Scoreleap, ${name}.`);
   return true;
 }
 
@@ -3243,7 +3243,7 @@ function renderTestIntro() {
     <div class="test-intro-grid">
       <section class="progress-panel"><h2>How it works</h2><ul class="test-rules">
         <li>Each module has 22 questions in SAT proportions: 8 Algebra, 8 Advanced Math, 3 Problem-Solving &amp; Data, 3 Geometry &amp; Trigonometry. About a quarter are grid-in: you type the answer instead of choosing one.</li>
-        <li><b>Full section:</b> 44 questions in two ${TEST_MINUTES}-minute modules. Module 2 is harder if you get ${ROUTE_THRESHOLD} or more right in Module 1, and easier otherwise, like the adaptive digital SAT. (This cutoff is Orbit’s; College Board doesn’t publish its own.)</li>
+        <li><b>Full section:</b> 44 questions in two ${TEST_MINUTES}-minute modules. Module 2 is harder if you get ${ROUTE_THRESHOLD} or more right in Module 1, and easier otherwise, like the adaptive digital SAT. (This cutoff is Scoreleap’s; College Board doesn’t publish its own.)</li>
         <li>No hints or explanations until you finish. You can skip, go back, and mark questions for review.</li>
         <li>The timer keeps running if you leave this page. At 0:00 the module is scored automatically.</li>
         <li>Have scratch paper ready. As on the real test, you can use the <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Desmos calculator ↗</a>.</li>
@@ -3466,7 +3466,7 @@ function renderAccount() {
   document.querySelector('#account-email-label').textContent = Cloud.email() || '';
   document.querySelector('#profile-privacy-note').textContent = signedIn
     ? 'Progress is saved on this device and to your account, so it is there on any device you sign in on. Scores and history are never sold or shared.'
-    : 'Each learner’s progress is stored only on this device. Sign in to keep it safe and use it on other devices. Orbit does not collect or sell learner data.';
+    : 'Each learner’s progress is stored only on this device. Sign in to keep it safe and use it on other devices. Scoreleap does not collect or sell learner data.';
 }
 
 function openAccount() {

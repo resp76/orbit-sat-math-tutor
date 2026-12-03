@@ -1,4 +1,4 @@
-const CACHE = 'orbit-tutor-v2-cloud';
+const CACHE = 'orbit-tutor-v3-scoreleap';
 const ASSETS = ['./', './index.html', './styles.css', './config.js', './cloud.js', './questions-extra.js', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
