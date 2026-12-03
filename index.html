@@ -13,6 +13,10 @@
   <meta property="og:description" content="Find the SAT Math topics costing points, then practice only those. Free to start. $29 for 3 months, no subscription.">
   <meta property="og:url" content="https://scoreleap.app/">
   <link rel="stylesheet" href="site.css">
+  <script>
+    // The app used to live at the site root. Send old links (Stripe's ?pass=thanks redirect, #home style app links) to /app/.
+    if (/[?&]pass=/.test(location.search) || /^#(home|practice|review|progress|test|diagnostic)/.test(location.hash)) location.replace('app/' + location.search + location.hash);
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
