@@ -1,4 +1,4 @@
-const CACHE = 'orbit-tutor-v7-originality';
+const CACHE = 'orbit-tutor-v8-1400-questions';
 const ASSETS = ['./', './index.html', './styles.css', './config.js', './cloud.js', './questions-extra.js', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
