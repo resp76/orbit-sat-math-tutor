@@ -390,6 +390,7 @@ dialog[open] { animation: enter .3s cubic-bezier(.2, .7, .2, 1) both; }
 .subject-switch { display: inline-flex; gap: 4px; margin: 0 0 28px; padding: 4px; border-radius: 99px; background: var(--surface); }
 .subject-switch button { padding: 9px 18px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); font: inherit; font-size: var(--t-small); font-weight: 600; cursor: pointer; }
 .subject-switch button:hover { color: var(--ink); }
+.subject-switch .new-badge { margin-left: 6px; padding: 2px 7px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
 .subject-switch button.active { background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgba(18, 18, 18, .12); }
 [data-active-subject="rw"] [data-route="test"].secondary-button { display: none; }
 
@@ -410,6 +411,16 @@ dialog[open] { animation: enter .3s cubic-bezier(.2, .7, .2, 1) both; }
 .review-passage { margin: 8px 0; }
 .review-passage summary { cursor: pointer; color: var(--muted); font-size: var(--t-small); font-weight: 600; }
 .review-passage .passage { margin-top: 10px; font-size: 16px; }
+
+/* Season Pass: two plans side by side. */
+.pass-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.pass-plan { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--surface-2); border-radius: 14px; background: var(--bg); }
+.pass-plan.featured { border: 2px solid var(--accent); }
+#pass-dialog .pass-term { margin: 0 0 4px; color: var(--muted); font-size: var(--t-small); }
+#pass-dialog .pass-plan h3 { margin: 0; font-size: var(--t-body); }
+#pass-dialog .pass-plan-price { margin: 6px 0 2px; font-size: 32px; line-height: 1.1; font-weight: 750; letter-spacing: -.03em; }
+#pass-dialog .pass-plan-covers { flex: 1; margin: 0 0 14px; color: var(--muted); font-size: var(--t-small); line-height: 1.4; }
+@media (max-width: 520px) { .pass-plans { grid-template-columns: 1fr; } }
 
 @media print {
   .subject-switch { display: none; }

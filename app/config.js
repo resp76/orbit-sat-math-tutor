@@ -6,6 +6,10 @@ window.ORBIT_CONFIG = {
   supabaseUrl: 'https://wjfdmjbevppthvpzdcya.supabase.co',
   supabaseAnonKey: 'sb_publishable_s1M_zPuQ7GsxZ-g_O0nxow_eNv8icmr',
   // Stripe Payment Links. The app adds the account id and email to the link, so the payment unlocks the right account.
-  seasonPassUrl: 'https://buy.stripe.com/9B614n7NVcrV1DV4xv3cc00',
-  extendPassUrl: 'https://buy.stripe.com/dRmaEX1px1Nh5Ub5Bz3cc01'
+  // Full SAT ($39, Math + Reading & Writing) and Math-only ($29). Their Payment Links carry metadata kind=full_sat / math_only.
+  fullPassUrl: '',
+  mathPassUrl: '',
+  passEndText: 'June 5, 2027',
+  // The original $29 Season Pass link. Used as the Full SAT offer only while fullPassUrl is empty.
+  seasonPassUrl: 'https://buy.stripe.com/9B614n7NVcrV1DV4xv3cc00'
 };

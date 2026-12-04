@@ -2,6 +2,14 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-04 — Two Season Passes: Full SAT $39 and Math-only $29
+
+- The pass dialog offers Full SAT ($39, Math + Reading & Writing) and Math only ($29), both one-time and good through June 5, 2027. The $15 extension is gone.
+- A Math-only pass makes Math unlimited; Reading & Writing keeps 10 free questions a day, with an "Add Reading & Writing" upgrade.
+- Passes bought before today count as Full SAT, so early buyers get Reading & Writing free.
+- `supabase/passes-two-tiers.sql` adds `passes.scope` and `grant_season`; the webhook reads the Payment Link's `kind` metadata. Setup steps in `docs/PAYMENTS_SETUP.md`.
+- Landing page: new hero ("Stop guessing what to study for the SAT."), three pricing cards, FAQ and terms for both passes. "New" label on the Reading & Writing switch.
+
 ## 2026-12-04 — Reading & Writing section
 
 - New Math / Reading & Writing switch at the top of the app. Reading & Writing has its own 16-question diagnostic, smart practice by domain, mistake review, spaced review and progress, and remembers the learner's choice.

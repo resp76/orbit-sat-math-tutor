@@ -1,8 +1,14 @@
-// Stripe → Supabase: when a Season Pass or extension checkout is paid, add 3 months to that account's pass.
+// Stripe → Supabase: when a Season Pass checkout is paid, unlock that account's pass until the end of the season.
+// Two passes: Full SAT ($39, Math + Reading & Writing) and Math-only ($29). The Payment Link's metadata says which:
+// kind = "full_sat" or "math_only". A paid checkout without that metadata (the original $29 Season Pass link)
+// unlocks Full SAT, so early buyers get Reading & Writing free. Needs supabase/passes-two-tiers.sql.
 // Deploy with "Verify JWT" turned OFF (Stripe can't send a Supabase token; the Stripe signature is checked instead).
 // Secret needed: STRIPE_WEBHOOK_SECRET (whsec_…). SUPABASE_URL and the service key are provided by Supabase.
 
-const MONTHS_PER_PURCHASE = 3;
+// End of the spring SAT season: Sat Jun 5, 2027, 11:59 PM ET. Override with the PASS_UNTIL secret for a later season.
+const DEFAULT_PASS_UNTIL = '2027-06-06T03:59:59Z';
+// Bought after the season end date: fall back to 3 months from today.
+const FALLBACK_MONTHS = 3;
 const TOLERANCE_SECONDS = 300;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -61,8 +67,18 @@ Deno.serve(async request => {
     return new Response('No account id; logged for manual follow-up', { status: 200 });
   }
 
-  const kind = session.metadata?.kind || (session.amount_total < 2900 ? 'extension' : 'season_pass');
-  const response = await fetch(`${Deno.env.get('SUPABASE_URL')}/rest/v1/rpc/grant_pass`, {
+  // Stripe copies a Payment Link's metadata to its checkout sessions. As a backup, the optional
+  // MATH_PAYMENT_LINK secret (plink_…) also marks the Math-only link.
+  const mathLink = Deno.env.get('MATH_PAYMENT_LINK');
+  const kind = session.metadata?.kind === 'math_only' || (mathLink && session.payment_link === mathLink) ? 'math_only'
+    : session.metadata?.kind === 'full_sat' ? 'full_sat' : 'season_pass';
+  const scope = kind === 'math_only' ? 'math' : 'full';
+  let until = new Date(Deno.env.get('PASS_UNTIL') || DEFAULT_PASS_UNTIL);
+  if (Number.isNaN(until.getTime()) || until.getTime() < Date.now()) {
+    until = new Date();
+    until.setMonth(until.getMonth() + FALLBACK_MONTHS);
+  }
+  const response = await fetch(`${Deno.env.get('SUPABASE_URL')}/rest/v1/rpc/grant_season`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -75,11 +91,12 @@ Deno.serve(async request => {
       p_kind: kind,
       p_amount: session.amount_total,
       p_currency: session.currency,
-      p_months: MONTHS_PER_PURCHASE
+      p_until: until.toISOString(),
+      p_scope: scope
     })
   });
   if (!response.ok) {
-    console.error('grant_pass failed', response.status, await response.text());
+    console.error('grant_season failed', response.status, await response.text());
     return new Response('Could not record the pass', { status: 500 }); // Stripe retries
   }
   return new Response(JSON.stringify({ pass_until: await response.json() }), { status: 200, headers: { 'Content-Type': 'application/json' } });
