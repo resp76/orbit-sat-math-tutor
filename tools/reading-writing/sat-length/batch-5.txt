@@ -89,7 +89,7 @@ D: fast
 E: “A result that pointed to…” is a noun phrase renaming the whole finding, so it attaches with a comma. A semicolon or period would leave it as a fragment, and no punctuation runs it into “fast.”
 ---
 skill: Boundaries
-P: Founded in 1955 by Ella Baker and others, the organization In Friendship raised money to support civil rights activists facing economic retaliation in the South. Baker later helped launch the Student Nonviolent Coordinating Committee (SNCC), urging the young ____ to remain independent of older civil rights groups.
+P: Founded in 1956 by Ella Baker and others, the organization In Friendship raised money to support civil rights activists facing economic retaliation in the South. Baker later helped launch the Student Nonviolent Coordinating Committee (SNCC), urging the young ____ to remain independent of older civil rights groups.
 Q: Which choice completes the text so that it conforms to the conventions of Standard English?
 A: activists who founded it
 B: activists who, founded it
@@ -188,7 +188,7 @@ D: ; that were driven
 E: “That were driven deep into the mud centuries ago” is an essential clause describing the pilings, so it takes no punctuation inside it or before it. A comma after “driven” or after “that” splits the clause, and a semicolon would leave it as a fragment.
 ---
 skill: Boundaries
-P: Some plants can tell when insects are eating them. In laboratory experiments, thale cress plants exposed to recordings of caterpillars chewing produced more defensive chemicals than plants exposed to ____ the sound of wind or recordings of other insects.
+P: Some plants can tell when insects are eating them. In laboratory experiments, thale cress plants exposed to recordings of caterpillars chewing produced more defensive chemicals than plants exposed to ____ the sound of wind, or recordings of other insects.
 Q: Which choice completes the text so that it conforms to the conventions of Standard English?
 A: silence,
 B: silence;

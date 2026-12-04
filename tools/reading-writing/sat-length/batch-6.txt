@@ -720,11 +720,11 @@ Amber LED | 41 | 37 | 52
 
 An entomologist suggests that switching streetlights to amber LEDs could greatly reduce the number of moths attracted to them.
 Q: Which choice most effectively uses data from the table to support the entomologist's suggestion?
-A: Every night, the amber trap caught under a quarter as many moths as the incandescent trap and about a third as many as the white LED trap.
+A: Every night, the amber trap caught under a quarter as many moths as the incandescent trap and less than a third as many as the white LED trap.
 B: The incandescent trap caught the most moths on Night 3.
 C: The white LED trap caught 149 moths on Night 2.
 D: All three traps caught more moths on Night 3 than on Night 2, with the incandescent trap catching the most moths on every night.
-E: The suggestion is that amber LEDs attract far fewer moths. Amber's counts (41, 37, 52) are under a quarter of incandescent (212, 198, 230) and about a third of white LED (156, 149, 171) every night. The other choices don't compare amber with the others.
+E: The suggestion is that amber LEDs attract far fewer moths. Amber's counts (41, 37, 52) are under a quarter of incandescent (212, 198, 230) and less than a third of white LED (156, 149, 171) every night. The other choices don't compare amber with the others.
 ---
 skill: Rhetorical Synthesis
 P: While researching a topic, a student has taken the following notes:
