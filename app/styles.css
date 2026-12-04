@@ -386,7 +386,33 @@ dialog[open] { animation: enter .3s cubic-bezier(.2, .7, .2, 1) both; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
 
+/* Subject switch: Math | Reading & Writing. */
+.subject-switch { display: inline-flex; gap: 4px; margin: 0 0 28px; padding: 4px; border-radius: 99px; background: var(--surface); }
+.subject-switch button { padding: 9px 18px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); font: inherit; font-size: var(--t-small); font-weight: 600; cursor: pointer; }
+.subject-switch button:hover { color: var(--ink); }
+.subject-switch button.active { background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgba(18, 18, 18, .12); }
+[data-active-subject="rw"] [data-route="test"].secondary-button { display: none; }
+
+/* Reading & Writing passages. */
+.passage { margin: 28px 0 0; padding: 22px 24px; border-left: 3px solid var(--surface-2); background: var(--surface); border-radius: 0 14px 14px 0; font-family: var(--font-math); font-size: 18px; line-height: 1.6; }
+.passage p { margin: 0 0 12px; }
+.passage p:last-child, .passage ul:last-child { margin-bottom: 0; }
+.passage ul { margin: 0 0 12px; padding-left: 22px; }
+.passage li { margin: 4px 0; }
+.passage-label { margin: 14px 0 6px; font-family: var(--font); font-size: var(--t-small); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); }
+.passage-label:first-child { margin-top: 0; }
+.passage .blank { display: inline-block; min-width: 4.5em; border-bottom: 2px solid var(--ink); color: transparent; line-height: 1; }
+.passage-table { width: 100%; margin: 4px 0 12px; border-collapse: collapse; font-family: var(--font); font-size: 15px; font-variant-numeric: tabular-nums; }
+.passage-table th, .passage-table td { padding: 8px 10px; border-bottom: 1px solid var(--surface-2); text-align: left; vertical-align: top; }
+.passage-table thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+.passage-table tbody th { font-weight: 500; }
+.question-prompt.with-passage { margin-top: 22px; font-family: var(--font); font-size: var(--t-lead); font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.review-passage { margin: 8px 0; }
+.review-passage summary { cursor: pointer; color: var(--muted); font-size: var(--t-small); font-weight: 600; }
+.review-passage .passage { margin-top: 10px; font-size: 16px; }
+
 @media print {
+  .subject-switch { display: none; }
   .topbar, .mobile-nav, .profile-panel, .page-heading button { display: none !important; }
   body { background: white; }
   main { width: 100%; padding: 0; }

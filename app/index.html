@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Scoreleap is an adaptive SAT Math, private study coach designed to help learners grow from a 540 toward a 680.">
-  <title>Scoreleap · SAT Math</title>
+  <meta name="description" content="Scoreleap is an adaptive SAT Math and Reading &amp; Writing study coach that finds weak skills and drills them.">
+  <title>Scoreleap · SAT Math and Reading &amp; Writing</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -13,6 +13,7 @@
   <script src="config.js" defer></script>
   <script src="cloud.js" defer></script>
   <script src="questions-extra.js" defer></script>
+  <script src="questions-rw.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -20,7 +21,7 @@
 
   <div class="app-shell">
     <header class="topbar">
-      <button class="brand" type="button" data-route="home" aria-label="Scoreleap SAT Math home">
+      <button class="brand" type="button" data-route="home" aria-label="Scoreleap home">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33 C 11 9, 27 5, 33 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="33" cy="13" r="4.5" fill="currentColor"/></svg>
         <strong>Scoreleap</strong>
       </button>
@@ -59,6 +60,10 @@
     </aside>
 
     <main id="main-content" tabindex="-1">
+      <div class="subject-switch" role="group" aria-label="Subject">
+        <button type="button" data-subject="math" aria-pressed="true" class="active">Math</button>
+        <button type="button" data-subject="rw" aria-pressed="false">Reading &amp; Writing</button>
+      </div>
       <section class="view active" id="view-home" aria-labelledby="home-title">
         <div class="welcome-row">
           <div>
@@ -80,7 +85,7 @@
           <section class="score-card" aria-labelledby="score-title">
             <div class="card-heading"><h2 id="score-title">Your reported score</h2><span class="trend-badge" id="trend-badge">Baseline</span></div>
             <div class="score-visual">
-              <div class="score-ring" id="score-ring"><span id="estimated-score">540</span><small>reported</small></div>
+              <div class="score-ring" id="score-ring"><span id="estimated-score">540</span><small id="score-unit">reported</small></div>
               <div class="score-copy"><strong id="points-to-go">140 points to go</strong><p id="score-message">Complete the diagnostic to calibrate your plan.</p></div>
             </div>
             <div class="score-track" aria-hidden="true"><i id="score-track-fill"></i></div>
@@ -119,7 +124,7 @@
             <select id="domain-select"><option value="all">All domains</option><option value="algebra">Algebra</option><option value="advanced">Advanced Math</option><option value="data">Problem-Solving & Data</option><option value="geometry">Geometry & Trigonometry</option></select>
             <label for="difficulty-select">Difficulty</label>
             <select id="difficulty-select"><option value="all">All levels</option><option value="foundation">Build foundations</option><option value="medium">Build confidence</option><option value="advanced">Challenge yourself</option></select>
-            <label class="timer-toggle"><input type="checkbox" id="timer-toggle"><span><strong>Test-day timer</strong><small>About 95 seconds per question</small></span></label>
+            <label class="timer-toggle"><input type="checkbox" id="timer-toggle"><span><strong>Test-day timer</strong><small id="timer-hint">About 95 seconds per question</small></span></label>
             <button class="primary-button full" type="button" id="new-question">Start practice</button>
             <button class="secondary-button full" type="button" data-route="test">Timed practice: module or full section</button>
           </aside>
@@ -231,7 +236,7 @@
     <div id="pass-offer">
       <p class="pass-price"><strong>$29</strong> one time · 3 months · no subscription</p>
       <ul class="pass-features">
-        <li>Unlimited practice, aimed at the topics the diagnostic found weakest</li>
+        <li>Unlimited Math and Reading &amp; Writing practice, aimed at the topics the diagnostic found weakest</li>
         <li>Timed practice modules and full math sections, scored like the real test</li>
         <li>Mistake review that brings back missed questions until they stick</li>
         <li>Covers every learner on your account, on any device</li>

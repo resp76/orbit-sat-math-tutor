@@ -5,7 +5,7 @@ const USERS_KEY = 'orbitSatMathUsers';
 const SESSION_KEY = 'orbitSatMathCurrentUser';
 const stateKey = id => `orbitSatMathV1:${id}`;
 
-const DOMAINS = {
+const MATH_DOMAINS = {
   algebra: { name: 'Algebra', short: 'Linear equations & functions', symbol: 'x', weight: 35 },
   advanced: { name: 'Advanced Math', short: 'Quadratics & nonlinear math', symbol: 'x²', weight: 35 },
   data: { name: 'Problem-Solving & Data', short: 'Rates, ratios & statistics', symbol: '%', weight: 15 },
@@ -14,7 +14,7 @@ const DOMAINS = {
 
 // These are original practice questions aligned to publicly described SAT Math skills.
 // They are not copied from or endorsed by College Board.
-const QUESTION_BANK = [
+const MATH_BANK = [
   {
     id: 'alg-01', domain: 'algebra', skill: 'Linear equations in one variable', difficulty: 'foundation', diagnostic: true,
     prompt: 'If 5x − 7 = 3x + 9, what is the value of x?',
@@ -287,7 +287,7 @@ const QUESTION_BANK = [
     hint: 'Compare 90° with the full 360°.', explanation: '90/360 = 1/4.'
   }];
 
-QUESTION_BANK.push(...[
+MATH_BANK.push(...[
   {
     "id": "expanded-1",
     "domain": "algebra",
@@ -2210,15 +2210,102 @@ QUESTION_BANK.push(...[
   }
 ]);
 
-QUESTION_BANK.push(...(window.ORBIT_EXTRA_QUESTIONS || []));
+MATH_BANK.push(...(window.ORBIT_EXTRA_QUESTIONS || []));
 
-const DIAGNOSTIC_IDS = QUESTION_BANK.filter(question => question.diagnostic).map(question => question.id);
-const questionById = id => QUESTION_BANK.find(question => question.id === id);
+// ---------- Subjects: Math and Reading & Writing ----------
+// Each subject has its own domains, bank and diagnostic. Practice attempts for both live in one
+// attempts list; a question's domain says which subject it belongs to.
+const RW_DOMAINS = {
+  info: { name: 'Information & Ideas', short: 'Main ideas, inferences & evidence', symbol: '¶', weight: 26 },
+  craft: { name: 'Craft & Structure', short: 'Words in context, purpose & paired texts', symbol: 'Aa', weight: 28 },
+  expression: { name: 'Expression of Ideas', short: 'Transitions & using notes', symbol: '→', weight: 20 },
+  conventions: { name: 'Standard English Conventions', short: 'Punctuation, verbs & sentence structure', symbol: ';', weight: 26 }
+};
+const RW_BANK = window.SCORELEAP_RW_QUESTIONS || [];
+const RW_HINTS = window.SCORELEAP_RW_HINTS || {};
+RW_BANK.forEach(question => { question.hint = RW_HINTS[question.skill] || 'Reread the question, then check each choice against the text.'; });
+const SUBJECTS = {
+  math: { name: 'Math', domains: MATH_DOMAINS, bank: MATH_BANK, secondsPerQuestion: 95, diagnosticName: 'SAT Math diagnostic' },
+  rw: { name: 'Reading & Writing', domains: RW_DOMAINS, bank: RW_BANK, secondsPerQuestion: 71, diagnosticName: 'Reading & Writing diagnostic' }
+};
+const ALL_QUESTIONS = new Map([...MATH_BANK, ...RW_BANK].map(question => [question.id, question]));
+const questionById = id => ALL_QUESTIONS.get(id);
+const subjectOfDomain = domain => (RW_DOMAINS[domain] ? 'rw' : 'math');
+
+let subject = 'math';
+let DOMAINS = MATH_DOMAINS;
+let QUESTION_BANK = MATH_BANK;
+const isRw = () => subject === 'rw';
+const diagnosticIds = () => QUESTION_BANK.filter(question => question.diagnostic).map(question => question.id);
+const inSubject = item => subjectOfDomain(item.domain) === subject;
+const subjectAttempts = () => state.attempts.filter(inSubject);
+// Math keeps its diagnostic in state.diagnostic (saved progress predates subjects); R&W uses state.rwDiagnostic.
+const diagnosticState = () => (isRw() ? state.rwDiagnostic : state.diagnostic);
+
+function applySubject() {
+  const next = state.subject === 'rw' && RW_BANK.length ? 'rw' : 'math';
+  const changed = next !== subject;
+  subject = next;
+  DOMAINS = SUBJECTS[subject].domains;
+  QUESTION_BANK = SUBJECTS[subject].bank;
+  document.documentElement.dataset.activeSubject = subject;
+  document.querySelectorAll('[data-subject]').forEach(button => {
+    const active = button.dataset.subject === subject;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  const select = document.querySelector('#domain-select');
+  if (select && select.dataset.forSubject !== subject) {
+    select.innerHTML = `<option value="all">All domains</option>${Object.entries(DOMAINS).map(([id, domain]) => `<option value="${id}">${escapeHtml(domain.name)}</option>`).join('')}`;
+    select.dataset.forSubject = subject;
+  }
+  const timerHint = document.querySelector('#timer-hint');
+  if (timerHint) timerHint.textContent = `About ${SUBJECTS[subject].secondsPerQuestion} seconds per question`;
+  return changed;
+}
+
+function setSubject(next) {
+  if (next === subject || !SUBJECTS[next]) return;
+  state.subject = next;
+  saveState();
+  applySubject();
+  clearInterval(timerInterval);
+  currentQuestion = null;
+  document.querySelector('#question-card').innerHTML = `<div class="empty-practice"><h2>Ready when you are</h2><p>Choose a session style, then start with one question at a time.</p><button class="primary-button" type="button" data-start-practice>Start smart practice</button></div>`;
+  routeTo(location.hash.slice(1) || 'home');
+  showToast(`Switched to ${SUBJECTS[next].name}.`);
+}
+
+// Reading & Writing passages: "Text 1"/"Text 2" labels, "a | b" table rows, "• " bullet notes, ____ blanks.
+function passageHtml(text) {
+  if (!text) return '';
+  const blank = value => escapeHtml(value).replace(/_{3,}/g, '<span class="blank" aria-label="blank">______</span>');
+  const blocks = text.split(/\n\n+/).map(block => {
+    const lines = block.split('\n');
+    if (lines.length > 1 && lines.every(line => line.includes(' | '))) {
+      const [head, ...rows] = lines.map(line => line.split(' | '));
+      return `<table class="passage-table"><thead><tr>${head.map(cell => `<th scope="col">${blank(cell)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((cell, i) => i ? `<td>${blank(cell)}</td>` : `<th scope="row">${blank(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    let html = '', list = [];
+    const flush = () => { if (list.length) html += `<ul>${list.join('')}</ul>`; list = []; };
+    lines.forEach(line => {
+      if (line.startsWith('• ')) { list.push(`<li>${blank(line.slice(2))}</li>`); return; }
+      flush();
+      if (/^Text [12]$/.test(line.trim())) html += `<h3 class="passage-label">${escapeHtml(line.trim())}</h3>`;
+      else if (line.trim()) html += `<p>${blank(line)}</p>`;
+    });
+    flush();
+    return html;
+  });
+  return `<div class="passage">${blocks.join('')}</div>`;
+}
 
 function createDefaultState() {
   return {
     profile: null,
     diagnostic: { completed: false, answers: [], completedAt: null },
+    rwDiagnostic: { completed: false, answers: [], completedAt: null },
+    subject: 'math',
     attempts: [],
     studyDays: {},
     sessionMinutes: 0,
@@ -2271,6 +2358,7 @@ function loadState() {
       ...createDefaultState(),
       ...saved,
       diagnostic: { ...createDefaultState().diagnostic, ...(saved.diagnostic || {}) },
+      rwDiagnostic: { ...createDefaultState().rwDiagnostic, ...(saved.rwDiagnostic || {}) },
       attempts: Array.isArray(saved.attempts) ? saved.attempts : [],
       studyDays: saved.studyDays && typeof saved.studyDays === 'object' ? saved.studyDays : {},
       tests: Array.isArray(saved.tests) ? saved.tests : []
@@ -2321,7 +2409,7 @@ function recordStudy(minutes = 2) {
 function domainStats(domain) {
   const attempts = state.attempts.filter(attempt => attempt.domain === domain);
   const correct = attempts.filter(attempt => attempt.correct).length;
-  const diagnostic = state.diagnostic.answers.filter(answer => answer.domain === domain);
+  const diagnostic = (subjectOfDomain(domain) === 'rw' ? state.rwDiagnostic : state.diagnostic).answers.filter(answer => answer.domain === domain);
   const diagnosticCorrect = diagnostic.filter(answer => answer.correct).length;
   const total = attempts.length + diagnostic.length;
   const totalCorrect = correct + diagnosticCorrect;
@@ -2329,9 +2417,10 @@ function domainStats(domain) {
 }
 
 function overallStats() {
-  const practiceCorrect = state.attempts.filter(attempt => attempt.correct).length;
-  const diagnosticCorrect = state.diagnostic.answers.filter(answer => answer.correct).length;
-  const total = state.attempts.length + state.diagnostic.answers.length;
+  const attempts = subjectAttempts(), answers = diagnosticState().answers;
+  const practiceCorrect = attempts.filter(attempt => attempt.correct).length;
+  const diagnosticCorrect = answers.filter(answer => answer.correct).length;
+  const total = attempts.length + answers.length;
   return { total, correct: practiceCorrect + diagnosticCorrect, accuracy: total ? Math.round((practiceCorrect + diagnosticCorrect) / total * 100) : 0 };
 }
 
@@ -2374,6 +2463,7 @@ function routeTo(route) {
     if (button.classList.contains('nav-button')) active ? button.setAttribute('aria-current', 'page') : button.removeAttribute('aria-current');
   });
   if (location.hash !== `#${next}`) history.replaceState(null, '', `#${next}`);
+  applySubject();
   document.querySelector('#profile-panel').hidden = true;
   document.querySelector('#profile-button').setAttribute('aria-expanded', 'false');
   if (next === 'home') renderHome();
@@ -2385,13 +2475,14 @@ function routeTo(route) {
 }
 
 function renderHome() {
+  applySubject();
   const profile = state.profile || { name: 'Student', startingScore: 540, targetScore: 680 };
   const estimate = estimatedScore();
   const pointsToGo = Math.max(0, profile.targetScore - estimate);
   const progress = profile.targetScore === profile.startingScore ? 100 : clamp((estimate - profile.startingScore) / (profile.targetScore - profile.startingScore) * 100, 0, 100);
   const days = daysUntilTest();
   const weakest = Object.keys(DOMAINS).sort((a, b) => domainStats(a).accuracy - domainStats(b).accuracy)[0];
-  const hasData = state.diagnostic.completed || state.attempts.length;
+  const hasData = diagnosticState().completed || subjectAttempts().length;
 
   document.querySelector('#profile-initial').textContent = profile.name.slice(0, 1).toUpperCase();
   document.querySelector('#home-title').textContent = `Let’s build your next ${Math.max(0, profile.targetScore - profile.startingScore)} points, ${profile.name}.`;
@@ -2406,12 +2497,31 @@ function renderHome() {
   document.querySelector('#score-ring').style.setProperty('--score-angle', `${Math.max(18, progress * 3.6)}deg`);
   document.querySelector('#track-start').textContent = `${profile.startingScore} start`;
   document.querySelector('#track-goal').textContent = `${profile.targetScore} goal`;
+  document.querySelector('#score-title').textContent = 'Your reported score';
+  document.querySelector('#score-unit').textContent = 'reported';
+  document.querySelector('.goal-chip').hidden = false;
+  if (isRw()) {
+    const stats = overallStats();
+    document.querySelector('#home-title').textContent = `Let’s sharpen your reading and writing, ${profile.name}.`;
+    document.querySelector('.goal-chip').hidden = true;
+    document.querySelector('#score-title').textContent = 'Reading & Writing accuracy';
+    document.querySelector('#score-unit').textContent = 'accuracy';
+    document.querySelector('#estimated-score').textContent = stats.total ? `${stats.accuracy}%` : '—';
+    document.querySelector('#points-to-go').textContent = stats.total ? `${stats.total} question${stats.total === 1 ? '' : 's'} answered` : 'No questions yet';
+    document.querySelector('#score-message').textContent = 'Practice accuracy across the four Reading and Writing domains. Your score goal in settings is for Math; use Bluebook to measure your full SAT score.';
+    document.querySelector('#trend-badge').textContent = diagnosticState().completed ? 'Diagnostic done' : 'Not started';
+    document.querySelector('#score-track-fill').style.width = `${stats.accuracy}%`;
+    document.querySelector('#score-ring').style.setProperty('--score-angle', `${Math.max(18, stats.accuracy * 3.6)}deg`);
+    document.querySelector('#track-start').textContent = '0%';
+    document.querySelector('#track-goal').textContent = '100%';
+  }
 
-  const missionTitle = state.diagnostic.completed ? `Strengthen ${DOMAINS[weakest].name}` : 'Find your starting point';
-  const missionCopy = state.diagnostic.completed ? `Your current practice shows the biggest opportunity in ${DOMAINS[weakest].short.toLowerCase()}. Scoreleap will start there and adjust as you improve.` : 'Take a 10-question diagnostic so Scoreleap can build a study path around your strengths and gaps.';
+  const diagnosticDone = diagnosticState().completed;
+  const missionTitle = diagnosticDone ? `Strengthen ${DOMAINS[weakest].name}` : 'Find your starting point';
+  const missionCopy = diagnosticDone ? `Your current practice shows the biggest opportunity in ${DOMAINS[weakest].short.toLowerCase()}. Scoreleap will start there and adjust as you improve.` : `Take a ${diagnosticIds().length}-question ${isRw() ? 'Reading & Writing ' : ''}diagnostic so Scoreleap can build a study path around your strengths and gaps.`;
   document.querySelector('#mission-title').textContent = missionTitle;
   document.querySelector('#mission-copy').textContent = missionCopy;
-  document.querySelector('#mission-button').innerHTML = state.diagnostic.completed ? 'Start focused practice <span aria-hidden="true">→</span>' : 'Start diagnostic <span aria-hidden="true">→</span>';
+  document.querySelector('#mission-button').innerHTML = diagnosticDone ? 'Start focused practice <span aria-hidden="true">→</span>' : 'Start diagnostic <span aria-hidden="true">→</span>';
 
   document.querySelector('#focus-grid').innerHTML = Object.entries(DOMAINS).map(([id, domain]) => {
     const stats = domainStats(id);
@@ -2495,7 +2605,9 @@ function chooseQuestion(preferredId = null) {
   const seen = new Set(state.attempts.map(a => a.questionId));
   const unseen = pool.filter(q => !seen.has(q.id) && q.id !== state.lastQuestionId);
   const fresh = unseen.length ? unseen : pool.filter(question => !recentIds.has(question.id) && question.id !== state.lastQuestionId);
-  const candidates = fresh.length ? fresh : pool.filter(question => question.id !== state.lastQuestionId);
+  let candidates = fresh.length ? fresh : pool.filter(question => question.id !== state.lastQuestionId);
+  const lastFamily = questionById(state.lastQuestionId)?.family;
+  if (lastFamily) { const other = candidates.filter(question => question.family !== lastFamily); if (other.length) candidates = other; }
   currentQuestion = preferredId ? questionById(preferredId) : (candidates.length ? candidates : pool)[Math.floor(Math.random() * (candidates.length || pool.length))];
   selectedAnswer = null;
   questionAnswered = false;
@@ -2512,7 +2624,8 @@ function renderQuestion() {
   const letters = ['A', 'B', 'C', 'D'];
   document.querySelector('#question-card').innerHTML = `
     <div class="question-meta"><span>${domain.name} · ${escapeHtml(currentQuestion.skill)}${isSpr(currentQuestion) ? ' · Grid-in' : ''}</span><span class="difficulty">${currentQuestion.difficulty}</span><span class="question-timer" id="question-timer">0:00</span></div>
-    <h2 class="question-prompt">${escapeHtml(currentQuestion.prompt)}</h2>
+    ${passageHtml(currentQuestion.passage)}
+    <h2 class="question-prompt${currentQuestion.passage ? ' with-passage' : ''}">${escapeHtml(currentQuestion.prompt)}</h2>
     ${currentQuestion.figure ? figureHtml(currentQuestion.figure) : ''}
     ${isSpr(currentQuestion)
       ? `<div class="spr-box"><label for="spr-input">Your answer <small>Grid-in</small></label><input id="spr-input" class="spr-input" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="6"><p class="spr-preview" id="spr-preview"></p><p class="spr-rules">${SPR_RULES}</p></div>`
@@ -2520,7 +2633,7 @@ function renderQuestion() {
       ${currentQuestion.options.map((option, index) => `<button class="option" type="button" role="radio" aria-checked="false" data-answer="${index}"><span class="option-letter">${letters[index]}</span><span>${escapeHtml(option)}</span></button>`).join('')}
     </div>`}
     <div id="question-support" aria-live="polite"></div>
-    <details class="hint-box"><summary>Formula guide & study tips</summary><p>${studyGuide(currentQuestion.domain)}</p><p>Write down what the question asks. Choose a method, work it out on paper, then check your answer in the original problem.</p><p><b>Desmos strategy:</b> ${DESMOS_TIP}</p><p><b>Free resources for this topic</b></p><ul class="resource-links">${resourceLinks(currentQuestion.domain)}</ul></details>
+    <details class="hint-box"><summary>${isRw() ? 'Strategy guide & study tips' : 'Formula guide & study tips'}</summary><p>${studyGuide(currentQuestion.domain)}</p>${isRw() ? '<p>Read the question first so you know what to look for, then read the text. Predict an answer before you look at the choices, and eliminate any choice the text doesn’t support.</p>' : `<p>Write down what the question asks. Choose a method, work it out on paper, then check your answer in the original problem.</p><p><b>Desmos strategy:</b> ${DESMOS_TIP}</p>`}<p><b>Free resources for this topic</b></p><ul class="resource-links">${resourceLinks(currentQuestion.domain)}</ul></details>
     <div class="question-actions"><button class="hint-button" type="button" id="show-hint">Give me a hint</button><button class="primary-button" type="button" id="check-answer" disabled>Check answer</button></div>`;
 }
 
@@ -2533,7 +2646,7 @@ function startTimer() {
   const update = () => {
     const seconds = Math.floor((Date.now() - questionStartedAt) / 1000);
     timer.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-    timer.style.color = seconds > 95 ? 'var(--red)' : '';
+    timer.style.color = seconds > SUBJECTS[subject].secondsPerQuestion ? 'var(--red)' : '';
   };
   update();
   timerInterval = setInterval(update, 1000);
@@ -2580,10 +2693,10 @@ function submitAnswer() {
     if (index === currentQuestion.answer) option.classList.add('correct');
     if (index === selectedAnswer && !correct) option.classList.add('incorrect');
   });
-  document.querySelector('#question-support').innerHTML = `<div class="feedback-box ${correct ? 'correct' : 'incorrect'}"><strong>${correct ? 'Correct — check your reasoning below.' : 'Let’s work through it.'}</strong><p>Answer: ${escapeHtml(spr ? currentQuestion.answer : currentQuestion.options[currentQuestion.answer])}</p>${why ? `<p class="mistake-note"><b>About your answer, ${escapeHtml(spr ? response : currentQuestion.options[response])}:</b> ${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(currentQuestion.explanation)}</p>${currentQuestion.rule ? `<p><b>Rule:</b> ${escapeHtml(currentQuestion.rule)}</p>` : ''}<p><b>Remember:</b> ${escapeHtml(currentQuestion.hint)}</p><label for="reflection">What will you remember next time?</label><textarea id="reflection" rows="2" maxlength="300" placeholder="Example: subtract the fixed fee before dividing."></textarea><button class="secondary-button" type="button" id="save-reflection">Save my note</button></div>`;
+  document.querySelector('#question-support').innerHTML = `<div class="feedback-box ${correct ? 'correct' : 'incorrect'}"><strong>${correct ? 'Correct — check your reasoning below.' : 'Let’s work through it.'}</strong><p>Answer: ${escapeHtml(spr ? currentQuestion.answer : currentQuestion.options[currentQuestion.answer])}</p>${why ? `<p class="mistake-note"><b>About your answer, ${escapeHtml(spr ? response : currentQuestion.options[response])}:</b> ${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(currentQuestion.explanation)}</p>${currentQuestion.rule ? `<p><b>Rule:</b> ${escapeHtml(currentQuestion.rule)}</p>` : ''}<p><b>Remember:</b> ${escapeHtml(currentQuestion.hint)}</p><label for="reflection">What will you remember next time?</label><textarea id="reflection" rows="2" maxlength="300" placeholder="${isRw() ? 'Example: check whether both sides of a semicolon are complete sentences.' : 'Example: subtract the fixed fee before dividing.'}"></textarea><button class="secondary-button" type="button" id="save-reflection">Save my note</button></div>`;
   const actions = document.querySelector('.question-actions');
   actions.innerHTML = `<button class="secondary-button" type="button" id="similar-question">Try a similar question</button><button class="primary-button" type="button" id="next-question">Next question →</button>`;
-  const today = state.attempts.filter(a => a.date.slice(0, 10) === todayKey()).length;
+  const today = state.attempts.filter(a => a.source !== 'test' && a.date.slice(0, 10) === todayKey()).length;
   document.querySelector('#question-support').insertAdjacentHTML('beforeend', `<p class="hint-box">${today} questions practiced today · ${today >= 10 ? 'Daily goal reached. Take a break or keep learning.' : `${10 - today} more to your daily goal of 10.`}</p>`);
 }
 
@@ -2604,6 +2717,22 @@ const RESOURCES = {
     { name: 'Seeing Theory (Brown University)', url: 'https://seeing-theory.brown.edu/', use: 'Interactive visuals of probability and distributions.' },
     { name: 'OpenIntro Statistics', url: 'https://www.openintro.org/book/os/', use: 'Free open-source statistics textbook.' }
   ],
+  info: [
+    { name: 'Purdue OWL: Reading Strategies', url: 'https://owl.purdue.edu/owl/general_writing/the_writing_process/reading_strategies/index.html', use: 'How to find a writer’s main point and the evidence behind it.' }
+  ],
+  craft: [
+    { name: 'Merriam-Webster Dictionary', url: 'https://www.merriam-webster.com/', use: 'Check the different meanings of a word and example sentences for each.' }
+  ],
+  expression: [
+    { name: 'Purdue OWL: Transitional Devices', url: 'https://owl.purdue.edu/owl/general_writing/mechanics/transitions_and_transitional_devices/index.html', use: 'Transition words grouped by the relationship they signal.' }
+  ],
+  conventions: [
+    { name: 'Purdue OWL: Punctuation', url: 'https://owl.purdue.edu/owl/general_writing/punctuation/index.html', use: 'Commas, semicolons, colons and apostrophes, with examples.' },
+    { name: 'Purdue OWL: Subject-Verb Agreement', url: 'https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html', use: 'How to find the subject and match the verb to it.' }
+  ],
+  rwAll: [
+    { name: 'Khan Academy Official Digital SAT', url: 'https://www.khanacademy.org/digital-sat', use: 'Free official lessons and practice, made with College Board.' }
+  ],
   geometry: [
     { name: 'GeoGebra Geometry', url: 'https://www.geogebra.org/geometry', use: 'Draw triangles, circles, and angles to see why formulas work.' },
     { name: 'Mathigon', url: 'https://mathigon.org/courses', use: 'Interactive lessons on triangles, circles, and trigonometry.' }
@@ -2615,11 +2744,11 @@ const DESMOS_TIP = 'On the digital SAT, a Desmos graphing calculator is built in
 const resourceItem = item => `<li><a href="${item.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.name)} <span aria-hidden="true">↗</span></a><small>${escapeHtml(item.use)}</small></li>`;
 
 function resourceLinks(domain) {
-  return [...RESOURCES[domain], ...RESOURCES.all].map(resourceItem).join('');
+  return [...RESOURCES[domain], ...RESOURCES[subjectOfDomain(domain) === 'rw' ? 'rwAll' : 'all']].map(resourceItem).join('');
 }
 
 function renderResources() {
-  const groups = [...Object.entries(DOMAINS).map(([key, domain]) => [domain.name, RESOURCES[key]]), ['Every domain', RESOURCES.all]];
+  const groups = [...Object.entries(DOMAINS).map(([key, domain]) => [domain.name, RESOURCES[key]]), ['Every domain', RESOURCES[isRw() ? 'rwAll' : 'all']]];
   document.querySelector('#resource-list').innerHTML = groups.map(([title, items]) =>
     `<div class="resource-group"><h3>${title}</h3><ul class="resource-links">${items.map(resourceItem).join('')}</ul></div>`
   ).join('');
@@ -2630,7 +2759,11 @@ function studyGuide(domain) {
     algebra: 'Linear equations: do the same operation to both sides. Slope = change in y ÷ change in x. Line: y = mx + b. Systems: substitution or elimination. Reverse an inequality only when multiplying or dividing by a negative number.',
     advanced: 'Quadratics: set each factor equal to zero. Vertex form: a(x − h)² + k. Vertex x-coordinate: −b/(2a). Exponents: multiply same bases → add powers; divide → subtract powers. Growth model: initial amount × (1 + rate)^time. Check radical solutions in the original equation.',
     geometry: 'Triangle area = bh/2. Circle area = πr²; circumference = 2πr. Cylinder volume = πr²h. Right triangles: a² + b² = c². SOH-CAH-TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent. Similar figures: lengths scale by k, areas by k².',
-    data: 'Percent change = (new − old)/old × 100%. Mean = sum/count. Probability = favorable outcomes/total outcomes. Keep units consistent. Residual = observed − predicted.'
+    data: 'Percent change = (new − old)/old × 100%. Mean = sum/count. Probability = favorable outcomes/total outcomes. Keep units consistent. Residual = observed − predicted.',
+    info: 'Main idea: the claim the whole text supports, not one detail. Inference: what must be true based only on the text. Evidence: choose the statement that directly supports the claim. Tables: read titles and labels, and compare percentages when groups differ in size.',
+    craft: 'Words in context: predict a word, then match its meaning, not its most common use. Purpose and structure: ask what job a sentence does (example, cause, test, result). Paired texts: decide whether the second writer agrees, disagrees, or adds a condition.',
+    expression: 'Transitions: name the relationship first (result: therefore, thus; contrast: however, by contrast; example: for example; sequence: next, then). Notes questions: reread the goal and pick the choice that meets it using accurate details.',
+    conventions: 'A comma alone can’t join two complete sentences. A semicolon joins two complete sentences. A colon follows a complete sentence and introduces a list or explanation. Match verbs to the real subject, keep tense consistent, and keep list items parallel.'
   }[domain];
 }
 
@@ -2647,14 +2780,15 @@ function similarQuestion() {
 function outstandingMistakes() {
   const status = new Map();
   state.attempts.forEach(attempt => status.set(attempt.questionId, attempt));
-  return [...status.values()].filter(attempt => !attempt.correct).reverse();
+  return [...status.values()].filter(attempt => !attempt.correct && inSubject(attempt)).reverse();
 }
 
 function renderReview() {
+  applySubject();
   const mistakes = outstandingMistakes();
   const schedule = reviewSchedule(), plans = new Map(schedule.map(item => [item.questionId, item])), due = schedule.filter(item => item.due <= Date.now());
   document.querySelector('#review-due-panel').innerHTML = !schedule.length ? '' : `<div><span class="eyebrow">Spaced review</span><h2>${due.length ? `${due.length} question${due.length === 1 ? '' : 's'} due today` : `Nothing due today. Next review ${shortDate(nextReviewDate())}.`}</h2><p>Missed questions come back after 1, then 3, 7, and 21 days. Get a question right at each review and it counts as mastered.</p></div>${due.length ? '<button class="primary-button" type="button" data-review-due>Start spaced review</button>' : ''}`;
-  const resolved = new Set(state.attempts.filter(attempt => attempt.correct).map(attempt => attempt.questionId));
+  const resolved = new Set(subjectAttempts().filter(attempt => attempt.correct).map(attempt => attempt.questionId));
   const fastestOpportunity = Object.keys(DOMAINS).sort((a, b) => domainStats(a).accuracy - domainStats(b).accuracy)[0];
   document.querySelector('#review-summary').innerHTML = `
     <article class="summary-card"><strong>${mistakes.length}</strong><small>Ready to retry</small></article>
@@ -2671,16 +2805,18 @@ function renderReview() {
     if (!question) return '';
     const why = mistakeFor(question, attempt.selected), plan = plans.get(question.id);
     const planText = plan ? `${plan.due <= Date.now() ? 'Due for review today' : `Next review ${shortDate(plan.due)}`} · review ${plan.step + 1} of ${REVIEW_INTERVALS.length}` : '';
-    return `<article class="mistake-item"><div><span class="mistake-domain">${DOMAINS[question.domain].name} · ${escapeHtml(question.skill)}${planText ? ` · ${planText}` : ''}</span><h3>${escapeHtml(question.prompt)}</h3>${why ? `<p class="mistake-note"><b>You ${isSpr(question) ? 'entered' : 'chose'} ${escapeHtml(isSpr(question) ? attempt.selected : question.options[attempt.selected])}:</b> ${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(question.explanation)}</p>${question.rule ? `<p><b>Rule:</b> ${escapeHtml(question.rule)}</p>` : ''}${attempt.note ? `<p><b>My takeaway:</b> ${escapeHtml(attempt.note)}</p>` : ''} </div><button class="secondary-button" type="button" data-retry="${question.id}">Retry question</button></article>`;
+    return `<article class="mistake-item"><div><span class="mistake-domain">${DOMAINS[question.domain].name} · ${escapeHtml(question.skill)}${planText ? ` · ${planText}` : ''}</span>${question.passage ? `<details class="review-passage"><summary>Show the text</summary>${passageHtml(question.passage)}</details>` : ''}<h3>${escapeHtml(question.prompt)}</h3>${why ? `<p class="mistake-note"><b>You ${isSpr(question) ? 'entered' : 'chose'} ${escapeHtml(isSpr(question) ? attempt.selected : question.options[attempt.selected])}:</b> ${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(question.explanation)}</p>${question.rule ? `<p><b>Rule:</b> ${escapeHtml(question.rule)}</p>` : ''}${attempt.note ? `<p><b>My takeaway:</b> ${escapeHtml(attempt.note)}</p>` : ''} </div><button class="secondary-button" type="button" data-retry="${question.id}">Retry question</button></article>`;
   }).join('');
 }
 
 function renderProgress() {
+  applySubject();
   const stats = overallStats();
-  const averageSeconds = state.attempts.length ? Math.round(state.attempts.reduce((sum, attempt) => sum + (attempt.seconds || 0), 0) / state.attempts.length) : 0;
+  const attempts = subjectAttempts(), diagnostic = diagnosticState();
+  const averageSeconds = attempts.length ? Math.round(attempts.reduce((sum, attempt) => sum + (attempt.seconds || 0), 0) / attempts.length) : 0;
   const totalMinutes = Object.values(state.studyDays).reduce((sum, minutes) => sum + Number(minutes || 0), 0);
   document.querySelector('#metrics-grid').innerHTML = `
-    <article class="metric-card"><strong>${estimatedScore()}</strong><small>Reported score</small></article>
+    <article class="metric-card"><strong>${isRw() ? attempts.length : estimatedScore()}</strong><small>${isRw() ? 'Questions answered' : 'Reported score'}</small></article>
     <article class="metric-card"><strong>${stats.accuracy}%</strong><small>Overall accuracy</small></article>
     <article class="metric-card"><strong>${averageSeconds || '—'}${averageSeconds ? 's' : ''}</strong><small>Average pace</small></article>
     <article class="metric-card"><strong>${totalMinutes}</strong><small>Minutes practiced</small></article>`;
@@ -2689,14 +2825,17 @@ function renderProgress() {
     return `<div class="domain-progress-row"><strong>${domain.name}</strong><div class="progress-bar"><i style="width:${stats.accuracy}%"></i></div><span>${stats.total ? `${stats.accuracy}%` : 'Not started'}</span></div>`;
   }).join('');
   const history = [
-    ...state.diagnostic.answers.length ? [{ date: state.diagnostic.completedAt, name: 'SAT Math diagnostic', result: `${state.diagnostic.answers.filter(item => item.correct).length}/${state.diagnostic.answers.length}`, good: true }] : [],
-    ...state.tests.slice(-3).reverse().map(record => { const { correct, total } = testScore(record); return { date: record.date, name: record.kind === 'section' ? 'Full Math section' : 'Timed practice module', result: `${correct}/${total}`, good: correct / total >= 0.7 }; }),
-    ...state.attempts.slice(-12).reverse().map(attempt => ({ date: attempt.date, name: questionById(attempt.questionId)?.skill || 'Practice question', result: attempt.correct ? 'Correct' : 'Review', good: attempt.correct }))
+    ...diagnostic.answers.length ? [{ date: diagnostic.completedAt, name: SUBJECTS[subject].diagnosticName, result: `${diagnostic.answers.filter(item => item.correct).length}/${diagnostic.answers.length}`, good: true }] : [],
+    ...(isRw() ? [] : state.tests).slice(-3).reverse().map(record => { const { correct, total } = testScore(record); return { date: record.date, name: record.kind === 'section' ? 'Full Math section' : 'Timed practice module', result: `${correct}/${total}`, good: correct / total >= 0.7 }; }),
+    ...attempts.slice(-12).reverse().map(attempt => ({ date: attempt.date, name: questionById(attempt.questionId)?.skill || 'Practice question', result: attempt.correct ? 'Correct' : 'Review', good: attempt.correct }))
   ];
   document.querySelector('#history-list').innerHTML = history.length ? history.map(item => `<div class="history-row"><time>${new Date(item.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</time><strong>${escapeHtml(item.name)}</strong><span class="history-result ${item.good ? 'good' : ''}">${item.result}</span></div>`).join('') : '<div class="empty-state">Complete the diagnostic or a practice question to start your history.</div>';
 }
 
+let diagnosticQuestions = [];
+
 function openDiagnostic() {
+  diagnosticQuestions = diagnosticIds();
   diagnosticIndex = -1;
   diagnosticAnswers = [];
   renderDiagnostic();
@@ -2706,18 +2845,18 @@ function openDiagnostic() {
 function renderDiagnostic() {
   const container = document.querySelector('#diagnostic-content');
   if (diagnosticIndex === -1) {
-    container.innerHTML = `<div class="diagnostic-intro"><span class="empty-icon" aria-hidden="true">${DIAGNOSTIC_IDS.length}</span><span class="eyebrow">Quick calibration</span><h1 id="diagnostic-title">Find the skills behind the score.</h1><p>Answer ${DIAGNOSTIC_IDS.length} original SAT-style questions across all four math domains. Take your best shot and use scratch paper. There is no penalty for guessing.</p><button class="primary-button" type="button" id="begin-diagnostic">Begin diagnostic</button></div>`;
+    container.innerHTML = `<div class="diagnostic-intro"><span class="empty-icon" aria-hidden="true">${diagnosticQuestions.length}</span><span class="eyebrow">Quick calibration</span><h1 id="diagnostic-title">Find the skills behind the score.</h1><p>Answer ${diagnosticQuestions.length} original SAT-style questions across all four ${isRw() ? 'Reading and Writing' : 'math'} domains. Take your best shot${isRw() ? '' : ' and use scratch paper'}. There is no penalty for guessing.</p><button class="primary-button" type="button" id="begin-diagnostic">Begin diagnostic</button></div>`;
     return;
   }
-  if (diagnosticIndex >= DIAGNOSTIC_IDS.length) {
+  if (diagnosticIndex >= diagnosticQuestions.length) {
     finishDiagnostic();
     return;
   }
-  const question = questionById(DIAGNOSTIC_IDS[diagnosticIndex]);
-  container.innerHTML = `<div class="diagnostic-header"><span class="diagnostic-count">Question ${diagnosticIndex + 1} of ${DIAGNOSTIC_IDS.length}</span><div class="diagnostic-progress"><i style="width:${(diagnosticIndex / DIAGNOSTIC_IDS.length) * 100}%"></i></div><button class="close-button" type="button" id="close-diagnostic" aria-label="Close diagnostic">×</button></div>
-    <span class="eyebrow">${DOMAINS[question.domain].name}</span><h2 class="question-prompt" id="diagnostic-title">${escapeHtml(question.prompt)}</h2>
+  const question = questionById(diagnosticQuestions[diagnosticIndex]);
+  container.innerHTML = `<div class="diagnostic-header"><span class="diagnostic-count">Question ${diagnosticIndex + 1} of ${diagnosticQuestions.length}</span><div class="diagnostic-progress"><i style="width:${(diagnosticIndex / diagnosticQuestions.length) * 100}%"></i></div><button class="close-button" type="button" id="close-diagnostic" aria-label="Close diagnostic">×</button></div>
+    <span class="eyebrow">${DOMAINS[question.domain].name}</span>${passageHtml(question.passage)}<h2 class="question-prompt${question.passage ? ' with-passage' : ''}" id="diagnostic-title">${escapeHtml(question.prompt)}</h2>
     <div class="options" role="radiogroup" aria-label="Diagnostic answer choices">${question.options.map((option, index) => `<button class="option" type="button" role="radio" aria-checked="false" data-diagnostic-answer="${index}"><span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${escapeHtml(option)}</span></button>`).join('')}</div>
-    <div class="question-actions"><span class="question-meta">Choose your best answer</span><button class="primary-button" type="button" id="diagnostic-next" disabled>${diagnosticIndex === DIAGNOSTIC_IDS.length - 1 ? 'See my plan' : 'Next question'} →</button></div>`;
+    <div class="question-actions"><span class="question-meta">Choose your best answer</span><button class="primary-button" type="button" id="diagnostic-next" disabled>${diagnosticIndex === diagnosticQuestions.length - 1 ? 'See my plan' : 'Next question'} →</button></div>`;
 }
 
 function selectDiagnosticAnswer(index) {
@@ -2733,14 +2872,14 @@ function advanceDiagnostic() {
   const nextButton = document.querySelector('#diagnostic-next');
   if (!nextButton || nextButton.disabled || nextButton.dataset.answer === undefined) return;
   const selected = Number(nextButton.dataset.answer);
-  const question = questionById(DIAGNOSTIC_IDS[diagnosticIndex]);
+  const question = questionById(diagnosticQuestions[diagnosticIndex]);
   diagnosticAnswers.push({ questionId: question.id, domain: question.domain, correct: selected === question.answer, selected });
   diagnosticIndex += 1;
   renderDiagnostic();
 }
 
 function finishDiagnostic() {
-  state.diagnostic = { completed: true, answers: diagnosticAnswers, completedAt: new Date().toISOString() };
+  state[isRw() ? 'rwDiagnostic' : 'diagnostic'] = { completed: true, answers: diagnosticAnswers, completedAt: new Date().toISOString() };
   recordStudy(12);
   saveState();
   const correct = diagnosticAnswers.filter(answer => answer.correct).length;
@@ -2751,7 +2890,7 @@ function finishDiagnostic() {
     };
     return rate(a) - rate(b);
   })[0];
-  document.querySelector('#diagnostic-content').innerHTML = `<div class="diagnostic-results"><span class="eyebrow">Plan calibrated</span><h1 id="diagnostic-title">Your starting path is ready.</h1><div class="diagnostic-score"><strong>${correct}/${DIAGNOSTIC_IDS.length}</strong><small>diagnostic</small></div><p>Start with <strong>${DOMAINS[weakest].name}</strong>, then build breadth across all four domains.</p><div class="result-domains">${Object.entries(DOMAINS).map(([id, domain]) => {
+  document.querySelector('#diagnostic-content').innerHTML = `<div class="diagnostic-results"><span class="eyebrow">Plan calibrated</span><h1 id="diagnostic-title">Your starting path is ready.</h1><div class="diagnostic-score"><strong>${correct}/${diagnosticQuestions.length}</strong><small>diagnostic</small></div><p>Start with <strong>${DOMAINS[weakest].name}</strong>, then build breadth across all four domains.</p><div class="result-domains">${Object.entries(DOMAINS).map(([id, domain]) => {
     const items = diagnosticAnswers.filter(answer => answer.domain === id);
     const count = items.filter(answer => answer.correct).length;
     return `<div class="result-domain"><strong>${domain.name}</strong><small>${count} of ${items.length} correct</small></div>`;
@@ -2888,7 +3027,9 @@ function handleClick(event) {
   }
   if (event.target.closest('#account-change-email')) return openAccount();
   if (event.target.closest('#account-sign-out')) { Cloud.signOut().finally(renderAccount); showToast('Signed out. Progress on this device stays here.'); return; }
-  if (event.target.closest('#mission-button')) return state.diagnostic.completed ? (routeTo('practice'), chooseQuestion()) : openDiagnostic();
+  const subjectButton = event.target.closest('[data-subject]');
+  if (subjectButton) return setSubject(subjectButton.dataset.subject);
+  if (event.target.closest('#mission-button')) return diagnosticState().completed ? (routeTo('practice'), chooseQuestion()) : openDiagnostic();
   if (event.target.closest('#open-diagnostic')) return openDiagnostic();
   if (event.target.closest('#begin-diagnostic')) { diagnosticIndex = 0; renderDiagnostic(); return; }
   if (event.target.closest('#close-diagnostic')) { document.querySelector('#diagnostic-dialog').close(); return; }
@@ -3017,7 +3158,7 @@ function reviewSchedule() {
       item.due = addDays(time, REVIEW_INTERVALS[item.step] || 0);
     }
   }
-  return [...items.values()].filter(item => !item.mastered && questionById(item.questionId));
+  return [...items.values()].filter(item => !item.mastered && questionById(item.questionId) && inSubject(questionById(item.questionId)));
 }
 
 const dueReviews = () => reviewSchedule().filter(item => item.due <= Date.now());
@@ -3169,7 +3310,7 @@ function takeQuestions(pool, count, route, seen) {
 function pickTestQuestions(route = 'standard', exclude = []) {
   const seen = new Set(state.attempts.map(attempt => attempt.questionId)), skip = new Set(exclude);
   const picked = Object.entries(TEST_BLUEPRINT).flatMap(([domain, [mc, spr]]) => {
-    const pool = QUESTION_BANK.filter(q => q.domain === domain && !skip.has(q.id));
+    const pool = MATH_BANK.filter(q => q.domain === domain && !skip.has(q.id));
     return [...takeQuestions(pool.filter(q => !isSpr(q)), mc, route, seen), ...takeQuestions(pool.filter(isSpr), spr, route, seen)];
   });
   return shuffled(picked).sort((a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty]).map(question => question.id);
@@ -3221,6 +3362,11 @@ function renderModuleBreak() {
 function renderTest() {
   const container = document.querySelector('#test-content');
   const test = state.activeTest;
+  if (isRw()) {
+    container.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Reading &amp; Writing</span><h1 id="test-title">Timed Reading &amp; Writing modules are coming next</h1><p class="page-lede">For now, practice Reading and Writing one question at a time with the test-day timer on. ${test ? 'You have a Math module in progress; switch to Math to finish it.' : 'Timed modules are available for Math.'}</p></div></div>
+      <div class="test-start-buttons"><button class="primary-button" type="button" data-subject="math">Switch to Math</button><button class="secondary-button" type="button" data-route="practice">Practice Reading &amp; Writing</button></div>`;
+    return;
+  }
   if (!test) return renderTestIntro();
   if (!test.ids) return renderModuleBreak();
   if (testRemaining() <= 0) return finishTest(true);
@@ -3302,7 +3448,7 @@ function renderTestResults(record) {
   const { questions, correct, total } = testScore(record);
   const letters = ['A', 'B', 'C', 'D'];
   const firstModuleLength = record.modules?.[0].ids.length ?? total;
-  const byDomain = Object.entries(DOMAINS).map(([id, domain]) => {
+  const byDomain = Object.entries(MATH_DOMAINS).map(([id, domain]) => {
     const items = questions.map((q, i) => [q, i]).filter(([q]) => q?.domain === id);
     return `<div class="result-domain"><strong>${domain.name}</strong><small>${items.filter(([q, i]) => responseCorrect(q, record.answers[i])).length} of ${items.length} correct</small></div>`;
   }).join('');
@@ -3314,7 +3460,7 @@ function renderTestResults(record) {
     const place = record.modules ? `Module ${i < firstModuleLength ? 1 : 2} · Question ${i < firstModuleLength ? i + 1 : i - firstModuleLength + 1}` : `Question ${i + 1}`;
     const yours = isSpr(q) ? `You entered ${escapeHtml(chosen)}` : `You chose ${letters[chosen]}: ${escapeHtml(q.options[chosen])}`;
     const right = isSpr(q) ? escapeHtml(q.answer) : `${letters[q.answer]}: ${escapeHtml(q.options[q.answer])}`;
-    return `<article class="test-review-item ${ok ? 'good' : 'miss'}"><span class="mistake-domain">${place} · ${DOMAINS[q.domain].name} · ${escapeHtml(q.skill)}${isSpr(q) ? ' · Grid-in' : ''}</span><h3>${escapeHtml(q.prompt)}</h3>
+    return `<article class="test-review-item ${ok ? 'good' : 'miss'}"><span class="mistake-domain">${place} · ${MATH_DOMAINS[q.domain].name} · ${escapeHtml(q.skill)}${isSpr(q) ? ' · Grid-in' : ''}</span><h3>${escapeHtml(q.prompt)}</h3>
       <p><b>${ok ? '✓ Correct' : '✗ ' + (answered ? yours : 'No answer')}</b>${ok ? '' : ` · Correct: ${right}`}</p>
       ${why ? `<p class="mistake-note">${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(q.explanation)}</p>${q.rule ? `<p><b>Rule:</b> ${escapeHtml(q.rule)}</p>` : ''}</article>`;
   }).join('');
