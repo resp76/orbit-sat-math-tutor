@@ -45,10 +45,10 @@ const QUESTION_BANK = [
   },
   {
     id: 'alg-05', domain: 'algebra', skill: 'Interpreting linear models', difficulty: 'advanced',
-    prompt: 'For the function f(t) = 72 − 4.5t, f(t) gives the liters of water left in a tank t minutes after draining begins. What does 4.5 represent?',
-    options: ['The tank starts with 4.5 liters', 'The tank fills at 4.5 liters per minute', 'The tank drains at 4.5 liters per minute', 'The tank empties after 4.5 minutes'], answer: 2,
-    hint: 'The coefficient of t is the rate of change. Pay attention to its sign.',
-    explanation: 'The coefficient is −4.5, so the amount decreases by 4.5 liters each minute. The tank drains at 4.5 liters per minute.'
+    prompt: 'While Priya streams a video, her phone’s battery level, in percent, is modeled by B(m) = 92 − 0.8m, where m is the number of minutes she has been streaming. What does 0.8 represent?',
+    options: ['The battery starts at 0.8%', 'The battery gains 0.8 percentage points per minute', 'The battery loses 0.8 percentage points per minute', 'The battery runs out after 0.8 minutes'], answer: 2,
+    hint: 'The coefficient of m is the rate of change. Pay attention to its sign.',
+    explanation: 'The coefficient of m is −0.8, so the battery level drops by 0.8 percentage points for each minute of streaming. 92 is the starting level, not 0.8.'
   },
   {
     id: 'adv-01', domain: 'advanced', skill: 'Quadratic equations', difficulty: 'foundation', diagnostic: true,
@@ -59,10 +59,10 @@ const QUESTION_BANK = [
   },
   {
     id: 'adv-02', domain: 'advanced', skill: 'Exponential growth', difficulty: 'medium', diagnostic: true,
-    prompt: 'A bacteria culture starts with 200 cells and doubles every 3 hours. Which expression gives the number of cells after h hours?',
-    options: ['200(2)³ʰ', '200(2)ʰ⁄³', '200 + 2h/3', '200(3)ʰ⁄²'], answer: 1,
-    hint: 'The exponent counts the number of 3-hour doubling periods.',
-    explanation: 'After h hours, h/3 doubling periods have passed. The exponential model is 200(2)^(h/3).'
+    prompt: 'A post had 200 shares at noon, and its number of shares triples every 4 hours. Which expression gives the number of shares h hours after noon?',
+    options: ['200(3)⁴ʰ', '200(3)ʰ⁄⁴', '200 + 3h/4', '200(4)ʰ⁄³'], answer: 1,
+    hint: 'The exponent counts the number of 4-hour tripling periods.',
+    explanation: 'After h hours, h/4 tripling periods have passed. The exponential model is 200(3)^(h/4).'
   },
   {
     id: 'adv-03', domain: 'advanced', skill: 'Equivalent expressions', difficulty: 'medium',
@@ -108,10 +108,10 @@ const QUESTION_BANK = [
   },
   {
     id: 'data-04', domain: 'data', skill: 'Probability', difficulty: 'advanced',
-    prompt: 'A bag contains 5 blue, 3 green, and 2 yellow tiles. One tile is selected at random. What is the probability that it is not green?',
+    prompt: 'A playlist has 9 pop songs, 6 rock songs, and 5 jazz songs. The app plays one song chosen at random. What is the probability that the song is not rock?',
     options: ['3/10', '1/2', '7/10', '4/5'], answer: 2,
-    hint: 'Count all tiles that are blue or yellow, then divide by the total.',
-    explanation: 'There are 7 tiles that are not green out of 10 total tiles, so the probability is 7/10.'
+    hint: 'Count the songs that are pop or jazz, then divide by the total number of songs.',
+    explanation: 'There are 9 + 5 = 14 songs that are not rock out of 20 songs, so the probability is 14/20 = 7/10.'
   },
   {
     id: 'data-05', domain: 'data', skill: 'Scatterplots and models', difficulty: 'advanced',
@@ -168,8 +168,8 @@ const QUESTION_BANK = [
   },
   {
     id: 'alg-08', domain: 'algebra', skill: 'Linear equations in context', difficulty: 'medium',
-    prompt: 'A gym charges a $25 sign-up fee plus $18 per month. If a member paid $133 total, for how many months did they belong?', options: ['5', '6', '7', '8'], answer: 1,
-    hint: 'Subtract the fixed fee, then divide by the monthly fee.', explanation: '(133 − 25) / 18 = 6 months.'
+    prompt: 'A photographer charges a $60 booking fee plus $45 for each hour of shooting. A client’s bill was $285. How many hours did the photographer shoot?', options: ['4', '5', '6', '7'], answer: 1,
+    hint: 'Subtract the booking fee, then divide by the hourly rate.', explanation: '(285 − 60) / 45 = 225 / 45 = 5 hours.'
   },
   {
     id: 'alg-09', domain: 'algebra', skill: 'Inequalities in context', difficulty: 'medium',
@@ -437,7 +437,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Vertex form",
     "difficulty": "foundation",
-    "prompt": "For f(x) = (x − 3)² + 8, at what x-value does f reach its minimum?",
+    "prompt": "The graph of f(x) = (x − 3)² + 8 is a parabola. What is the x-coordinate of its lowest point?",
     "options": [
       "1",
       "3",
@@ -485,7 +485,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Exponential growth",
     "difficulty": "foundation",
-    "prompt": "A culture begins with 30 cells and doubles every hour. How many cells are present after 3 hours?",
+    "prompt": "A savings jar holds 30 pennies, and the number of pennies doubles every week. How many pennies are in the jar after 3 weeks?",
     "options": [
       "240",
       "238",
@@ -493,7 +493,7 @@ QUESTION_BANK.push(...[
       "241"
     ],
     "answer": 0,
-    "hint": "Three doubling periods give a factor of 2³.",
+    "hint": "Three doublings give a factor of 2³.",
     "explanation": "30 × 2³ = 30 × 8 = 240."
   },
   {
@@ -821,7 +821,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Vertex form",
     "difficulty": "medium",
-    "prompt": "For f(x) = (x − 4)² + 9, at what x-value does f reach its minimum?",
+    "prompt": "The graph of f(x) = (x − 4)² + 9 is a parabola. What is the x-coordinate of its lowest point?",
     "options": [
       "2",
       "4",
@@ -869,7 +869,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Exponential growth",
     "difficulty": "medium",
-    "prompt": "A culture begins with 40 cells and doubles every hour. How many cells are present after 3 hours?",
+    "prompt": "A savings jar holds 40 pennies, and the number of pennies doubles every week. How many pennies are in the jar after 3 weeks?",
     "options": [
       "320",
       "318",
@@ -877,7 +877,7 @@ QUESTION_BANK.push(...[
       "321"
     ],
     "answer": 0,
-    "hint": "Three doubling periods give a factor of 2³.",
+    "hint": "Three doublings give a factor of 2³.",
     "explanation": "40 × 2³ = 40 × 8 = 320."
   },
   {
@@ -1205,7 +1205,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Vertex form",
     "difficulty": "medium",
-    "prompt": "For f(x) = (x − 5)² + 10, at what x-value does f reach its minimum?",
+    "prompt": "The graph of f(x) = (x − 5)² + 10 is a parabola. What is the x-coordinate of its lowest point?",
     "options": [
       "3",
       "5",
@@ -1253,7 +1253,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Exponential growth",
     "difficulty": "medium",
-    "prompt": "A culture begins with 50 cells and doubles every hour. How many cells are present after 3 hours?",
+    "prompt": "A savings jar holds 50 pennies, and the number of pennies doubles every week. How many pennies are in the jar after 3 weeks?",
     "options": [
       "400",
       "398",
@@ -1261,7 +1261,7 @@ QUESTION_BANK.push(...[
       "401"
     ],
     "answer": 0,
-    "hint": "Three doubling periods give a factor of 2³.",
+    "hint": "Three doublings give a factor of 2³.",
     "explanation": "50 × 2³ = 50 × 8 = 400."
   },
   {
@@ -1589,7 +1589,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Vertex form",
     "difficulty": "advanced",
-    "prompt": "For f(x) = (x − 6)² + 11, at what x-value does f reach its minimum?",
+    "prompt": "The graph of f(x) = (x − 6)² + 11 is a parabola. What is the x-coordinate of its lowest point?",
     "options": [
       "4",
       "6",
@@ -1637,7 +1637,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Exponential growth",
     "difficulty": "advanced",
-    "prompt": "A culture begins with 60 cells and doubles every hour. How many cells are present after 3 hours?",
+    "prompt": "A savings jar holds 60 pennies, and the number of pennies doubles every week. How many pennies are in the jar after 3 weeks?",
     "options": [
       "480",
       "478",
@@ -1645,7 +1645,7 @@ QUESTION_BANK.push(...[
       "481"
     ],
     "answer": 0,
-    "hint": "Three doubling periods give a factor of 2³.",
+    "hint": "Three doublings give a factor of 2³.",
     "explanation": "60 × 2³ = 60 × 8 = 480."
   },
   {
@@ -1973,7 +1973,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Vertex form",
     "difficulty": "advanced",
-    "prompt": "For f(x) = (x − 7)² + 12, at what x-value does f reach its minimum?",
+    "prompt": "The graph of f(x) = (x − 7)² + 12 is a parabola. What is the x-coordinate of its lowest point?",
     "options": [
       "5",
       "7",
@@ -2021,7 +2021,7 @@ QUESTION_BANK.push(...[
     "domain": "advanced",
     "skill": "Exponential growth",
     "difficulty": "advanced",
-    "prompt": "A culture begins with 70 cells and doubles every hour. How many cells are present after 3 hours?",
+    "prompt": "A savings jar holds 70 pennies, and the number of pennies doubles every week. How many pennies are in the jar after 3 weeks?",
     "options": [
       "560",
       "558",
@@ -2029,7 +2029,7 @@ QUESTION_BANK.push(...[
       "561"
     ],
     "answer": 0,
-    "hint": "Three doubling periods give a factor of 2³.",
+    "hint": "Three doublings give a factor of 2³.",
     "explanation": "70 × 2³ = 70 × 8 = 560."
   },
   {
