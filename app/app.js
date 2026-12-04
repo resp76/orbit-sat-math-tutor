@@ -2577,6 +2577,9 @@ function practicePool() {
       pool = QUESTION_BANK.filter(question => domain === 'all' || question.domain === domain);
     }
   }
+  // SAT-length Reading & Writing questions are kept for timed tests, so they stay new there. They come back
+  // in practice only through review and the mistake journal.
+  if (mode !== 'due' && mode !== 'mistakes') pool = pool.filter(question => !question.satLength);
   if (mode === 'adaptive' && domain === 'all') {
     const domains = Object.keys(DOMAINS).sort((a, b) => {
       const aStats = domainStats(a);
@@ -2769,7 +2772,7 @@ function studyGuide(domain) {
 
 function similarQuestion() {
   if (!currentQuestion) return;
-  const sameSkill = QUESTION_BANK.filter(q => q.id !== currentQuestion.id && q.skill === currentQuestion.skill);
+  const sameSkill = QUESTION_BANK.filter(q => q.id !== currentQuestion.id && q.skill === currentQuestion.skill && !q.satLength);
   const alternatives = sameSkill.length ? sameSkill : QUESTION_BANK.filter(q => q.id !== currentQuestion.id && q.domain === currentQuestion.domain && q.difficulty === currentQuestion.difficulty);
   const unseen = alternatives.filter(q => !state.attempts.some(a => a.questionId === q.id));
   const pool = unseen.length ? unseen : alternatives;
@@ -2826,7 +2829,7 @@ function renderProgress() {
   }).join('');
   const history = [
     ...diagnostic.answers.length ? [{ date: diagnostic.completedAt, name: SUBJECTS[subject].diagnosticName, result: `${diagnostic.answers.filter(item => item.correct).length}/${diagnostic.answers.length}`, good: true }] : [],
-    ...(isRw() ? [] : state.tests).slice(-3).reverse().map(record => { const { correct, total } = testScore(record); return { date: record.date, name: record.kind === 'section' ? 'Full Math section' : 'Timed practice module', result: `${correct}/${total}`, good: correct / total >= 0.7 }; }),
+    ...state.tests.filter(record => testSubject(record) === subject).slice(-3).reverse().map(record => { const { correct, total } = testScore(record); return { date: record.date, name: record.kind === 'section' ? TEST_SETUP[subject].sectionName : 'Timed practice module', result: `${correct}/${total}`, good: correct / total >= 0.7 }; }),
     ...attempts.slice(-12).reverse().map(attempt => ({ date: attempt.date, name: questionById(attempt.questionId)?.skill || 'Practice question', result: attempt.correct ? 'Correct' : 'Review', good: attempt.correct }))
   ];
   document.querySelector('#history-list').innerHTML = history.length ? history.map(item => `<div class="history-row"><time>${new Date(item.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</time><strong>${escapeHtml(item.name)}</strong><span class="history-result ${item.good ? 'good' : ''}">${item.result}</span></div>`).join('') : '<div class="empty-state">Complete the diagnostic or a practice question to start your history.</div>';
@@ -3282,19 +3285,33 @@ function figureHtml(fig) {
 
 // ---------- Timed practice module ----------
 
-const TEST_MINUTES = 35;
 // One digital SAT Math module: 22 questions, weighted like the real domain split (≈35/35/15/15%),
 // with about a quarter as grid-in. Each entry is [multiple choice, grid-in].
 const TEST_BLUEPRINT = { algebra: [6, 2], advanced: [6, 2], data: [2, 1], geometry: [2, 1] };
+// One digital SAT Reading and Writing module: 27 questions, close to the published domain split
+// (Information & Ideas ≈26%, Craft & Structure ≈28%, Expression of Ideas ≈20%, Conventions ≈26%).
+// Skills are listed in the order they appear on the real test; each entry is [skills, count].
+const RW_TEST_BLUEPRINT = [
+  [['Words in Context'], 4], [['Text Structure and Purpose'], 2], [['Cross-Text Connections'], 2],
+  [['Central Ideas and Details'], 2], [['Command of Evidence (Textual)'], 1], [['Command of Evidence (Quantitative)'], 2], [['Inferences'], 2],
+  [['Boundaries'], 4], [['Form, Structure, and Sense', 'Subject–verb agreement'], 3],
+  [['Transitions'], 2], [['Rhetorical Synthesis'], 3]
+];
 const DIFFICULTY_RANK = { foundation: 0, medium: 1, advanced: 2 };
-// Orbit's own routing rule for Module 2 (College Board doesn't publish its exact rule).
-const ROUTE_THRESHOLD = 14;
+// Per subject: minutes and questions per module, and Scoreleap's own routing rule for Module 2
+// (College Board doesn't publish its exact rule): about two thirds right sends you to the harder module.
+const TEST_SETUP = {
+  math: { minutes: 35, length: 22, threshold: 14, sectionName: 'Full Math section' },
+  rw: { minutes: 32, length: 27, threshold: 18, sectionName: 'Full Reading & Writing section' }
+};
+const testSubject = test => (test?.subject === 'rw' ? 'rw' : 'math');
+const testSetup = test => TEST_SETUP[testSubject(test)];
 const ROUTE_MIX = { harder: [['advanced', 0.6], ['medium', 1]], easier: [['foundation', 0.5], ['medium', 1]] };
 let testInterval = null;
 
 const shuffled = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
 const formatClock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const testRemaining = () => state.activeTest.startedAt + TEST_MINUTES * 60000 - Date.now();
+const testRemaining = () => state.activeTest.startedAt + testSetup(state.activeTest).minutes * 60000 - Date.now();
 
 function takeQuestions(pool, count, route, seen) {
   const ranked = list => { const mixed = shuffled(list); return [...mixed.filter(q => !seen.has(q.id)), ...mixed.filter(q => seen.has(q.id))]; };
@@ -3307,8 +3324,18 @@ function takeQuestions(pool, count, route, seen) {
   return [...picked, ...ranked(pool.filter(q => !picked.includes(q))).slice(0, count - picked.length)];
 }
 
-function pickTestQuestions(route = 'standard', exclude = []) {
+function pickTestQuestions(route = 'standard', exclude = [], forSubject = 'math') {
   const seen = new Set(state.attempts.map(attempt => attempt.questionId)), skip = new Set(exclude);
+  if (forSubject === 'rw') {
+    // Module 1 and the harder Module 2 use the SAT-length questions written for timed tests; the easier
+    // Module 2 uses the shorter drill questions. Grouped by skill in test order, easier first within each group.
+    return RW_TEST_BLUEPRINT.flatMap(([skills, count]) => {
+      const pool = RW_BANK.filter(q => skills.includes(q.skill) && !skip.has(q.id));
+      const satLength = pool.filter(q => q.satLength);
+      const source = route === 'easier' ? pool.filter(q => !q.satLength) : satLength.length >= count ? satLength : pool;
+      return takeQuestions(source, count, route === 'easier' ? route : 'standard', seen).sort((a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty]);
+    }).map(question => question.id);
+  }
   const picked = Object.entries(TEST_BLUEPRINT).flatMap(([domain, [mc, spr]]) => {
     const pool = MATH_BANK.filter(q => q.domain === domain && !skip.has(q.id));
     return [...takeQuestions(pool.filter(q => !isSpr(q)), mc, route, seen), ...takeQuestions(pool.filter(isSpr), spr, route, seen)];
@@ -3324,14 +3351,14 @@ function beginModule(test, ids) {
 }
 
 function startTest(kind = 'module') {
-  if (!passActive()) return openPass('test');
-  state.activeTest = { kind, moduleNumber: 1, route: 'standard', completed: [] };
-  beginModule(state.activeTest, pickTestQuestions());
+  if (!subjectUnlocked()) return openPass(passActive() ? 'rwTest' : 'test');
+  state.activeTest = { kind, subject, moduleNumber: 1, route: 'standard', completed: [] };
+  beginModule(state.activeTest, pickTestQuestions('standard', [], subject));
 }
 
 function startModuleTwo() {
   const test = state.activeTest;
-  beginModule(test, pickTestQuestions(test.route, test.completed.flatMap(module => module.ids)));
+  beginModule(test, pickTestQuestions(test.route, test.completed.flatMap(module => module.ids), testSubject(test)));
 }
 
 function resumeTestTimer() {
@@ -3354,17 +3381,19 @@ function testScore(record) {
 }
 
 function renderModuleBreak() {
+  const setup = testSetup(state.activeTest);
   document.querySelector('#test-content').innerHTML = `
-    <div class="page-heading"><div><span class="eyebrow">Full Math section</span><h1 id="test-title">Module 1 complete</h1><p class="page-lede">Module 2 has 22 more questions and its own ${TEST_MINUTES}-minute timer. As on the digital SAT, its difficulty depends on how Module 1 went. You’ll see results for both modules at the end.</p></div></div>
+    <div class="page-heading"><div><span class="eyebrow">${setup.sectionName}</span><h1 id="test-title">Module 1 complete</h1><p class="page-lede">Module 2 has ${setup.length} more questions and its own ${setup.minutes}-minute timer. As on the digital SAT, its difficulty depends on how Module 1 went. You’ll see results for both modules at the end.</p></div></div>
     <button class="primary-button" type="button" id="start-module-two">Start Module 2</button>`;
 }
 
 function renderTest() {
   const container = document.querySelector('#test-content');
   const test = state.activeTest;
-  if (isRw()) {
-    container.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Reading &amp; Writing</span><h1 id="test-title">Timed Reading &amp; Writing modules are coming next</h1><p class="page-lede">For now, practice Reading and Writing one question at a time with the test-day timer on. ${test ? 'You have a Math module in progress; switch to Math to finish it.' : 'Timed modules are available for Math.'}</p></div></div>
-      <div class="test-start-buttons"><button class="primary-button" type="button" data-subject="math">Switch to Math</button><button class="secondary-button" type="button" data-route="practice">Practice Reading &amp; Writing</button></div>`;
+  if (test && testSubject(test) !== subject) {
+    const other = SUBJECTS[testSubject(test)].name;
+    container.innerHTML = `<div class="page-heading"><div><span class="eyebrow">Timed practice</span><h1 id="test-title">You have a ${escapeHtml(other)} test in progress</h1><p class="page-lede">Finish it before starting a ${escapeHtml(SUBJECTS[subject].name)} test. ${test.ids ? 'Its timer is still running.' : 'Module 2 is ready when you are.'}</p></div></div>
+      <div class="test-start-buttons"><button class="primary-button" type="button" data-subject="${testSubject(test)}">Switch to ${escapeHtml(other)}</button></div>`;
     return;
   }
   if (!test) return renderTestIntro();
@@ -3384,7 +3413,8 @@ function renderTest() {
       <button class="text-button" type="button" id="test-flag" aria-pressed="${test.flagged[i]}">${test.flagged[i] ? '★ Marked for review' : '☆ Mark for review'}</button>
     </div>
     <article class="question-card test-card">
-      <h2 class="question-prompt">${escapeHtml(q.prompt)}</h2>
+      ${passageHtml(q.passage)}
+      <h2 class="question-prompt${q.passage ? ' with-passage' : ''}">${escapeHtml(q.prompt)}</h2>
       ${q.figure ? figureHtml(q.figure) : ''}
       ${answerArea}
       <div class="question-actions"><button class="secondary-button" type="button" id="test-prev" ${i === 0 ? 'disabled' : ''}>← Back</button><button class="primary-button" type="button" id="${last ? 'test-finish' : 'test-next'}">${last ? (test.kind === 'section' && test.moduleNumber === 1 ? 'Finish Module 1' : 'Finish and score') : 'Next →'}</button></div>
@@ -3394,17 +3424,25 @@ function renderTest() {
 }
 
 function renderTestIntro() {
-  const past = state.tests.map((record, index) => ({ record, index })).slice(-5).reverse();
-  document.querySelector('#test-content').innerHTML = `
-    <div class="page-heading"><div><span class="eyebrow">Practice test mode</span><h1 id="test-title">Timed practice</h1><p class="page-lede">One 22-question module in ${TEST_MINUTES} minutes, or the full two-module Math section like the digital SAT.</p></div></div>
-    <div class="test-intro-grid">
-      <section class="progress-panel"><h2>How it works</h2><ul class="test-rules">
-        <li>Each module has 22 questions in SAT proportions: 8 Algebra, 8 Advanced Math, 3 Problem-Solving &amp; Data, 3 Geometry &amp; Trigonometry. About a quarter are grid-in: you type the answer instead of choosing one.</li>
-        <li><b>Full section:</b> 44 questions in two ${TEST_MINUTES}-minute modules. Module 2 is harder if you get ${ROUTE_THRESHOLD} or more right in Module 1, and easier otherwise, like the adaptive digital SAT. (This cutoff is Scoreleap’s; College Board doesn’t publish its own.)</li>
+  const setup = TEST_SETUP[subject], rw = isRw();
+  const past = state.tests.map((record, index) => ({ record, index })).filter(({ record }) => testSubject(record) === subject).slice(-5).reverse();
+  const rules = rw ? `
+        <li>Each module has 27 questions in SAT proportions: 8 Craft &amp; Structure, 7 Information &amp; Ideas, 7 Standard English Conventions and 5 Expression of Ideas. As on the real test, questions of the same type are grouped together, easier ones first.</li>
+        <li><b>Full section:</b> 54 questions in two ${setup.minutes}-minute modules. Module 2 is harder if you get ${setup.threshold} or more right in Module 1, and easier otherwise, like the adaptive digital SAT. (This cutoff is Scoreleap’s; College Board doesn’t publish its own.)</li>
         <li>No hints or explanations until you finish. You can skip, go back, and mark questions for review.</li>
         <li>The timer keeps running if you leave this page. At 0:00 the module is scored automatically.</li>
-        <li>Have scratch paper ready. As on the real test, you can use the <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Desmos calculator ↗</a>.</li>
-      </ul><div class="test-start-buttons"><button class="primary-button" type="button" id="start-test">One module · ${TEST_MINUTES} min</button><button class="secondary-button" type="button" id="start-section">Full section · 2 × ${TEST_MINUTES} min</button></div></section>
+        <li>Module 1 and the harder Module 2 use ${RW_BANK.filter(q => q.satLength).length} questions written for timed tests, each with its own SAT-length passage. The easier Module 2 uses Scoreleap’s shorter drill questions.</li>
+        <li>This is a practice test for pacing and question types. Its results haven’t been compared with real SAT scores yet, so Scoreleap doesn’t predict a Reading &amp; Writing score from it.</li>` : `
+        <li>Each module has 22 questions in SAT proportions: 8 Algebra, 8 Advanced Math, 3 Problem-Solving &amp; Data, 3 Geometry &amp; Trigonometry. About a quarter are grid-in: you type the answer instead of choosing one.</li>
+        <li><b>Full section:</b> 44 questions in two ${setup.minutes}-minute modules. Module 2 is harder if you get ${setup.threshold} or more right in Module 1, and easier otherwise, like the adaptive digital SAT. (This cutoff is Scoreleap’s; College Board doesn’t publish its own.)</li>
+        <li>No hints or explanations until you finish. You can skip, go back, and mark questions for review.</li>
+        <li>The timer keeps running if you leave this page. At 0:00 the module is scored automatically.</li>
+        <li>Have scratch paper ready. As on the real test, you can use the <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Desmos calculator ↗</a>.</li>`;
+  document.querySelector('#test-content').innerHTML = `
+    <div class="page-heading"><div><span class="eyebrow">${rw ? 'Reading &amp; Writing practice test' : 'Practice test mode'}</span><h1 id="test-title">Timed practice</h1><p class="page-lede">One ${setup.length}-question module in ${setup.minutes} minutes, or the full two-module ${rw ? 'Reading and Writing' : 'Math'} section like the digital SAT.</p></div></div>
+    <div class="test-intro-grid">
+      <section class="progress-panel"><h2>How it works</h2><ul class="test-rules">${rules}
+      </ul><div class="test-start-buttons"><button class="primary-button" type="button" id="start-test">One module · ${setup.minutes} min</button><button class="secondary-button" type="button" id="start-section">Full section · 2 × ${setup.minutes} min</button></div></section>
       <section class="progress-panel"><h2>Past tests</h2>${past.length ? past.map(({ record, index }) => {
         const { correct, total } = testScore(record);
         return `<div class="history-row"><time>${new Date(record.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</time><strong>${record.kind === 'section' ? 'Full section' : 'Module'} · ${correct} of ${total} correct · ${formatClock(record.seconds * 1000)}</strong><button class="text-button" type="button" data-test-result="${index}">Review</button></div>`;
@@ -3416,7 +3454,7 @@ function finishTest(timeUp = false) {
   const test = state.activeTest;
   if (!test?.ids) return;
   clearInterval(testInterval);
-  const finishedAt = Math.min(Date.now(), test.startedAt + TEST_MINUTES * 60000);
+  const finishedAt = Math.min(Date.now(), test.startedAt + testSetup(test).minutes * 60000);
   const seconds = Math.round((finishedAt - test.startedAt) / 1000), date = new Date(finishedAt).toISOString();
   test.ids.forEach((id, i) => {
     const q = questionById(id);
@@ -3424,10 +3462,11 @@ function finishTest(timeUp = false) {
   });
   recordStudy(Math.round(seconds / 6) / 10);
   const moduleRecord = { ids: test.ids, answers: test.answers, seconds, timeUp, route: test.route || 'standard' };
+  const testFor = testSubject(test);
   const onTestView = document.querySelector('#view-test').classList.contains('active');
   if (test.kind === 'section' && test.moduleNumber === 1) {
-    const route = testScore(moduleRecord).correct >= ROUTE_THRESHOLD ? 'harder' : 'easier';
-    state.activeTest = { kind: 'section', moduleNumber: 2, route, completed: [moduleRecord], ids: null };
+    const route = testScore(moduleRecord).correct >= testSetup(test).threshold ? 'harder' : 'easier';
+    state.activeTest = { kind: 'section', subject: testFor, moduleNumber: 2, route, completed: [moduleRecord], ids: null };
     saveState();
     renderTest();
     if (timeUp && !onTestView) showToast('Module 1 time is up. Module 2 is ready when you are: Practice → Timed practice.');
@@ -3435,8 +3474,8 @@ function finishTest(timeUp = false) {
   }
   const modules = [...(test.completed || []), moduleRecord];
   const record = modules.length > 1
-    ? { date, kind: 'section', modules, ids: modules.flatMap(m => m.ids), answers: modules.flatMap(m => m.answers), seconds: modules.reduce((sum, m) => sum + m.seconds, 0), timeUp: modules.some(m => m.timeUp) }
-    : { date, ...moduleRecord };
+    ? { date, subject: testFor, kind: 'section', modules, ids: modules.flatMap(m => m.ids), answers: modules.flatMap(m => m.answers), seconds: modules.reduce((sum, m) => sum + m.seconds, 0), timeUp: modules.some(m => m.timeUp) }
+    : { date, subject: testFor, ...moduleRecord };
   state.tests.push(record);
   state.activeTest = null;
   saveState();
@@ -3448,7 +3487,8 @@ function renderTestResults(record) {
   const { questions, correct, total } = testScore(record);
   const letters = ['A', 'B', 'C', 'D'];
   const firstModuleLength = record.modules?.[0].ids.length ?? total;
-  const byDomain = Object.entries(MATH_DOMAINS).map(([id, domain]) => {
+  const rw = testSubject(record) === 'rw', domains = SUBJECTS[testSubject(record)].domains;
+  const byDomain = Object.entries(domains).map(([id, domain]) => {
     const items = questions.map((q, i) => [q, i]).filter(([q]) => q?.domain === id);
     return `<div class="result-domain"><strong>${domain.name}</strong><small>${items.filter(([q, i]) => responseCorrect(q, record.answers[i])).length} of ${items.length} correct</small></div>`;
   }).join('');
@@ -3460,12 +3500,12 @@ function renderTestResults(record) {
     const place = record.modules ? `Module ${i < firstModuleLength ? 1 : 2} · Question ${i < firstModuleLength ? i + 1 : i - firstModuleLength + 1}` : `Question ${i + 1}`;
     const yours = isSpr(q) ? `You entered ${escapeHtml(chosen)}` : `You chose ${letters[chosen]}: ${escapeHtml(q.options[chosen])}`;
     const right = isSpr(q) ? escapeHtml(q.answer) : `${letters[q.answer]}: ${escapeHtml(q.options[q.answer])}`;
-    return `<article class="test-review-item ${ok ? 'good' : 'miss'}"><span class="mistake-domain">${place} · ${MATH_DOMAINS[q.domain].name} · ${escapeHtml(q.skill)}${isSpr(q) ? ' · Grid-in' : ''}</span><h3>${escapeHtml(q.prompt)}</h3>
+    return `<article class="test-review-item ${ok ? 'good' : 'miss'}"><span class="mistake-domain">${place} · ${domains[q.domain].name} · ${escapeHtml(q.skill)}${isSpr(q) ? ' · Grid-in' : ''}</span>${q.passage ? `<details class="review-passage"><summary>Show the text</summary>${passageHtml(q.passage)}</details>` : ''}<h3>${escapeHtml(q.prompt)}</h3>
       <p><b>${ok ? '✓ Correct' : '✗ ' + (answered ? yours : 'No answer')}</b>${ok ? '' : ` · Correct: ${right}`}</p>
       ${why ? `<p class="mistake-note">${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(q.explanation)}</p>${q.rule ? `<p><b>Rule:</b> ${escapeHtml(q.rule)}</p>` : ''}</article>`;
   }).join('');
   document.querySelector('#test-content').innerHTML = `
-    <div class="page-heading"><div><span class="eyebrow">${record.kind === 'section' ? 'Full section scored' : 'Module scored'}</span><h1 id="test-title">${correct} of ${total} correct</h1><p class="page-lede">${Math.round(correct / total * 100)}% in ${formatClock(record.seconds * 1000)}${record.timeUp ? ' (time ran out)' : ''}. This is practice accuracy, not an official SAT score. For a scored test, use Bluebook.</p></div></div>
+    <div class="page-heading"><div><span class="eyebrow">${rw ? 'Reading &amp; Writing · ' : ''}${record.kind === 'section' ? 'Full section scored' : 'Module scored'}</span><h1 id="test-title">${correct} of ${total} correct</h1><p class="page-lede">${Math.round(correct / total * 100)}% in ${formatClock(record.seconds * 1000)}${record.timeUp ? ' (time ran out)' : ''}. This is practice accuracy, not an official SAT score${rw ? ' or a score prediction' : ''}. For a scored test, use Bluebook.</p></div></div>
     ${byModule}
     <div class="result-domains">${byDomain}</div>
     <div class="question-actions"><button class="secondary-button" type="button" data-route="review">Open mistake journal</button><button class="primary-button" type="button" id="test-intro">Back to timed practice</button></div>
@@ -3760,6 +3800,7 @@ const PASS_REASONS = {
   daily: `That’s today’s ${FREE_DAILY_QUESTIONS} free questions. Come back tomorrow for more, or unlock unlimited practice now.`,
   rw: `Your Math-only pass doesn’t include Reading & Writing, and today’s ${FREE_DAILY_QUESTIONS} free questions are used. The Full SAT pass unlocks both subjects.`,
   test: 'Timed practice modules and full sections come with the Season Pass.',
+  rwTest: 'Your Math-only pass doesn’t include Reading & Writing. Timed Reading & Writing tests come with the Full SAT pass.',
   thanks: 'Thanks! We’re confirming your payment. This usually takes a few seconds.'
 };
 

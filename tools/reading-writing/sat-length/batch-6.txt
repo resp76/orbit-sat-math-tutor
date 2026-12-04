@@ -1,0 +1,756 @@
+skill: Transitions
+P: Early maps of the Pacific Northwest showed a large inland sea that European explorers hoped would offer a shortcut across North America. Expeditions in the 1790s searched the coast carefully for its entrance. ____ the sea did not exist; it had been invented from rumors and wishful thinking.
+Q: Which choice completes the text with the most logical transition?
+A: As it turned out,
+B: Similarly,
+C: For instance,
+D: In addition,
+E: The explorers searched for a sea, and the next sentence reveals it never existed, an outcome that contrasts with their hopes. “As it turned out” introduces that discovery. The other transitions signal similarity, an example or an added point.
+---
+skill: Transitions
+P: Most bird species that live in cities eat a wider variety of foods than their rural relatives. Urban crows, for example, scavenge from trash bins, catch insects, and raid bird feeders. ____ species with narrow diets, such as some insect-eating warblers, are often absent from urban areas entirely.
+Q: Which choice completes the text with the most logical transition?
+A: By contrast,
+B: For example,
+C: As a result,
+D: Likewise,
+E: Generalist birds thrive in cities, while specialists are absent, an opposite pattern. “By contrast” signals that. The sentence isn't another example of flexible eaters, a result of the crows' behavior, or a similar case.
+---
+skill: Transitions
+P: Researchers testing a new malaria vaccine found that it reduced infections by about 75 percent among young children in the first year. The protection faded somewhat over time, ____ a booster dose given a year later restored much of it.
+Q: Which choice completes the text with the most logical transition?
+A: but
+B: so
+C: because
+D: for example,
+E: Protection faded, and the booster restored it, a contrast between decline and recovery. “But” signals that turn. “So” and “because” claim a cause, and “for example” doesn't fit.
+---
+skill: Transitions
+P: The composer Igor Stravinsky's ballet The Rite of Spring caused an uproar at its 1913 premiere in Paris; audience members shouted and argued so loudly that the dancers could barely hear the orchestra. ____ within a few decades the work had become a standard of the concert repertoire, performed by orchestras around the world.
+Q: Which choice completes the text with the most logical transition?
+A: Yet
+B: Therefore,
+C: Moreover,
+D: Specifically,
+E: The hostile premiere contrasts with the work's later acceptance, so “Yet” fits. “Therefore” wrongly makes the uproar the cause, “Moreover” adds a similar point, and “Specifically” would introduce a detail of the premiere.
+---
+skill: Transitions
+P: Dandelions are often treated as weeds, but every part of the plant has been used by people. The leaves can be eaten raw in salads or cooked like spinach. ____ the roots have been roasted and ground as a coffee substitute, and the flowers have been used to make wine.
+Q: Which choice completes the text with the most logical transition?
+A: Likewise,
+B: Nevertheless,
+C: Thus,
+D: In contrast,
+E: The sentence adds uses for other parts of the plant that parallel the uses of the leaves, so “Likewise” fits. “Nevertheless” and “In contrast” signal a contrast that isn't there, and “Thus” signals a result.
+---
+skill: Transitions
+P: In 1928, Amelia Earhart became the first woman to fly across the Atlantic Ocean, but she did so as a passenger; the pilots were two men. Earhart said afterward that she had felt like “a sack of potatoes.” ____ in 1932 she flew across the Atlantic again, this time alone and at the controls.
+Q: Which choice completes the text with the most logical transition?
+A: Determined to earn the distinction herself,
+B: Agreeing with her critics,
+C: Having lost interest in flying,
+D: To repeat the experience exactly,
+E: Earhart felt like cargo on the first crossing, so her solo flight shows a drive to earn the honor herself. Nothing mentions critics, she clearly hadn't lost interest, and the second flight was deliberately different, not a repeat.
+---
+skill: Transitions
+P: Tardigrades, microscopic animals sometimes called water bears, can survive being dried out for years. As they dry, they produce proteins that form a glassy substance inside their cells, holding delicate molecules in place. ____ when water returns, the tardigrades rehydrate and resume normal activity within hours.
+Q: Which choice completes the text with the most logical transition?
+A: Then,
+B: However,
+C: Instead,
+D: Similarly,
+E: The text describes a sequence: drying, protection, then rehydration. “Then” marks the next step. Nothing contrasts, replaces, or resembles what came before.
+---
+skill: Transitions
+P: Rising sea levels threaten many coastal wetlands. Some salt marshes, however, can keep pace with the sea by trapping sediment and building up their soil. ____ a marsh's survival depends not only on how fast the sea rises but also on how much sediment rivers and tides deliver to it.
+Q: Which choice completes the text with the most logical transition?
+A: Consequently,
+B: Instead,
+C: Nonetheless,
+D: Previously,
+E: If marshes survive by trapping sediment, it follows that sediment supply affects survival. “Consequently” signals that conclusion. “Instead” and “Nonetheless” signal contrast, and “Previously” signals earlier time.
+---
+skill: Transitions
+P: Many of the world's languages are spoken by only a few thousand people, and linguists estimate that up to half could disappear by the end of this century. Some communities are fighting back. In New Zealand, ____ Māori-language preschools called kōhanga reo have helped raise a generation of children who speak the language fluently.
+Q: Which choice completes the text with the most logical transition?
+A: for example,
+B: in contrast,
+C: as a result,
+D: nevertheless,
+E: The kōhanga reo are a specific case of a community “fighting back,” so “for example” fits. Nothing contrasts, nothing in the earlier sentences causes them, and “nevertheless” signals a concession that isn't there.
+---
+skill: Transitions
+P: For centuries, European scientists believed that eels spawned in rivers, but no one had ever found eel eggs or newly hatched larvae there. In 1922, the Danish biologist Johannes Schmidt reported that he had found the smallest eel larvae in the Sargasso Sea, far out in the Atlantic. ____ European eels must travel thousands of kilometers to breed.
+Q: Which choice completes the text with the most logical transition?
+A: Evidently,
+B: Similarly,
+C: Even so,
+D: Alternatively,
+E: Finding the smallest larvae far out at sea leads to the conclusion that eels travel there to breed. “Evidently” marks a conclusion drawn from evidence. The other choices signal similarity, concession or an alternative.
+---
+skill: Transitions
+P: The first electric streetcars in the United States ran in Richmond, Virginia, in 1888. Within just a few years, hundreds of cities had built similar systems. ____ by the 1950s, most of those streetcar lines had been torn up and replaced with buses.
+Q: Which choice completes the text with the most logical transition?
+A: However,
+B: Furthermore,
+C: For instance,
+D: Accordingly,
+E: The rapid spread of streetcars contrasts with their later removal, so “However” fits. “Furthermore” adds a similar point, “For instance” introduces an example, and “Accordingly” suggests a result.
+---
+skill: Transitions
+P: Human fingerprints form before birth, as ridges on the skin of the fingertips grow and buckle. The general pattern, whether loops, whorls, or arches, is influenced by genes. ____ the fine details of each print depend on random factors in the womb, such as the fetus's position and the density of the surrounding fluid, which is why even identical twins have different fingerprints.
+Q: Which choice completes the text with the most logical transition?
+A: However,
+B: Likewise,
+C: In other words,
+D: As a result,
+E: Genes shape the general pattern, but random factors shape the details, a contrast. “However” signals it. “Likewise” claims similarity, “In other words” restates, and “As a result” claims cause.
+---
+skill: Transitions
+P: Researchers wanted to know whether a popular memory app actually improved older adults' memory. Participants used the app for twenty minutes a day for three months and improved substantially on the app's own games. ____ they did no better than a control group on standard memory tests given by the researchers.
+Q: Which choice completes the text with the most logical transition?
+A: However,
+B: Therefore,
+C: In fact,
+D: Similarly,
+E: Improvement in the app's games contrasts with no improvement on outside memory tests. “However” signals that. “Therefore” wrongly makes the gain the cause, “In fact” would intensify the earlier point, and “Similarly” claims a similar result.
+---
+skill: Transitions
+P: The Roman architect Vitruvius wrote that buildings should have three qualities: firmness, usefulness, and beauty. A building that stood strong but served no purpose would fail his test; ____ would one that was useful but ugly.
+Q: Which choice completes the text with the most logical transition?
+A: so too
+B: by contrast,
+C: as a result,
+D: for example,
+E: Both kinds of buildings fail the test, so the second case is parallel to the first. “So too would” means “and in the same way.” “By contrast” wrongly says the second building passes, and the other choices don't fit the inverted “would one” structure.
+---
+skill: Transitions
+P: The city's new bike-share program got off to a slow start: in the first month, each bicycle was ridden on average less than once a day. ____ after the city added docking stations near subway entrances, average use rose to more than four rides per bicycle per day.
+Q: Which choice completes the text with the most logical transition?
+A: Months later,
+B: Before that,
+C: At the same time,
+D: In the first place,
+E: The second sentence describes a later change in use, so a later time marker fits: “Months later.” “Before that” and “At the same time” put it in the wrong time, and “In the first place” introduces a first reason.
+---
+skill: Transitions
+P: Saguaro cacti grow extremely slowly. A saguaro may be only a few centimeters tall after ten years and may not produce its first arms until it is fifty to seventy years old. ____ these cacti can live for more than 150 years and reach heights of over twelve meters.
+Q: Which choice completes the text with the most logical transition?
+A: Given enough time, though,
+B: For this reason,
+C: In the same way,
+D: That is,
+E: Slow early growth contrasts with the great age and height saguaros eventually reach. “Given enough time, though” signals that contrast. The other choices claim a cause, similarity or restatement.
+---
+skill: Transitions
+P: Ancient Egyptian builders did not have iron tools. To cut the hard granite used in some monuments, ____ they pounded the stone with balls of dolerite, an even harder rock, and used copper saws with sand as an abrasive.
+Q: Which choice completes the text with the most logical transition?
+A: instead,
+B: likewise,
+C: in addition,
+D: in short,
+E: Without iron tools, builders used other methods in place of them. “Instead” signals that substitution. “Likewise” and “in addition” suggest similarity or an extra point, and “in short” summarizes.
+---
+skill: Transitions
+P: Many people assume that animals living in the deep ocean are tiny or delicate. ____ the giant squid can grow to more than twelve meters long, and its eyes, about the size of dinner plates, are the largest of any animal.
+Q: Which choice completes the text with the most logical transition?
+A: In fact,
+B: Similarly,
+C: Therefore,
+D: Meanwhile,
+E: The giant squid's size contradicts the assumption that deep-sea animals are tiny. “In fact” introduces evidence that corrects a mistaken belief. The other transitions signal similarity, a result or simultaneous events.
+---
+skill: Transitions
+P: Photographer Gordon Parks joined Life magazine in 1948, becoming its first Black staff photographer. Over two decades, he documented civil rights protests, fashion shows, and the daily lives of families in Harlem and rural Alabama. ____ he wrote novels, composed music, and directed films, including the 1969 film The Learning Tree.
+Q: Which choice completes the text with the most logical transition?
+A: Beyond photography,
+B: As a consequence,
+C: In spite of this,
+D: To illustrate,
+E: The sentence lists his work in other fields, so “Beyond photography” fits. Nothing suggests his photography caused or worked against his other work, and the novels aren't examples of his photography.
+---
+skill: Transitions
+P: Hospitals once routinely kept patients in bed for days after surgery, believing that rest promoted healing. Research has since shown that patients who walk within a day of surgery tend to recover faster and develop fewer blood clots. ____ many hospitals now encourage patients to get up as soon as it is safe.
+Q: Which choice completes the text with the most logical transition?
+A: Accordingly,
+B: Even so,
+C: For example,
+D: Previously,
+E: Hospitals changing their practice follows from the research, so “Accordingly” (as a result) fits. “Even so” signals a contrast, “For example” an example, and “Previously” earlier time.
+---
+skill: Transitions
+P: Some scholars argue that William Shakespeare's plays were written by someone else, pointing out that few documents from his life mention his writing. Most historians reject this view. ____ the surviving records of most commoners in Elizabethan England are just as sparse, and several of Shakespeare's contemporaries referred to him by name as a playwright.
+Q: Which choice completes the text with the most logical transition?
+A: After all,
+B: Similarly,
+C: Instead,
+D: As a result,
+E: The final sentence gives the historians' reasons for rejecting the view. “After all” introduces supporting reasons. The other choices signal similarity, replacement or a result.
+---
+skill: Transitions
+P: The Amazon rainforest is often called the lungs of the planet. The trees produce a great deal of oxygen, ____ they also consume most of it through respiration, as do the animals and microbes of the forest, so the Amazon adds little oxygen to the atmosphere overall.
+Q: Which choice completes the text with the most logical transition?
+A: but
+B: so
+C: for
+D: or
+E: The forest produces oxygen, yet its living things consume nearly all of it, a contrast. “But” signals it. “So” and “for” signal cause, and “or” offers an alternative.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• The Nok culture flourished in what is now central Nigeria from about 1500 BCE to 1 CE.
+• It is known for terracotta sculptures of human heads and figures.
+• Many sculptures have elaborately styled hair and large, carefully shaped eyes.
+• The Nok people were also among the earliest in West Africa to smelt iron.
+• Archaeologists have found iron furnaces at Nok sites dating to about 500 BCE.
+The student wants to emphasize the Nok culture's technological achievement.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: By about 500 BCE, the Nok people of central Nigeria were smelting iron, among the earliest in West Africa to do so.
+B: The Nok culture flourished in central Nigeria from about 1500 BCE to 1 CE.
+C: Nok terracotta sculptures often show elaborately styled hair and large, carefully shaped eyes.
+D: The Nok culture, which flourished in central Nigeria from about 1500 BCE to 1 CE, is known for its terracotta sculptures of human heads and figures.
+E: Technological achievement points to ironworking, and this choice says the Nok smelted iron early for the region. The other choices give dates or describe sculptures without emphasizing technology.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Hagfish are eel-shaped fish that live on the seafloor.
+• When attacked, a hagfish releases a small amount of mucus that expands into liters of slime in seconds.
+• The slime clogs the gills of predators such as sharks, forcing them to release the hagfish.
+• Researchers are studying hagfish slime threads as a model for strong, lightweight fabrics.
+The student wants to explain how hagfish defend themselves.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: When attacked, a hagfish releases mucus that expands into liters of slime, clogging the predator's gills and forcing it to let go.
+B: Hagfish, eel-shaped fish that live on the seafloor, are prey for sharks.
+C: Researchers are studying the threads in hagfish slime, which expands into liters in seconds, as a model for strong, lightweight fabrics.
+D: Hagfish produce slime that expands rapidly in water.
+E: Only this choice explains the defense from start to finish: slime forms, clogs gills, and the predator lets go. The others mention the fish, research, or the slime without saying how it protects the hagfish.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• In 1859, a large solar storm struck Earth.
+• It is called the Carrington Event, after astronomer Richard Carrington, who observed the solar flare.
+• Telegraph lines sparked, and some operators received electric shocks.
+• Auroras were seen as far south as the Caribbean.
+• A storm of similar strength today could damage satellites and power grids.
+The student wants to stress the potential risks of a similar storm in the modern world.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: The 1859 Carrington Event made telegraph lines spark; a storm of similar strength today could damage satellites and power grids.
+B: During the Carrington Event of 1859, auroras were seen as far south as the Caribbean.
+C: The Carrington Event, a large solar storm that struck Earth in 1859, is named after astronomer Richard Carrington, who observed the solar flare that caused it.
+D: In 1859, a large solar storm struck Earth, and some telegraph operators received electric shocks.
+E: The goal is modern risk, and only this choice says what a similar storm could do today. The others describe 1859 alone.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• The Yupik and Iñupiat peoples of Alaska traditionally made parkas from animal skins and intestines.
+• Parkas made from seal intestine are waterproof yet allow moisture from the body to escape.
+• Modern rain jackets use synthetic membranes that work on a similar principle.
+• Intestine parkas were especially valued by hunters who traveled in kayaks.
+The student wants to compare a traditional material with a modern one.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Like the synthetic membranes in modern rain jackets, the seal intestine used in traditional Yupik and Iñupiat parkas keeps water out while letting body moisture escape.
+B: Yupik and Iñupiat hunters who traveled in kayaks especially valued parkas made from seal intestine.
+C: Modern rain jackets use synthetic membranes that keep out water.
+D: The Yupik and Iñupiat peoples of Alaska traditionally made parkas from animal skins and intestines, and hunters who traveled in kayaks especially valued intestine parkas.
+E: A comparison needs both materials and what they share. Only this choice pairs seal intestine with synthetic membranes and names the shared property. The others mention one material only.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Sonia Sotomayor grew up in a public housing project in the Bronx, New York.
+• She graduated from Princeton University in 1976 and Yale Law School in 1979.
+• She served as a federal judge for seventeen years.
+• In 2009, she became the first Hispanic justice of the US Supreme Court.
+The student wants to emphasize the historic significance of Sotomayor's appointment.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: In 2009, Sonia Sotomayor became the first Hispanic justice to serve on the US Supreme Court.
+B: Sonia Sotomayor graduated from Princeton University in 1976 and Yale Law School in 1979.
+C: Before joining the Supreme Court, Sonia Sotomayor served as a federal judge for seventeen years.
+D: Sonia Sotomayor grew up in a public housing project in the Bronx, New York.
+E: Historic significance is about being a first, and this choice says she was the first Hispanic justice. The others give her education, experience or upbringing.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Mount Everest's height is often given as 8,848 meters.
+• In 2020, China and Nepal jointly announced a new measurement: 8,848.86 meters.
+• Surveyors used satellite positioning and a ground-penetrating radar to measure snow depth at the summit.
+• The 2020 figure included the snow and ice at the summit.
+• The 2005 Chinese survey had measured only the rock height, 8,844.43 meters.
+The student wants to explain why two official heights of Everest differed.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: The 2005 survey's 8,844.43 meters measured only rock, while the 2020 figure of 8,848.86 meters included the summit's snow.
+B: Mount Everest's height is often given as 8,848 meters.
+C: In 2020, China and Nepal jointly announced that Mount Everest is 8,848.86 meters tall, a figure based on satellite positioning and radar.
+D: Surveyors in 2020 used satellite positioning to measure Mount Everest.
+E: Explaining the difference requires both heights and why they differ: rock alone versus rock plus snow. Only this choice gives both. The others give one figure or a method.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Artist Jean-Michel Basquiat began his career painting graffiti in New York City in the late 1970s.
+• By 1982, he was exhibiting in major galleries.
+• His paintings combine words, symbols, and figures, often referring to Black history and to jazz musicians.
+• In 2017, one of his paintings sold for $110.5 million.
+The student wants to describe the content of Basquiat's paintings.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Basquiat's paintings combine words, symbols, and figures, often referring to Black history and jazz musicians.
+B: Basquiat began painting graffiti in New York City in the late 1970s and was exhibiting in major galleries by 1982, just a few years later.
+C: In 2017, a painting by Basquiat sold for $110.5 million.
+D: Basquiat painted graffiti in New York City in the late 1970s.
+E: The goal is what his paintings contain, which this choice describes. The others cover his career and a sale price.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Bioluminescent plankton called dinoflagellates glow when water around them is disturbed.
+• Their light comes from a chemical reaction involving a molecule called luciferin.
+• Some scientists think the flash startles predators such as small shrimp.
+• Others suggest it attracts larger predators that eat the shrimp, a “burglar alarm” effect.
+The student wants to present the two explanations scientists have proposed for why dinoflagellates glow.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Dinoflagellates may glow to startle predators such as small shrimp, or to attract larger animals that eat those shrimp.
+B: Dinoflagellates glow when the water around them is disturbed, because of a chemical reaction involving a molecule called luciferin.
+C: When water around them is disturbed, bioluminescent dinoflagellates glow.
+D: Some scientists think the glow of dinoflagellates startles small shrimp.
+E: The goal names two explanations, and only this choice gives both. The others explain how the glow is produced, when it occurs, or only one explanation.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• The Bayeux Tapestry is about 70 meters long.
+• It depicts events leading to the Norman conquest of England in 1066.
+• Despite its name, it is not a tapestry; it is embroidered with wool on linen.
+• It was probably made in England in the 1070s.
+The student wants to correct a common misunderstanding about the Bayeux Tapestry.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Although it is called a tapestry, the Bayeux Tapestry is actually an embroidery, stitched with wool on linen.
+B: The Bayeux Tapestry depicts events leading to the Norman conquest of England in 1066.
+C: The Bayeux Tapestry, about 70 meters long, was probably made in England in the 1070s to depict events leading to the Norman conquest.
+D: The Bayeux Tapestry is about 70 meters long and depicts the Norman conquest.
+E: The notes flag one misunderstanding: the name suggests a tapestry, but it's embroidery. Only this choice corrects it. The others give size, subject or origin.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• A study tracked 1,200 adults who started a daily walking habit.
+• Participants who walked with a partner were still walking after six months at a rate of 68%.
+• Participants who walked alone were still walking after six months at a rate of 41%.
+• The researchers did not find a difference in how far each group walked per day.
+The student wants to emphasize how walking with a partner affected whether people kept the habit.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: After six months, 68% of adults who walked with a partner were still walking daily, compared with 41% of those who walked alone.
+B: A study tracked 1,200 adults who began walking every day.
+C: In a study of 1,200 adults, researchers found no difference in how far partnered and solo walkers walked each day.
+D: 41% of adults who walked alone kept their walking habit for six months.
+E: Keeping the habit is measured by the six-month rates, and the effect of a partner requires comparing both groups: 68% versus 41%. The other choices give the setup, a distance finding, or one group only.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Kudzu is a vine native to Japan and China.
+• It was introduced to the United States in 1876 and later planted widely to control soil erosion.
+• It can grow up to 30 centimeters a day.
+• It now covers large areas of the southeastern United States, smothering trees and other plants.
+The student wants to explain how a plant introduced for a useful purpose became a problem.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Planted widely to control erosion, kudzu now smothers trees and other plants across much of the Southeast.
+B: Kudzu, a vine native to Japan and China, was introduced to the United States in 1876 and can grow up to 30 centimeters a day.
+C: Kudzu was introduced to the United States in 1876.
+D: Kudzu covers large areas of the southeastern United States.
+E: The goal links a useful purpose to a later problem. Only this choice gives both: planted to stop erosion, now smothering plants. The others give origin, growth rate or extent without that link.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Nigerian writer Chimamanda Ngozi Adichie gave a TED talk in 2009 called “The Danger of a Single Story.”
+• In it, she argued that knowing only one story about a people or place leads to stereotypes.
+• She described how, as a child, she wrote stories about blue-eyed characters who drank ginger beer because those were the only kinds of characters she had read about.
+• The talk has been viewed tens of millions of times.
+The student wants to present an example Adichie used to support her argument.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: As a child, Adichie said, she wrote only about blue-eyed characters who drank ginger beer, because those were the only characters she had read about.
+B: Adichie's 2009 TED talk, “The Danger of a Single Story,” which argues that a single story about a people leads to stereotypes, has been viewed tens of millions of times.
+C: Adichie argued that knowing only one story about a people or place leads to stereotypes.
+D: Chimamanda Ngozi Adichie is a Nigerian writer.
+E: The goal is an example supporting her argument, which is her childhood stories about blue-eyed characters. The others give the talk's popularity, her main claim, or her background.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Lake Baikal in Siberia is the deepest lake in the world, reaching 1,642 meters.
+• It holds about 20 percent of the world's unfrozen surface freshwater.
+• It is more than 25 million years old, making it the oldest lake on Earth.
+• About 80 percent of its animal species are found nowhere else.
+The student wants to emphasize Lake Baikal's biological uniqueness.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: About 80 percent of the animal species in Lake Baikal are found nowhere else on Earth.
+B: Lake Baikal is the world's deepest lake, reaching 1,642 meters.
+C: Lake Baikal holds about 20 percent of the world's unfrozen surface freshwater.
+D: At more than 25 million years old and 1,642 meters deep, Lake Baikal is both the oldest and the deepest lake on Earth.
+E: Biological uniqueness means life found only there, which the 80 percent figure shows. The others are about depth, water volume and age.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• In 1947, Jackie Robinson became the first Black player in modern Major League Baseball.
+• Larry Doby joined the Cleveland Indians eleven weeks later, becoming the first Black player in the American League.
+• Doby faced the same hostility Robinson did but received far less public attention.
+• Doby later became the second Black manager in Major League history.
+The student wants to explain why Doby is less well known than Robinson despite a similar achievement.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Doby integrated the American League eleven weeks after Robinson's debut and faced the same hostility, but as the second he drew far less attention.
+B: In 1947, Jackie Robinson became the first Black player in modern Major League Baseball, and Larry Doby joined the Cleveland Indians eleven weeks later.
+C: Larry Doby later became the second Black manager in Major League history.
+D: Larry Doby joined the Cleveland Indians in 1947.
+E: The goal connects a similar achievement with less fame. Only this choice gives both the similarity (integration, same hostility) and the reason (being second, less attention). The others state single facts.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Archaeologists studied two ancient settlements in the Indus Valley, Harappa and Mohenjo-daro.
+• Both cities had grid-pattern streets.
+• Both had covered drains connected to individual houses.
+• Bricks in both cities were made in the same standard proportions, 1:2:4.
+• The cities were about 600 kilometers apart.
+The student wants to emphasize the similarity between the two cities' planning.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Though about 600 kilometers apart, Harappa and Mohenjo-daro shared grid-pattern streets, covered household drains, and bricks of identical proportions.
+B: Harappa and Mohenjo-daro were two ancient settlements in the Indus Valley.
+C: Mohenjo-daro had covered drains connected to individual houses.
+D: Archaeologists have studied Harappa and Mohenjo-daro, two ancient settlements in the Indus Valley about 600 kilometers apart, for many decades.
+E: Emphasizing similarity needs the shared features of both cities, and noting the distance makes the likeness more striking. The others describe one city or simply name both.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Physicist Chien-Shiung Wu designed a 1956 experiment using cobalt-60 atoms cooled near absolute zero.
+• The experiment showed that a basic law of physics, “conservation of parity,” did not always hold.
+• Theorists Tsung-Dao Lee and Chen-Ning Yang had proposed that parity might be violated.
+• Lee and Yang received the 1957 Nobel Prize in Physics; Wu was not included.
+The student wants to point out an injustice in how the discovery was recognized.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Wu's 1956 experiment showed that parity is not always conserved, yet the 1957 Nobel Prize went only to the theorists Lee and Yang.
+B: Chien-Shiung Wu designed a 1956 experiment that used cobalt-60 atoms cooled near absolute zero to test a proposal made by Tsung-Dao Lee and Chen-Ning Yang.
+C: Tsung-Dao Lee and Chen-Ning Yang proposed that parity might be violated.
+D: Lee and Yang received the 1957 Nobel Prize in Physics.
+E: The injustice is that Wu's experiment proved the idea but only the theorists got the prize. Only this choice puts her contribution next to her exclusion. The others give one part.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Arctic terns migrate from the Arctic to the Antarctic and back each year.
+• Tracking devices show some terns fly more than 70,000 kilometers a year.
+• Terns do not fly in a straight line; they follow winds in an S-shaped path over the Atlantic.
+• Because they can live for thirty years, a tern may fly the distance to the Moon and back three times in its life.
+The student wants to illustrate the vast distance an Arctic tern travels in its lifetime.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Over a lifetime of up to thirty years, an Arctic tern may fly a distance equal to three round trips to the Moon.
+B: Arctic terns migrate from the Arctic to the Antarctic and back each year.
+C: Arctic terns follow winds in an S-shaped path over the Atlantic.
+D: Tracking devices have shown that Arctic terns follow winds in an S-shaped path over the Atlantic on their way between the poles.
+E: The goal is lifetime distance, and the Moon comparison illustrates it vividly. The others describe the route, the path or the method.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• The Zapotec city of Monte Albán was founded around 500 BCE in what is now Oaxaca, Mexico.
+• Builders leveled the top of a mountain to create a large central plaza.
+• The city had a population of perhaps 17,000 at its height.
+• Stone carvings at the site include some of the earliest known writing in the Americas.
+The student wants to introduce Monte Albán to an audience unfamiliar with it.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Monte Albán, a Zapotec city founded around 500 BCE in what is now Oaxaca, Mexico, was built on a leveled mountaintop.
+B: At its height, the city had a population of perhaps 17,000.
+C: Stone carvings at the site include some of the earliest known writing in the Americas, and the city may have had 17,000 residents at its height.
+D: Builders leveled the top of a mountain to create a large central plaza.
+E: An introduction for new readers should say what and where the place is. Only this choice names the city, its people, date and location. The others assume readers already know which city is meant.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Researchers compared two groups of tomato plants grown in a greenhouse.
+• One group was pollinated by bumblebees; the other was pollinated by hand.
+• Bee-pollinated plants produced fruit that was, on average, 18% heavier.
+• Hand pollination took workers about 40 hours per week for the greenhouse.
+The student wants to present the study's main finding.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: In a greenhouse study, tomato plants pollinated by bumblebees produced fruit about 18% heavier on average than plants pollinated by hand.
+B: Researchers compared two groups of greenhouse tomato plants and found that pollinating one group by hand took workers about 40 hours per week.
+C: Researchers compared two groups of tomato plants grown in a greenhouse.
+D: One group of tomato plants was pollinated by bumblebees.
+E: The main finding compares fruit weight between the two groups, which only this choice states. The others give labor time or the setup.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Fulani herders in West Africa have traditionally moved cattle seasonally between dry-season and wet-season pastures.
+• This pattern of movement is called transhumance.
+• Moving herds lets grasslands recover between grazing periods.
+• Expanding farms and new borders have blocked many traditional routes.
+The student wants to explain a benefit of transhumance.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: By moving cattle between seasonal pastures, Fulani herders practicing transhumance give grasslands time to recover between grazing periods.
+B: Expanding farms and new borders have blocked many of the routes that Fulani herders in West Africa traditionally used to move cattle between pastures.
+C: The seasonal movement of herds between pastures is called transhumance.
+D: Fulani herders live in West Africa.
+E: The benefit in the notes is grassland recovery, which only this choice explains. The others give a threat, a definition or a location.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• The Voyager Golden Records were attached to two spacecraft launched in 1977.
+• They contain sounds and images meant to represent life on Earth.
+• Recordings include greetings in 55 languages, whale songs, and music from many cultures.
+• The spacecraft are now beyond the solar system's heliosphere.
+The student wants to describe what the records contain.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: The Voyager Golden Records hold greetings in 55 languages, whale songs, and music from many cultures, chosen to represent life on Earth.
+B: The Voyager Golden Records were attached to two spacecraft launched in 1977, which are now beyond the solar system's heliosphere.
+C: The Voyager spacecraft are now beyond the solar system's heliosphere.
+D: The Voyager Golden Records were meant to represent life on Earth.
+E: The goal is the records' contents, which this choice lists. The others give launch details, location, or purpose without contents.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Two methods are used to remove salt from seawater.
+• Distillation boils water and collects the steam, leaving salt behind.
+• Reverse osmosis pushes water through a membrane that blocks salt.
+• Reverse osmosis typically uses less than half the energy of distillation.
+The student wants to contrast the two methods' energy use.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Reverse osmosis, which pushes seawater through a salt-blocking membrane, typically uses less than half the energy of distillation, which boils the water.
+B: Distillation boils seawater and collects the steam, leaving salt behind.
+C: Two methods are used to remove salt from seawater: distillation, which boils the water, and reverse osmosis, which pushes it through a membrane.
+D: Reverse osmosis pushes water through a membrane that blocks salt.
+E: Contrasting energy use requires both methods and the energy comparison, which only this choice gives. The others describe one method or name both without comparing energy.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Women made up about 26 percent of US computing jobs in 2020.
+• In 1984, women earned about 37 percent of US computer science bachelor's degrees.
+• By 2010, that share had fallen to about 18 percent.
+• Historians link the decline partly to the marketing of personal computers to boys in the 1980s.
+The student wants to emphasize that women's share of computer science degrees declined.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Women's share of US computer science bachelor's degrees fell from about 37 percent in 1984 to about 18 percent in 2010.
+B: Women held about 26 percent of US computing jobs in 2020.
+C: In 1984, women earned about 37 percent of US computer science bachelor's degrees, and in 2020 they held about 26 percent of US computing jobs.
+D: Personal computers were marketed to boys in the 1980s.
+E: A decline needs two points in time: 37 percent in 1984 and 18 percent in 2010. The others give one year, a different measure (jobs), or a possible cause.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Many coral reefs are built by colonies of tiny animals called polyps.
+• Each polyp is only a few millimeters across.
+• Polyps build skeletons of calcium carbonate that accumulate over thousands of years.
+• The Great Barrier Reef, built this way, stretches more than 2,000 kilometers along Australia's coast.
+• It can be seen from space.
+The student wants to emphasize the contrast between the size of coral polyps and the size of the structures they build.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Coral polyps are only a few millimeters across, yet their skeletons have built the Great Barrier Reef, which stretches more than 2,000 kilometers.
+B: Coral polyps build skeletons of calcium carbonate.
+C: The Great Barrier Reef can be seen from space.
+D: Many coral reefs, including the Great Barrier Reef, are built by colonies of animals called polyps, whose skeletons accumulate over thousands of years.
+E: The contrast needs both sizes: polyps a few millimeters across and a reef over 2,000 kilometers long. Only this choice gives both.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• In 1951, the poet Elizabeth Bishop moved to Brazil, where she lived for about fifteen years.
+• Her collection Questions of Travel (1965) includes many poems set in Brazil.
+• Before moving, she had published North & South (1946), with poems set mostly in Nova Scotia, New England, and Florida.
+• Bishop won the Pulitzer Prize for Poetry in 1956.
+The student wants to show how a change in Bishop's life is reflected in her work.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: After Bishop moved to Brazil, her poems shifted from Nova Scotia, New England, and Florida to Brazilian settings.
+B: Elizabeth Bishop won the Pulitzer Prize for Poetry in 1956.
+C: Elizabeth Bishop, who won the Pulitzer Prize for Poetry in 1956, moved to Brazil in 1951 and lived there for about fifteen years.
+D: Bishop published North & South in 1946.
+E: The goal ties a life change (moving to Brazil) to her work. Only this choice shows the settings shifting from North America to Brazil. The others give a prize, a residence or one book.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• The ancient Greek Antikythera mechanism was found in a shipwreck in 1901.
+• It dates to around 100 BCE.
+• It contains at least 30 interlocking bronze gears.
+• It could predict eclipses and track the positions of the Sun and Moon.
+• Nothing of comparable complexity is known from the next thousand years.
+The student wants to emphasize how advanced the mechanism was for its time.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: The Antikythera mechanism used at least 30 gears to predict eclipses around 100 BCE; nothing as complex is known for a thousand years after.
+B: The Antikythera mechanism, which dates to around 100 BCE and contains bronze gears, was found in a shipwreck in 1901.
+C: The Antikythera mechanism dates to around 100 BCE.
+D: The Antikythera mechanism contains bronze gears.
+E: “Advanced for its time” needs the date, its complexity and how unmatched it was, all in this choice. The others give the discovery, the date or a bare feature.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Some city governments have painted rooftops white to reduce indoor temperatures.
+• In one study, white roofs lowered roof surface temperatures by up to 30°C on hot days.
+• Indoor temperatures in buildings without air conditioning fell by about 2°C.
+• Painting a roof white cost about $2 per square meter.
+The student wants to present white roofs as a low-cost way to cool buildings.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: At about $2 per square meter, painting a roof white lowered indoor temperatures in buildings without air conditioning by about 2°C.
+B: In one study, white roofs painted by city governments lowered roof surface temperatures by up to 30°C on hot days.
+C: Some city governments have painted rooftops white.
+D: White roofs lower the temperature of roof surfaces on hot days.
+E: The goal combines cost and cooling indoors. Only this choice gives both the price and the indoor effect. The others omit the cost.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Sign languages are not universal; there are more than 300 around the world.
+• American Sign Language (ASL) and British Sign Language (BSL) are mutually unintelligible.
+• ASL is more closely related to French Sign Language, because a French teacher helped found the first US school for the deaf in 1817.
+The student wants to explain why ASL resembles French Sign Language more than British Sign Language.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: ASL is closer to French Sign Language than to BSL because a French teacher helped found the first US school for the deaf.
+B: There are more than 300 sign languages around the world.
+C: There are more than 300 sign languages around the world, and American Sign Language and British Sign Language are mutually unintelligible.
+D: The first US school for the deaf was founded in 1817.
+E: Only this choice gives the reason for the resemblance, the French teacher's role at the first US school. The others state facts without the explanation.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Researchers placed cameras at 40 wildlife crossings built over a highway in Banff National Park, Canada.
+• Over seventeen years, they recorded more than 150,000 crossings by animals.
+• Animals using the crossings included grizzly bears, wolves, elk, and cougars.
+• Collisions between vehicles and large animals on that highway fell by more than 80 percent.
+The student wants to emphasize the effect of the crossings on road safety.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Once crossings were built over the Banff highway, collisions between vehicles and large animals fell by over 80 percent.
+B: Cameras at 40 wildlife crossings in Banff National Park recorded more than 150,000 crossings by grizzly bears, wolves, elk, and cougars.
+C: Cameras recorded more than 150,000 animal crossings over seventeen years.
+D: Researchers placed cameras at 40 wildlife crossings in Banff National Park.
+E: Road safety is measured by collisions, and only this choice reports their drop. The others are about which animals used the crossings or how they were counted.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• The Inca built about 40,000 kilometers of roads across western South America.
+• They did not use wheeled vehicles or horses.
+• Runners called chasquis carried messages in relays, each covering a short stretch.
+• A message could travel about 240 kilometers in a day.
+The student wants to explain how the Inca sent messages quickly without horses.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Relays of chasquis, each running a short stretch, let Inca messages travel about 240 kilometers a day without horses.
+B: The Inca, who did not use wheeled vehicles or horses, built about 40,000 kilometers of roads across western South America.
+C: The Inca did not use wheeled vehicles or horses.
+D: Runners called chasquis carried messages for the Inca.
+E: The goal needs the method (relay runners on short stretches) and the speed it achieved. Only this choice gives both. The others give road length, the lack of horses, or the runners without explaining the speed.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Malala Yousafzai began writing an anonymous blog about girls' education in Pakistan's Swat Valley at age eleven.
+• In 2012, she was shot by a gunman who opposed her activism.
+• She recovered and continued to campaign for girls' education worldwide.
+• In 2014, at age seventeen, she became the youngest person to receive the Nobel Peace Prize.
+The student wants to emphasize Yousafzai's youth when she began her activism and when she was honored.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Malala Yousafzai began blogging about girls' education at age eleven and, at seventeen, became the youngest person ever to receive the Nobel Peace Prize.
+B: Malala Yousafzai was shot in 2012 by a gunman who opposed her activism, but she recovered and continued to campaign for girls' education.
+C: Malala Yousafzai continues to campaign for girls' education worldwide.
+D: In 2014, Malala Yousafzai received the Nobel Peace Prize.
+E: The goal is her age at both moments, which this choice gives (eleven and seventeen). The others leave out her ages.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Most bats roost in caves, trees, or buildings.
+• Honduran white bats cut the veins of large leaves so the leaves fold into tents.
+• Several bats roost together under each leaf tent.
+• Sunlight filtering through the green leaves makes the bats' white fur look green, hiding them from predators.
+The student wants to describe an unusual way Honduran white bats protect themselves.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Honduran white bats hide under leaves cut into tents, where light filtering through turns their white fur green.
+B: Most bats roost in caves, trees, or buildings.
+C: Unlike most bats, which roost in caves, trees, or buildings, Honduran white bats roost together in groups under large leaves.
+D: Honduran white bats have white fur.
+E: The unusual protection is the leaf tent that tints their fur green, and only this choice explains it. The others describe typical bats, group roosting or fur color alone.
+---
+skill: Form, Structure, and Sense
+P: The Kenyan environmentalist Wangari Maathai founded the Green Belt Movement in 1977. The organization, which has trained thousands of women to plant and care for trees, ____ more than 51 million trees in Kenya since its founding.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: has planted
+B: have planted
+C: planting
+D: to plant
+E: The subject is “The organization,” which is singular; “women” and “trees” are inside the clause. It needs a singular main verb: “has planted.” “Have” is plural, and the other choices aren't main verbs.
+---
+skill: Form, Structure, and Sense
+P: Ostriches cannot fly, but they are the fastest runners of any bird, reaching speeds of about 70 kilometers per hour. Their long, powerful legs ____ them to cover up to five meters in a single stride.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: allow
+B: allows
+C: has allowed
+D: allowing
+E: The subject is “legs,” which is plural, so the verb is plural: “allow.” “Allows” and “has allowed” are singular, and “allowing” isn't a main verb.
+---
+skill: Form, Structure, and Sense
+P: When a new art museum opened in Mexico City, its curators faced a difficult question: should the collection focus on European masterpieces or on works by Mexican artists? They chose to ____ both, displaying colonial religious paintings alongside portraits and landscapes by artists trained in Mexico City.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: include
+B: including
+C: included
+D: includes
+E: After “chose to,” the base form of the verb is needed: “include.” The other forms don't follow “to.”
+---
+skill: Form, Structure, and Sense
+P: Mosses have no roots; instead, they absorb water and nutrients directly through their leaves. Because of this, a moss growing on a city wall ____ pollutants from the air, which is why scientists sometimes use mosses to map air quality.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: collects
+B: collect
+C: are collecting
+D: have collected
+E: The subject is “a moss,” which is singular, so the verb is singular: “collects.” The other choices are plural.
+---
+skill: Form, Structure, and Sense
+P: The Japanese art of kintsugi repairs broken pottery with lacquer mixed with powdered gold. Rather than hiding the cracks, ____ them, treating the history of breakage as part of the object's beauty.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: kintsugi artists highlight
+B: the cracks are highlighted by kintsugi artists in
+C: kintsugi's highlighting of
+D: the pottery highlights
+E: “Rather than hiding the cracks” must describe whoever does the highlighting, so the subject must be “kintsugi artists.” The cracks can't hide themselves, a highlighting can't hide anything, and pottery doesn't treat its history as beautiful.
+---
+skill: Command of Evidence (Quantitative)
+P: Average Wait for an Emergency Room Bed, in Hours
+
+Hospital | 2019 | 2023
+Northside | 3.1 | 5.4
+Lakeview | 2.8 | 3.0
+St. Anne's | 4.2 | 4.0
+
+A health reporter claims that one hospital's waits rose far more than the others' between 2019 and 2023.
+Q: Which choice most effectively uses data from the table to support the reporter's claim?
+A: Northside's average wait rose by 2.3 hours, while Lakeview's rose by 0.2 hours and St. Anne's fell by 0.2 hours.
+B: In 2019, St. Anne's had the longest average wait of the three hospitals, 4.2 hours, while by 2023 Northside's wait of 5.4 hours was the longest.
+C: Lakeview had the shortest average wait in both years.
+D: Northside's average wait was 5.4 hours in 2023.
+E: The claim is about change over time: Northside +2.3 hours (5.4 − 3.1), Lakeview +0.2, St. Anne's −0.2. The other choices give single-year levels.
+---
+skill: Command of Evidence (Quantitative)
+P: Number of Moths Caught in Light Traps, by Bulb Type
+
+Bulb type | Night 1 | Night 2 | Night 3
+Incandescent | 212 | 198 | 230
+White LED | 156 | 149 | 171
+Amber LED | 41 | 37 | 52
+
+An entomologist suggests that switching streetlights to amber LEDs could greatly reduce the number of moths attracted to them.
+Q: Which choice most effectively uses data from the table to support the entomologist's suggestion?
+A: Every night, the amber trap caught under a quarter as many moths as the incandescent trap and less than a third as many as the white LED trap.
+B: The incandescent trap caught the most moths on Night 3.
+C: The white LED trap caught 149 moths on Night 2.
+D: All three traps caught more moths on Night 3 than on Night 2, with the incandescent trap catching the most moths on every night.
+E: The suggestion is that amber LEDs attract far fewer moths. Amber's counts (41, 37, 52) are under a quarter of incandescent (212, 198, 230) and less than a third of white LED (156, 149, 171) every night. The other choices don't compare amber with the others.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• Mexican painter Frida Kahlo and Mexican muralist Diego Rivera were married.
+• Rivera painted huge public murals on government buildings.
+• Kahlo painted mostly small works, many of them self-portraits.
+• Rivera's murals often show large crowds of workers and historical figures.
+• Kahlo's paintings often focus on her own body and experiences.
+The student wants to contrast the scale and subjects of the two artists' work.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Rivera painted huge public murals of crowds and historical figures; Kahlo painted small works about her own body and experiences.
+B: Frida Kahlo and Diego Rivera were married Mexican artists, and Rivera's huge public murals often show crowds of workers and historical figures.
+C: Diego Rivera painted murals on government buildings.
+D: Many of Frida Kahlo's small paintings are self-portraits.
+E: The goal contrasts both scale and subject, and only this choice gives both for both artists. The others describe one artist or their marriage.
+---
+skill: Rhetorical Synthesis
+P: While researching a topic, a student has taken the following notes:
+• The Svalbard Global Seed Vault opened in Norway in 2008.
+• It stores backup copies of seeds from gene banks around the world.
+• It is built inside a mountain in permafrost, which keeps the seeds cold even if power fails.
+• It holds more than one million seed samples.
+The student wants to explain why the vault's location helps protect the seeds.
+Q: Which choice most effectively uses relevant information from the notes to accomplish this goal?
+A: Because the Svalbard Global Seed Vault is built inside a mountain in permafrost, its seeds stay cold even if the power fails.
+B: The Svalbard Global Seed Vault opened in Norway in 2008.
+C: The Svalbard Global Seed Vault holds more than one million seed samples.
+D: The vault, which opened in Norway in 2008, stores more than one million backup copies of seeds from gene banks around the world.
+E: Only this choice connects the location (inside a mountain in permafrost) to protection (cold without power). The others give the opening date, size or purpose.

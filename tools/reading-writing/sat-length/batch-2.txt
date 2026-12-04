@@ -1,0 +1,491 @@
+skill: Text Structure and Purpose
+P: For much of the twentieth century, scientists assumed that the adult human brain could not produce new neurons. That view began to shift in the 1990s, when researchers detected newly formed cells in the hippocampus, a region involved in memory, of adult brains studied after death. Yet the question remains contested: a 2018 study using different staining methods found almost no new neurons in adults, and researchers still disagree about whether earlier results reflected real cells or artifacts of technique.
+Q: Which choice best describes the overall structure of the text?
+A: It presents a long-held assumption, describes evidence that challenged it, and then notes that later findings have left the issue unresolved.
+B: It describes a debate among researchers, explains why early evidence favored one side, and then shows how a single study finally settled that debate.
+C: It explains a discovery about the hippocampus and then traces how that discovery led researchers to develop new treatments for memory loss in older adults.
+D: It contrasts two staining methods and argues that one of them is more reliable than the other.
+E: The text moves from the old assumption, to the 1990s challenge, to a 2018 study that leaves researchers still disagreeing. Nothing is settled, no treatments are mentioned, and the text does not take a side on the staining methods.
+---
+skill: Text Structure and Purpose
+P: The following text is from a short story. Esperanza is waiting at a train station.
+The 4:15 was late again. Esperanza counted the pigeons on the platform roof, then the tiles between her feet and the yellow line, then the minutes since her sister's last message. She had not counted things since she was a child, when her mother had told her it was a way to keep worry in a box. The box, she noticed, was not holding.
+Q: Which choice best states the main purpose of the text?
+A: To show Esperanza's growing anxiety through a habit she uses to manage it
+B: To explain why the train Esperanza is waiting for keeps running late and how the delay affects her plans
+C: To describe the appearance of the station in precise detail
+D: To contrast Esperanza's childhood with her current life in the city
+E: Esperanza counts things, a habit her mother taught her for keeping worry contained, and the final line says it isn't working. The details serve to reveal her mounting worry. The text never explains the delay, the station details are part of the counting, and her childhood is mentioned only to explain the habit.
+---
+skill: Text Structure and Purpose
+P: Honeybees communicate the location of food through a “waggle dance” whose angle indicates direction and whose duration indicates distance. Because the dance conveys information so precisely, it is often assumed to be essential to a colony's success. But when researchers disrupted the dance by turning hives on their sides, so that dancers could no longer orient themselves, colonies in diverse, flower-rich habitats gathered just as much food as undisturbed colonies did. The dance improved foraging only in habitats where food was patchy and hard to find.
+Q: Which choice best describes the function of the third sentence in the overall structure of the text?
+A: It presents a finding that challenges the assumption described in the previous sentence.
+B: It explains how the waggle dance conveys the direction of food.
+C: It offers an example from flower-rich habitats that supports the assumption described in the previous sentence.
+D: It introduces a method that researchers later rejected as unreliable.
+E: The second sentence gives the assumption that the dance is essential, and the third reports that colonies did just as well without it in many habitats, which challenges that assumption. The dance's mechanics are explained in the first sentence, and the method is never rejected.
+---
+skill: Text Structure and Purpose
+P: In 1854 a cholera outbreak killed hundreds of people in London's Soho district. Most physicians blamed foul air, but John Snow, a local doctor, mapped the deaths and found that they clustered around a single water pump on Broad Street. He persuaded officials to remove the pump's handle, and new cases soon declined. Historians note that the outbreak was already waning by then, but Snow's map remains a landmark because it showed how carefully recorded data could point to a cause that contradicted expert opinion.
+Q: Which choice best describes the function of the fourth sentence in the overall structure of the text?
+A: It qualifies the account of Snow's intervention while explaining why his work is still considered important.
+B: It argues that Snow's conclusions about the pump were mistaken.
+C: It explains why most physicians of the time continued to believe in the foul-air theory despite Snow's map and his evidence.
+D: It describes the method Snow used to gather information about the deaths.
+E: The sentence adds a caution, that the outbreak was already fading, so removing the handle may not explain the decline, and then says why the map still matters. It doesn't call Snow wrong, explain the foul-air theory, or describe the mapping method (the second sentence does that).
+---
+skill: Text Structure and Purpose
+P: Most of the world's chocolate comes from cacao trees grown on small farms in West Africa, where farmers typically earn a small share of the final price of a chocolate bar. Some chocolate makers have responded by buying beans directly from farmer cooperatives at higher prices. Economists who have studied such programs caution, however, that higher bean prices alone may not raise farm incomes much if yields remain low, since many trees are old and plots are small.
+Q: Which choice best states the main purpose of the text?
+A: To describe an effort to improve cacao farmers' earnings and note a limitation of that effort
+B: To argue that chocolate makers should stop buying beans from West African farms and turn instead to large plantations elsewhere
+C: To explain how cacao trees are cultivated and harvested
+D: To compare the incomes of cacao farmers in several regions of the world
+E: The text describes direct buying at higher prices, then gives the economists' caution that low yields may limit the benefit. It doesn't argue for leaving West Africa, describe growing methods, or compare regions.
+---
+skill: Text Structure and Purpose
+P: The following text is from a novel. Wen has just moved into her first apartment.
+That first night, she could not sleep. The refrigerator hummed in a key she did not recognize. A neighbor's door closed, and then another, farther off. Somewhere a pipe ticked as it cooled. At home, she realized, she had never heard the house at night; there had always been someone else awake to listen to it for her.
+Q: Which choice best describes the function of the final sentence in the overall structure of the text?
+A: It reveals the reason the sounds described earlier in the text feel unfamiliar to Wen.
+B: It describes another sound that keeps Wen awake.
+C: It explains why Wen chose to move out of her family's home.
+D: It suggests that Wen's new apartment is noisier than the house she grew up in, which is why she cannot fall asleep.
+E: The earlier sentences list night sounds, and the last one explains why they unsettle her: at home someone else was always awake to listen. It isn't another sound, it gives no reason for the move, and it says she never noticed sounds at home, not that the apartment is louder.
+---
+skill: Text Structure and Purpose
+P: Many cities have converted car lanes into protected bicycle lanes, expecting that more people will cycle if they feel safe. In Seville, Spain, a network of protected lanes built quickly between 2006 and 2010 was followed by a roughly elevenfold increase in daily bicycle trips. Skeptics point out that Seville is flat and sunny; whether similar networks would produce such gains in hilly or rainy cities is less clear.
+Q: Which choice best describes the overall structure of the text?
+A: It presents a rationale for a policy, gives an example in which the policy seemed to succeed, and then raises a doubt about whether that result applies elsewhere.
+B: It describes a problem with cycling in cities, proposes protected lanes as a new solution, and then predicts that cities with any climate will see an increase in trips.
+C: It argues that protected bicycle lanes are ineffective and supports this claim with an example.
+D: It compares cycling rates in several cities and ranks them by their success.
+E: The text gives the reasoning (people cycle if they feel safe), Seville's apparent success, and skeptics' doubt about other climates. The policy has been tried, the example supports rather than undercuts it, and only one city is discussed.
+---
+skill: Text Structure and Purpose
+P: Ceramics conservators once routinely filled gaps in broken pottery with plaster painted to match the original surface, so that a restored vase looked whole. Today, many museums prefer fills that are slightly lighter or plainer than the surrounding clay. From across the room, the vessel appears complete; up close, a viewer can tell which parts are original. The change reflects a shift in priorities from making objects look perfect toward being honest about their histories.
+Q: Which choice best describes the function of the third sentence in the overall structure of the text?
+A: It explains the effect that the newer approach to filling gaps has on what viewers see.
+B: It describes a problem with the older approach to restoration that eventually led many museums to abandon painted plaster fills.
+C: It gives an example of a vase that was restored using plaster.
+D: It argues that viewers prefer restorations that look perfect.
+E: The second sentence names the newer approach, and the third explains what it achieves visually: whole from a distance, honest up close. It doesn't describe a problem with plaster, give a specific vase, or report viewers' preferences.
+---
+skill: Text Structure and Purpose
+P: Researchers studying how children learn new words often give them invented names for unfamiliar objects. In one experiment, a researcher held up a strange gadget and said, “This is a dax.” Weeks later, many of the children could still pick out the dax from a group of objects, though they had heard the word only once. The researchers concluded that young children can retain the meaning of a word after a single brief exposure, a process they called “fast mapping.”
+Q: Which choice best describes the function of the second sentence in the overall structure of the text?
+A: It illustrates the general method described in the first sentence with a specific case.
+B: It presents a conclusion about children's word learning that the rest of the text goes on to question and revise.
+C: It explains why researchers prefer real words to invented ones.
+D: It describes the results of the experiment discussed in the text.
+E: The first sentence says researchers use invented names, and the second shows exactly that: a gadget called a “dax.” The results come in the third sentence, nothing is questioned, and the text never says why invented words are used.
+---
+skill: Text Structure and Purpose
+P: The following text is from a poem.
+I meant to write about the sea,
+its tides and endless blue;
+instead I wrote about the dock
+where I once waited for you.
+Q: Which choice best describes the overall structure of the text?
+A: The speaker states an intended subject and then reveals turning to a more personal one.
+B: The speaker describes the sea and then compares it to a distant city.
+C: The speaker recalls a past event and then predicts a future one.
+D: The speaker praises the sea's tides and color and then criticizes the people who built a dock along its shore.
+E: The first two lines name the subject the speaker meant to write about, the sea; the last two say the poem became about a personal memory of waiting for someone. There is no city, prediction, or criticism.
+---
+skill: Text Structure and Purpose
+P: Plant breeders have developed rice varieties that survive being submerged for up to two weeks, a valuable trait in flood-prone regions. The key is a gene called SUB1A, which causes the plant to slow its growth and conserve energy while underwater rather than stretching toward the surface. This strategy may seem counterintuitive, since a taller plant would seem more likely to reach air. But stretching uses up the plant's stored energy so quickly that, if the flood lasts more than a few days, the plant dies before the water recedes.
+Q: Which choice best describes the function of the third sentence in the overall structure of the text?
+A: It acknowledges an objection that the final sentence then answers.
+B: It summarizes the research findings about SUB1A that were presented in the first two sentences.
+C: It explains how plant breeders identified the SUB1A gene.
+D: It introduces an alternative strategy that the text recommends.
+E: The third sentence raises the natural objection that growing taller should help, and the last sentence explains why it doesn't. It isn't a summary, says nothing about how the gene was found, and the text doesn't recommend stretching.
+---
+skill: Text Structure and Purpose
+P: Historian Ana Lucía Ferrer studies how colonial-era maps of South America were made. Mapmakers in Europe rarely traveled to the regions they drew; instead they relied on reports from travelers, missionaries, and Indigenous guides. Ferrer has found that many place names and river routes on these maps can be traced to specific Indigenous informants, though the informants were almost never credited. Her work thus recovers a body of geographic knowledge that the maps used but concealed.
+Q: Which choice best states the main purpose of the text?
+A: To present a historian's argument that colonial maps depended on uncredited Indigenous knowledge
+B: To explain why European mapmakers were unwilling to travel to South America
+C: To argue that colonial maps of South America were mostly inaccurate because mapmakers relied on travelers' reports instead of surveys
+D: To describe the techniques mapmakers used to draw rivers
+E: The text builds to Ferrer's finding that maps drew on Indigenous informants who went uncredited. It doesn't explain why mapmakers stayed home, judge the maps' accuracy, or describe drawing techniques.
+---
+skill: Text Structure and Purpose
+P: In many species of songbirds, only males sing, and biologists long assumed that this pattern reflected the ancestral state: female song, where it occurred, was treated as an unusual later development. A 2014 analysis of more than 300 songbird species reversed that picture. By tracing song across the family tree, researchers concluded that the common ancestor of modern songbirds most likely had singing females, and that female song was later lost in many lineages.
+Q: Which choice best describes the overall structure of the text?
+A: It describes a long-standing assumption and then reports a study that reached the opposite conclusion.
+B: It describes a study of more than 300 songbird species and then raises questions about the methods the researchers used to trace song.
+C: It explains why male songbirds sing and then describes how their songs are learned.
+D: It compares the songs of male and female birds in more than 300 species.
+E: The text gives the old assumption (male-only song is ancestral) and then the 2014 analysis showing the reverse (female song is ancestral and was lost). It doesn't question the study, explain why males sing, or compare songs.
+---
+skill: Text Structure and Purpose
+P: The following text is from a memoir.
+My grandmother kept a ledger of every loan she ever made: a sack of flour to the Petrovs in 1952, bus fare to a cousin, ten dollars to a stranger at the laundromat. Beside each entry she wrote the date it was repaid. Many entries have no second date. When I asked her once why she kept writing them down, she said it was not to remember what people owed her, but to remember who had needed help.
+Q: Which choice best describes the function of the final sentence in the overall structure of the text?
+A: It reveals that the grandmother's purpose in keeping the ledger differs from what the earlier details might suggest.
+B: It explains why many of the loans recorded in the grandmother's ledger were never repaid by the people who received them.
+C: It shows that the narrator disapproved of the grandmother's habit.
+D: It describes the last entry the grandmother wrote in the ledger.
+E: A ledger with repayment dates suggests tracking debts, but the grandmother says she kept it to remember who needed help, which reframes the earlier details. The sentence gives no reason for nonpayment, the narrator only asks a question, and no final entry is described.
+---
+skill: Text Structure and Purpose
+P: Many people believe that lightning never strikes the same place twice. In fact, tall structures are struck repeatedly: the Empire State Building in New York is hit about twenty times a year on average. Lightning tends to strike the highest point in an area because the electrical charge building in the cloud reaches the ground most easily through tall, pointed objects, which is why lightning rods are placed on rooftops.
+Q: Which choice best states the main purpose of the text?
+A: To correct a common belief about lightning and explain why the belief is false
+B: To describe the history of the Empire State Building
+C: To argue that lightning rods should be installed on all buildings, since tall structures can be struck many times a year
+D: To explain how electrical charge forms within storm clouds
+E: The text opens with the belief, gives a counterexample, and explains why tall objects are struck repeatedly. It doesn't tell the building's history, argue for rods on every building, or explain how charge forms in clouds.
+---
+skill: Text Structure and Purpose
+P: Urban planner Jane Jacobs argued in 1961 that busy sidewalks made neighborhoods safer, because shopkeepers and residents watching the street served as informal guardians. Her claim was based on observation rather than statistics. Decades later, researchers tested it using crime data from Chicago and found that blocks with more small businesses and foot traffic did tend to have fewer street crimes, though the relationship varied by type of crime and time of day.
+Q: Which choice best describes the function of the second sentence in the overall structure of the text?
+A: It notes a feature of Jacobs's argument that helps explain why later researchers set out to test it.
+B: It presents evidence from Chicago that contradicts the argument Jacobs made about busy sidewalks and street crime.
+C: It summarizes the findings of the researchers who studied Chicago.
+D: It explains why Jacobs believed that busy sidewalks reduced crime.
+E: The second sentence points out that Jacobs used observation, not statistics, which sets up the later statistical test. It doesn't contradict her, summarize the Chicago findings, or give her reason (that's in the first sentence).
+---
+skill: Text Structure and Purpose
+P: The following text is from a short story. Mr. Abiodun is a retired schoolteacher.
+Mr. Abiodun corrected everything. He corrected the grammar on the cereal box, the spelling on the hardware store's sign, the tense of the weather forecaster's verbs. His granddaughter, who was nine, found this embarrassing in public and comforting at home. It meant, she thought, that someone was paying attention.
+Q: Which choice best describes the function of the third sentence in the overall structure of the text?
+A: It introduces the granddaughter's mixed response to the habit described in the preceding sentences.
+B: It explains how Mr. Abiodun first developed his habit of correcting mistakes during his years as a schoolteacher.
+C: It describes a mistake that Mr. Abiodun failed to notice.
+D: It shows that Mr. Abiodun regretted embarrassing his granddaughter.
+E: The first two sentences describe the habit; the third gives the granddaughter's two-sided feeling about it (embarrassing in public, comforting at home), which the last sentence then explains. It says nothing about the habit's origin, a missed mistake, or regret.
+---
+skill: Text Structure and Purpose
+P: Some species of fig trees and the tiny wasps that pollinate them depend entirely on each other: each fig species is usually pollinated by a single wasp species, and the wasps can reproduce only inside figs. Biologists once took this as a model of strict one-to-one partnership. Genetic studies have since found that many fig species are actually visited by two or more wasp species, and that wasps occasionally switch to new fig hosts.
+Q: Which choice best describes the function of the final sentence in the overall structure of the text?
+A: It presents evidence that complicates the view described in the second sentence.
+B: It provides further genetic support for the view of a strict one-to-one partnership described in the second sentence.
+C: It explains how fig wasps reproduce inside figs.
+D: It describes the method biologists used to identify fig species.
+E: The second sentence gives the view of a strict one-to-one partnership, and the last sentence reports multiple wasps per fig and host switching, which complicates that view. It doesn't support it, and wasp reproduction is described in the first sentence.
+---
+skill: Text Structure and Purpose
+P: In 1960, primatologist Jane Goodall observed a chimpanzee she called David Greybeard stripping leaves from a twig and inserting it into a termite mound to fish out insects. At the time, toolmaking was widely regarded as a defining feature of humans. Goodall's mentor, Louis Leakey, responded to her report by remarking that scientists would now have to redefine “tool,” redefine “man,” or accept chimpanzees as humans.
+Q: Which choice best describes the function of the second sentence in the overall structure of the text?
+A: It provides context that explains why Goodall's observation was significant.
+B: It describes how David Greybeard learned to make tools.
+C: It presents an objection to Goodall's observation that Leakey later answered.
+D: It explains the method Goodall used to observe chimpanzees.
+E: Toolmaking was seen as uniquely human, which is why a chimp making a tool mattered and why Leakey's remark follows. It doesn't say how the chimp learned, object to the observation, or describe Goodall's method.
+---
+skill: Text Structure and Purpose
+P: The term “greenwashing” refers to marketing that makes a product seem more environmentally friendly than it is. A detergent labeled “eco” may contain the same ingredients as its standard version; a bottle described as “ocean plastic” may contain only a small fraction of recovered material. Consumer researchers suggest that vague labels persist because they work: in surveys, shoppers rate products with green-sounding names as gentler on the environment even when the ingredient lists are identical.
+Q: Which choice best describes the overall structure of the text?
+A: It defines a term, gives examples of the practice it names, and then offers an explanation for why the practice continues.
+B: It describes a marketing practice, explains its history, and then proposes a law to stop it.
+C: It presents two opposing views of a marketing practice, gives examples supporting each view, and concludes that both are partly correct.
+D: It describes a survey of shoppers and then explains how the survey was designed.
+E: The text defines greenwashing, gives the detergent and bottle examples, and ends with why vague labels persist (shoppers believe them). There is no history, proposed law, opposing views, or survey design.
+---
+skill: Text Structure and Purpose
+P: Octavia Butler's novel Kindred (1979) sends a Black woman living in 1970s California back in time to a plantation in early nineteenth-century Maryland. Butler said she wrote the book partly in response to young activists she had heard dismiss earlier generations as too passive in the face of oppression. By placing a modern character in the past, Butler made readers confront how limited the choices of enslaved people actually were, and how much courage survival itself could require.
+Q: Which choice best states the main purpose of the text?
+A: To explain what motivated a novel's premise and what that premise was meant to accomplish
+B: To summarize the plot of Kindred from beginning to end
+C: To compare Kindred with other novels about slavery
+D: To argue that young activists in the 1970s misunderstood Butler's novel and dismissed its portrayal of enslaved people
+E: The text gives Butler's motivation (activists who called earlier generations passive) and what sending a modern character back was meant to show. It isn't a full plot summary, doesn't compare novels, and says nothing about the book's reception.
+---
+skill: Cross-Text Connections
+P: Text 1
+Many nutrition studies rely on participants' own reports of what they eat. Such reports are notoriously unreliable: people forget snacks, underestimate portions, and describe the diet they think they should have rather than the one they have. Some researchers argue that self-reported dietary data are so flawed that conclusions drawn from them should be set aside entirely.
+
+Text 2
+Self-reported diets are imperfect, but the errors are not random. Studies that compare self-reports with objective measures, such as biomarkers in blood or urine, allow researchers to estimate how much and in what direction people misreport, and to correct for it. Discarding self-reported data would mean abandoning the only practical way to study the diets of large populations over many years.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the researchers mentioned in Text 1?
+A: By arguing that the flaws in self-reported data can be partly measured and adjusted for, so the data should not be discarded
+B: By agreeing that self-reported data should be set aside in favor of biomarker studies alone, since biomarkers reveal what people actually eat
+C: By claiming that participants rarely misreport what they eat
+D: By arguing that diet has little effect on long-term health
+E: Text 2 grants that self-reports are imperfect but says the errors can be estimated and corrected with biomarkers, and that discarding the data would end large long-term studies. It doesn't endorse biomarkers alone, deny misreporting, or discuss whether diet matters.
+---
+skill: Cross-Text Connections
+P: Text 1
+The invention of the printing press in fifteenth-century Europe is often credited with spreading literacy. But for decades after Gutenberg, most printed books were expensive Latin texts bought by clergy and scholars. Literacy rates among ordinary people rose only gradually, and much later, as cheap pamphlets and vernacular schooling spread.
+
+Text 2
+Within fifty years of Gutenberg's first press, printers had produced millions of copies of books. Prices for many texts fell sharply, and printed almanacs, broadsides, and devotional books in local languages reached readers who could never have afforded a handwritten manuscript. The press did not create readers overnight, but it gave them something to read.
+Q: Based on the texts, the author of Text 1 and the author of Text 2 would most likely agree with which statement?
+A: The printing press did not immediately produce widespread literacy among ordinary people.
+B: Most books printed in the first decades after Gutenberg were cheap pamphlets written in local languages for ordinary readers.
+C: The printing press had little effect on the price of books.
+D: Literacy rates rose quickly after the first printing presses were built.
+E: Text 1 says literacy rose only gradually, and Text 2 says the press “did not create readers overnight.” Both reject an immediate jump in literacy. Text 1 says early books were mostly Latin, and Text 2 says prices fell, so the other choices each contradict one text.
+---
+skill: Cross-Text Connections
+P: Text 1
+Rewilding projects reintroduce large animals, such as bison or beavers, to landscapes where they once lived, in the hope that the animals will restore lost ecological processes. Advocates point to Yellowstone, where the return of wolves in 1995 is often said to have reduced elk browsing, allowing streamside willows to recover.
+
+Text 2
+The Yellowstone wolf story is more tangled than it is usually told. Elk numbers also fell because of drought, hunting outside the park, and the return of bears and cougars. And in some streams, willows did not recover even where elk were scarce, because decades without beavers had lowered the water table.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the claim about Yellowstone described in Text 1?
+A: By suggesting that the claim oversimplifies events by giving wolves credit for changes that had several causes
+B: By agreeing that the return of wolves alone caused willows to recover along streams throughout Yellowstone after 1995
+C: By arguing that wolves should not have been reintroduced to Yellowstone
+D: By claiming that elk numbers in Yellowstone actually rose after 1995
+E: Text 2 says the story is “more tangled than it is usually told,” listing other causes of elk decline and places where willows didn't recover. That calls the wolf-centered account oversimplified. Text 2 doesn't oppose reintroduction or say elk numbers rose.
+---
+skill: Cross-Text Connections
+P: Text 1
+Remote work, many managers argue, weakens the informal exchanges that drive innovation. Chance conversations in hallways and over lunch spread ideas between teams that would otherwise never meet. Without them, workers stay in their silos and fewer new ideas emerge.
+
+Text 2
+A study of a large technology company's shift to remote work found that employees' communication networks did become more siloed: workers messaged their own teams more and other teams less. But the study measured communication, not innovation, and it was conducted during the first months of the change, before teams had developed new habits for staying connected.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the managers' argument in Text 1?
+A: By noting that the study partly supports their premise but does not show that remote work reduces innovation over time
+B: By arguing that remote work increases innovation by reducing distractions
+C: By claiming that hallway conversations rarely spread ideas between teams
+D: By agreeing that the study proves remote work harms innovation, since workers at the company messaged other teams less often
+E: Text 2 reports more siloed communication, which fits the managers' premise, but stresses that the study didn't measure innovation and covered only the first months. So it doesn't show innovation falls over time. Text 2 doesn't claim gains, dismiss hallway talk, or call the study proof.
+---
+skill: Cross-Text Connections
+P: Text 1
+The ancient Polynesians who settled islands across the Pacific, from Hawaii to New Zealand, were once assumed by some European scholars to have found their homes by accident, as canoes drifted off course. On this view, the settlement of Polynesia was a matter of luck rather than skill.
+
+Text 2
+In 1976 the voyaging canoe Hōkūleʻa sailed from Hawaii to Tahiti, more than 4,000 kilometers, guided by a navigator who used no instruments, only the stars, swells, and birds. Computer simulations have also found that drifting canoes would almost never have reached many of the islands Polynesians settled.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the view described in Text 1?
+A: By presenting evidence that deliberate navigation, rather than accidental drift, better explains the settlement of Polynesia
+B: By agreeing that Polynesians reached most islands by chance
+C: By arguing that the Hōkūleʻa voyage was too short to be meaningful
+D: By claiming that Polynesian navigators used instruments similar to those of European sailors to cross thousands of kilometers of ocean
+E: Text 2 shows that instrument-free navigation can cross thousands of kilometers and that drift would rarely reach many islands, both evidence against the luck view. It doesn't agree with the luck view, belittle the voyage, or mention instruments being used.
+---
+skill: Cross-Text Connections
+P: Text 1
+Fiction that is set in the present day risks feeling dated within a few years. References to particular phones, apps, or songs fix a story in a moment that readers will soon find quaint. Writers who want their work to last, this argument goes, should avoid such details.
+
+Text 2
+Some of the most enduring novels are crowded with the brand names, fashions, and slang of their time. Readers today seek out these books partly because they preserve a vanished world in such detail. Specificity does date a story, but dating is not the same as aging badly.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?
+A: By granting that contemporary details tie a story to its time but denying that this makes the story less lasting
+B: By agreeing that writers should avoid mentioning particular brands and songs
+C: By arguing that most readers prefer novels set in the present day
+D: By claiming that brand names and slang rarely make a story feel dated, so writers have no reason to worry about including them
+E: Text 2 accepts that specific details date a story but says “dating is not the same as aging badly,” pointing to novels that last because of their detail. It doesn't agree with avoiding details, make a claim about readers' general preferences, or deny that details date a story.
+---
+skill: Cross-Text Connections
+P: Text 1
+Standardized tests are often criticized, but they offer something grades cannot: a common measure. A B+ at one high school may represent very different work from a B+ at another, so admissions officers comparing students from thousands of schools need some yardstick that means the same thing everywhere.
+
+Text 2
+Test scores are a common measure only in a narrow sense. Students who can pay for tutoring and repeated test attempts tend to score higher, so the same score can reflect very different amounts of preparation. A yardstick is useful only if everyone is measured under similar conditions.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1 that tests provide “a common measure”?
+A: By arguing that unequal preparation means the same score may not represent the same thing for every student
+B: By agreeing that test scores mean the same thing at every school
+C: By arguing that grades are a more reliable common measure than test scores, since students can't pay to improve their grades
+D: By claiming that admissions officers rarely look at test scores
+E: Text 2 says the same score can reflect very different preparation, so the measure is common only “in a narrow sense.” It doesn't agree fully, it never says grades are better, and it says nothing about how often officers use scores.
+---
+skill: Cross-Text Connections
+P: Text 1
+Dogs are often said to feel guilt. Owners report that when a dog has chewed a shoe or raided the trash, it greets them with lowered head, averted eyes, and tucked tail, the classic “guilty look.”
+
+Text 2
+In an experiment by animal cognition researcher Alexandra Horowitz, owners were told that their dogs had eaten a forbidden treat while the owners were out of the room. In some cases the dogs had eaten it; in others, the researcher had removed it. Dogs showed the “guilty look” most when their owners scolded them, whether or not they had actually eaten the treat.
+Q: Based on the texts, how would Horowitz most likely interpret the behavior described in Text 1?
+A: As a response to the owner's reaction rather than evidence that the dog knows it misbehaved
+B: As clear proof that dogs feel guilt about breaking rules, since the look appeared most often when owners scolded them
+C: As a sign that dogs cannot learn which behaviors are forbidden
+D: As behavior that occurs only when dogs have actually misbehaved
+E: In Horowitz's experiment the look tracked scolding, not whether the dog ate the treat, so she would see it as a reaction to the owner. That undercuts the guilt reading, says nothing about learning rules, and contradicts the idea that it appears only after misbehavior.
+---
+skill: Cross-Text Connections
+P: Text 1
+Economist Elena Ortiz argues that raising a city's minimum wage helps low-paid workers with little downside. In the cities she studied, wages rose for workers at the bottom of the pay scale while employment in restaurants and retail stayed roughly level.
+
+Text 2
+Studies of minimum wage increases often focus on whether jobs disappear. But employers can respond in other ways: by cutting hours, reducing training, or raising prices. Economist Malik Brandt found that after one city's increase, total hours worked in affected jobs fell slightly even though the number of jobs did not, so some workers' weekly earnings rose less than the new hourly rate would suggest.
+Q: Based on the texts, how would Brandt most likely respond to Ortiz's conclusion?
+A: By cautioning that stable employment counts may hide other changes, such as fewer hours, that reduce the benefit to workers
+B: By agreeing that minimum wage increases have no effects on workers other than higher hourly pay, as long as the number of jobs stays the same
+C: By arguing that minimum wage increases cause large numbers of job losses
+D: By claiming that Ortiz's studies overstated the rise in wages
+E: Ortiz judges “little downside” from steady job counts; Brandt found hours fell even though jobs didn't, trimming weekly gains. He'd caution that job counts miss that. He doesn't report job losses, deny all effects, or dispute the wage rise.
+---
+skill: Cross-Text Connections
+P: Text 1
+The Great Pyramid of Giza was long imagined as the work of enslaved masses driven by overseers. This image, popularized partly by ancient Greek writers and later by films, shaped how many people pictured the pyramid builders.
+
+Text 2
+Excavations near the pyramids since the 1990s have uncovered workers' villages with bakeries, breweries, and cemeteries in which laborers were buried with bread and beer for the afterlife, close to the king's monument. Skeletons show healed fractures that had been set by someone with medical knowledge. Archaeologists conclude that many builders were paid laborers, perhaps working in rotating crews, who were fed and cared for.
+Q: Based on the texts, how would the archaeologists mentioned in Text 2 most likely respond to the image described in Text 1?
+A: By arguing that physical evidence from the site does not fit the picture of builders as enslaved masses
+B: By agreeing that the builders were enslaved but well fed
+C: By claiming that the pyramids were built by a small group of skilled engineers alone, without the help of large crews of laborers
+D: By arguing that ancient Greek writers had firsthand knowledge of the builders
+E: The villages, honorable burials and medical care support paid, cared-for laborers, which conflicts with the enslaved-masses image. The archaeologists don't call the workers enslaved, limit the work to a few engineers, or vouch for the Greek writers.
+---
+skill: Cross-Text Connections
+P: Text 1
+Translators of poetry face a choice between fidelity to the original's literal meaning and fidelity to its sound and form. Critic Ilse Navarro argues that literal meaning must come first: a translation that rhymes beautifully but changes what the poem says is not really a translation at all.
+
+Text 2
+A poem is not a set of statements that happens to have a rhythm. Its sound is part of its meaning. Translator Owen Park argues that a version which preserves every literal statement but loses the music has thrown away half of what the poet made, and that some loss of literal precision is a fair price for keeping the poem alive.
+Q: Based on the texts, how would Park most likely respond to Navarro's argument?
+A: By rejecting the idea that a poem's meaning can be fully separated from its sound
+B: By agreeing that literal meaning should always take priority in translation, even when keeping it means losing the poem's rhyme
+C: By arguing that poems should not be translated at all
+D: By claiming that rhyme is the least important feature of a poem
+E: Park holds that sound is part of a poem's meaning, which challenges Navarro's assumption that literal meaning comes first and sound is extra. He accepts some literal loss, so he doesn't agree with her, oppose translation, or downplay sound.
+---
+skill: Cross-Text Connections
+P: Text 1
+Many people assume that the Sahara has always been a desert. In fact, from about 11,000 to 5,000 years ago, much of it was grassland dotted with lakes, home to hippos, crocodiles, and human herders whose rock art still survives.
+
+Text 2
+The “Green Sahara” period was driven by slow changes in Earth's orbit that strengthened the African monsoon. Some climate scientists argue that grazing by herders' cattle may have hastened the region's return to desert by stripping vegetation, though most still regard the orbital shift as the main cause.
+Q: Based on the texts, the author of Text 2 would most likely agree with which statement about the period described in Text 1?
+A: The wetter period ended mainly because of natural changes, though human activity may have played a role.
+B: The wetter period was caused by herders who planted grasses across the region, and it ended when their cattle stripped the vegetation.
+C: The wetter period ended suddenly because of a single severe drought.
+D: The wetter period is not supported by evidence such as rock art.
+E: Text 2 says orbital changes drove the period and that most scientists see the orbital shift as the main cause of its end, with grazing possibly hastening it. Herders didn't cause the green period, no single drought is mentioned, and Text 2 accepts the period as real.
+---
+skill: Cross-Text Connections
+P: Text 1
+Some educators argue that students learn more when they discover principles on their own, through open-ended exploration, than when teachers explain the principles directly. Discovery, they say, produces deeper understanding because students construct the knowledge themselves.
+
+Text 2
+Experiments comparing teaching methods often find that beginners learn more from clear, guided instruction than from unguided discovery. Novices left to explore can spend much of their effort on dead ends and may never arrive at the principle at all. Discovery tends to work better for students who already have substantial background knowledge.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the educators in Text 1?
+A: By arguing that the benefits of discovery depend on how much students already know
+B: By agreeing that discovery is the best approach for every student
+C: By claiming that teachers should never explain principles directly
+D: By arguing that background knowledge makes little difference to learning, since beginners and experienced students benefit equally from discovery
+E: Text 2 says beginners do better with guidance and discovery works better for students with background knowledge, so the value of discovery depends on prior knowledge. That rejects “best for every student,” and it supports, not rejects, direct explanation and the role of background knowledge.
+---
+skill: Cross-Text Connections
+P: Text 1
+The social media platform's decision to hide the number of “likes” on posts was meant to reduce users' anxiety about popularity. Company researchers reported that in early tests, users said they felt less pressure to compare themselves with others.
+
+Text 2
+When researchers independently studied users after like counts were hidden, they found no measurable change in reported well-being or in how often people compared themselves with others. Users who had felt the most social pressure before the change still felt it after.
+Q: Based on the texts, how would the researchers in Text 2 most likely respond to the company researchers' report in Text 1?
+A: By questioning whether hiding like counts actually reduced users' sense of social comparison
+B: By agreeing that hiding like counts greatly improved users' well-being
+C: By arguing that like counts should be made larger and more visible
+D: By claiming that users had never felt pressure to compare themselves with others, either before or after the like counts were hidden
+E: The independent study found no change in comparison or well-being, which casts doubt on the company's report of reduced pressure. It doesn't confirm improvement, propose larger counts, or deny that pressure existed (users still felt it).
+---
+skill: Cross-Text Connections
+P: Text 1
+The Industrial Revolution is usually dated to Britain in the late eighteenth century, when steam engines and mechanized textile mills transformed production. Economic historians have often treated these inventions as the start of modern economic growth.
+
+Text 2
+Historian Priya Raman argues that focusing on famous inventions misses the slower changes that made them useful: canals and turnpike roads that carried coal cheaply, credit networks that funded new mills, and a workforce already accustomed to working for wages. Without these, she contends, the steam engine would have remained a curiosity.
+Q: Based on the texts, how would Raman most likely respond to the view of the Industrial Revolution described in Text 1?
+A: By arguing that the inventions it emphasizes depended on earlier, less visible developments
+B: By agreeing that the steam engine alone started modern economic growth, while noting that canals and roads came much later
+C: By arguing that the Industrial Revolution began outside Britain
+D: By claiming that steam engines were never widely used
+E: Raman says the famous inventions became useful only because of earlier transport, credit and labor changes, so she'd say the invention-centered view leaves out what they depended on. She doesn't credit the engine alone, move the start outside Britain, or say engines weren't used.
+---
+skill: Cross-Text Connections
+P: Text 1
+Musicians often describe practice as a matter of repetition: play a passage enough times and it becomes automatic. Many teachers assign a set number of repetitions per day.
+
+Text 2
+Research on skill learning suggests that mindless repetition helps less than “deliberate practice”: isolating the hardest part of a passage, playing it slowly, noticing specific errors, and adjusting. Students who practiced this way improved more than students who spent the same time playing passages from start to finish, even though the second group played more notes.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the teachers' approach described in Text 1?
+A: By suggesting that the quality and focus of practice matter more than the number of repetitions
+B: By agreeing that repetition alone is the most effective way to practice
+C: By arguing that musicians should practice for fewer minutes each day
+D: By claiming that playing passages slowly makes no difference to improvement, so musicians should simply play more notes each day
+E: Text 2 found focused, slow, error-fixing practice beat playing through more notes in the same time, so how one practices matters more than how many times. It doesn't endorse repetition alone, ask for less time (time was equal), or dismiss slow playing.
+---
+skill: Text Structure and Purpose
+P: Sea otters eat sea urchins, and urchins eat kelp. Where otters were hunted nearly to extinction along the Pacific coast, urchin populations exploded and grazed kelp forests down to bare rock. Where otters returned, urchins declined and the kelp grew back, along with the fish and invertebrates that shelter in it. Ecologists cite this chain of effects as a classic example of a “keystone species,” one whose influence on its ecosystem is far larger than its numbers would suggest.
+Q: Which choice best describes the function of the final sentence in the overall structure of the text?
+A: It names a general concept that the preceding example is used to illustrate.
+B: It presents an exception to the pattern described earlier in the text.
+C: It explains why sea otters were hunted nearly to extinction.
+D: It describes a new study that contradicts earlier findings about kelp.
+E: The first three sentences trace the otter–urchin–kelp chain, and the last says ecologists use it as the classic example of a keystone species. It isn't an exception, gives no reason for hunting, and reports no new study.
+---
+skill: Cross-Text Connections
+P: Text 1
+Many historians have described the medieval period in Europe as an age of stagnation between the achievements of ancient Rome and the Renaissance. Scientific inquiry, on this view, largely stopped until the rediscovery of classical texts in the fifteenth century.
+
+Text 2
+Medieval scholars developed the mechanical clock, improved eyeglasses, and refined the mathematics of motion at universities in Oxford and Paris. Historian Moira Fennick argues that the label “Dark Ages” says more about the Renaissance writers who coined such terms to flatter their own era than about the period itself.
+Q: Based on the texts, how would Fennick most likely respond to the view described in Text 1?
+A: By arguing that it reflects a bias inherited from later writers and overlooks real medieval advances
+B: By agreeing that scientific inquiry largely stopped during the medieval period, apart from a few inventions such as the mechanical clock
+C: By arguing that the Renaissance produced no scientific advances
+D: By claiming that medieval scholars rejected the study of mathematics
+E: Fennick lists medieval inventions and says the “Dark Ages” label came from Renaissance writers flattering themselves, so she would see the stagnation view as inherited bias that ignores real advances. She doesn't agree with it, dismiss the Renaissance, or deny medieval mathematics.
+---
+skill: Cross-Text Connections
+P: Text 1
+The microbes living in the human gut have been linked to conditions ranging from obesity to depression. In mice, transferring gut bacteria from obese animals to lean ones caused the lean mice to gain weight, suggesting that microbes can directly shape body weight.
+
+Text 2
+Mouse studies of the gut microbiome are striking, but mice raised in sterile conditions, as these were, have abnormal immune systems and digestive tracts. Results in such animals often fail to replicate in people. In human trials, transplanting gut microbes from lean donors has produced only small and inconsistent changes in recipients' weight.
+Q: Based on the texts, how would the author of Text 2 most likely respond to the suggestion in Text 1 that microbes can directly shape body weight?
+A: By cautioning that evidence from specially raised mice may not show that the same effect occurs in humans
+B: By agreeing that gut microbes are the main cause of obesity in humans
+C: By arguing that mouse studies of the gut microbiome were poorly conducted
+D: By claiming that gut microbes have no connection to body weight or to any other human health condition, since the human trials showed no effect at all
+E: Text 2 notes the mice were raised in sterile conditions, such results often don't carry over to people, and human transplants had small, inconsistent effects. It questions whether the finding applies to humans without calling microbes the main cause, faulting the studies' conduct, or denying all links.
+---
+skill: Cross-Text Connections
+P: Text 1
+Language apps promise fluency in minutes a day. Yet adults who study a language only through such apps rarely become able to hold a conversation, since apps emphasize recognizing words over producing speech in real time.
+
+Text 2
+A study of adult beginners found that those who used a language app for several months scored about as well on reading and listening tests as students who had completed a semester of university classes. The app users scored lower, however, on speaking tasks, where they had to respond to a conversation partner without time to prepare.
+Q: Based on the texts, how would the author of Text 1 most likely interpret the findings described in Text 2?
+A: As consistent with the claim that apps build recognition more effectively than conversational ability
+B: As evidence that language apps produce full conversational fluency
+C: As proof that university classes are less effective than apps in every respect, since app users matched class students on reading and listening tests
+D: As evidence that reading tests are a poor measure of language learning
+E: Text 1 says apps favor recognizing words over real-time speaking. Text 2's app users matched class students in reading and listening but trailed in speaking, which fits that claim. It doesn't show fluency, show apps winning in every area, or bear on the value of reading tests.
+---
+skill: Cross-Text Connections
+P: Text 1
+Ancient Roman concrete has survived for two thousand years in harbors and domes, while modern concrete often cracks within decades. Researchers have attributed Rome's success to its use of volcanic ash, which reacts with seawater to form durable minerals.
+
+Text 2
+A 2023 study found that Roman concrete also contains small white chunks of lime that earlier researchers had dismissed as signs of careless mixing. The team showed that these chunks act as a reservoir: when cracks form and water seeps in, the lime dissolves and recrystallizes, sealing the cracks. The researchers argue that hot mixing with quicklime was deliberate.
+Q: Based on the texts, how would the researchers in Text 2 most likely respond to the explanation described in Text 1?
+A: By suggesting that it is incomplete, since another feature of the concrete also contributes to its durability
+B: By arguing that volcanic ash plays no role in the concrete's durability
+C: By agreeing that the white lime chunks show the Romans mixed concrete carelessly, which explains why it cracks less than modern concrete
+D: By claiming that modern concrete is more durable than Roman concrete
+E: Text 2 adds a second explanation, self-healing lime chunks, without rejecting volcanic ash, so it would call the Text 1 account incomplete. It doesn't dismiss ash, it rejects the careless-mixing reading, and it says nothing to favor modern concrete.
+---
+skill: Cross-Text Connections
+P: Text 1
+Psychologists once believed that willpower works like a muscle that tires with use. In experiments, people who first resisted eating cookies gave up sooner on a frustrating puzzle, as if their self-control had been used up. This “ego depletion” effect was reported in hundreds of studies.
+
+Text 2
+In 2016, twenty-three laboratories around the world ran the same carefully designed ego depletion experiment, with more than two thousand participants in total. Combined, the results showed an effect close to zero. Researchers have since suggested that many earlier positive findings reflected small samples and the tendency of journals to publish striking results.
+Q: Based on the texts, how would the researchers in Text 2 most likely respond to the claim in Text 1 that the effect “was reported in hundreds of studies”?
+A: By arguing that the number of published studies may overstate the evidence if those studies were small and selectively published
+B: By agreeing that the large number of studies proves the effect is real, though noting that the 2016 experiment involved too few laboratories
+C: By claiming that the earlier studies did not involve cookies or puzzles
+D: By arguing that self-control has no effect on behavior
+E: Text 2 found an effect near zero in a large coordinated test and blames small samples and publication bias for earlier positives, so many published studies need not mean strong evidence. It doesn't accept the count as proof, dispute the study details, or say self-control doesn't matter.
+---
+skill: Cross-Text Connections
+P: Text 1
+Choreographer Martha Graham broke with ballet's upright, weightless ideal. Her dancers contracted their torsos sharply and fell to the floor, using gravity rather than resisting it, to express emotions that ballet's graceful lines seemed to hide.
+
+Text 2
+Ballet is often described as denying gravity, but that is an illusion produced by enormous effort. A ballerina's leap reads as weightless precisely because her strength conceals the work. Critic Rosa Delgado argues that ballet's expressive power lies in that tension between effort and apparent ease.
+Q: Based on the texts, how would Delgado most likely respond to the characterization of ballet in Text 1?
+A: By arguing that ballet's apparent weightlessness is itself a source of expression rather than a way of hiding emotion
+B: By agreeing that ballet conceals emotion behind graceful lines, since a ballerina's strength hides the effort her leaps require
+C: By claiming that Graham's dancers rarely fell to the floor
+D: By arguing that ballet dancers do not need great strength
+E: Text 1 says ballet's graceful lines hide emotion. Delgado says ballet's power lies in the tension between hidden effort and apparent ease, so the weightlessness is expressive, not concealing. She doesn't agree with Text 1, discuss Graham's dancers, or deny dancers' strength.
