@@ -2,6 +2,12 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-04 — Originality check on the hand-written questions
+
+- Compared all 166 questions in `app.js` against 1,079 official SAT math questions from College Board's Question Bank. None was copied. Rewrote 4 questions and 2 templates (10 more items) whose setup was close to an official question; answers, difficulty and skills are unchanged. Details in `docs/QUESTION_PROVENANCE.md`.
+- Reworded the gym and bacteria templates in `tools/generate-questions.mjs` for the same reason and regenerated `questions-extra.js` (numbers and answers identical).
+- Service worker cache is now `orbit-tutor-v7-originality` so phones pick up the new wording.
+
 ## 2026-12-03 — Landing page and scoreleap.app
 
 - New landing page for parents at `/`: how it works, why not just Khan Academy or Bluebook, pricing, FAQ.

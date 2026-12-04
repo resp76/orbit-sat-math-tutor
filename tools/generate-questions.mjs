@@ -58,8 +58,8 @@ const T = {
     }],
     ['Linear models in context', 'medium', 'Linear model: total = starting amount + rate × number of units.', () => {
       const fee = pick([15, 20, 25, 30, 40, 50]), rate = pick([6, 8, 9, 12, 15]), n = int(3, 14), total = fee + rate * n;
-      return { prompt: `A gym charges a $${fee} sign-up fee plus $${rate} per class. A member paid $${total} in total. How many classes did the member take?`, answer: n,
-        wrong: [[Math.round(total / rate), `You divided the whole $${total} by $${rate} without first taking out the $${fee} sign-up fee.`], [n + 1, SLIP], [n - 1, SLIP]],
+      return { prompt: `A pottery studio charges a $${fee} membership fee plus $${rate} per class. A student paid $${total} in total. How many classes did the student take?`, answer: n,
+        wrong: [[Math.round(total / rate), `You divided the whole $${total} by $${rate} without first taking out the $${fee} membership fee.`], [n + 1, SLIP], [n - 1, SLIP]],
         hint: 'Write total = fee + rate × classes.', explanation: `${fee} + ${rate}n = ${total}, so ${rate}n = ${total - fee} and n = ${n}.` };
     }],
     ['Linear inequalities', 'medium', 'Strict inequality: > leaves out the boundary value; ≥ includes it.', () => {
@@ -115,8 +115,8 @@ const T = {
     }],
     ['Exponential growth', 'medium', 'Exponential growth: amount = start × (growth factor)^(number of periods).', () => {
       const a = pick([50, 75, 100, 120, 150, 200, 250, 300]), t = int(2, 5);
-      return { prompt: `A population of ${a} bacteria doubles every hour. How many bacteria are there after ${t} hours?`, answer: a * 2 ** t,
-        wrong: [[a * 2 * t, `You multiplied by 2 × ${t}. Doubling ${t} times multiplies by 2^${t} = ${2 ** t}.`], [a + 2 ** t, `You added 2^${t} instead of multiplying by it.`], [a * 2 ** (t - 1), `One doubling short: after ${t} hours the population has doubled ${t} times.`]],
+      return { prompt: `A video had ${a} views at launch, and its view count doubled every hour. How many views did it have ${t} hours after launch?`, answer: a * 2 ** t,
+        wrong: [[a * 2 * t, `You multiplied by 2 × ${t}. Doubling ${t} times multiplies by 2^${t} = ${2 ** t}.`], [a + 2 ** t, `You added 2^${t} instead of multiplying by it.`], [a * 2 ** (t - 1), `One doubling short: after ${t} hours the view count has doubled ${t} times.`]],
         hint: 'Doubling t times multiplies by 2^t.', explanation: `${a} × 2^${t} = ${a} × ${2 ** t} = ${a * 2 ** t}.` };
     }],
     ['Exponential decay', 'medium', 'Half-life: each half-life multiplies the amount by ½, so after n half-lives the amount is start × (½)ⁿ.', () => {
