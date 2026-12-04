@@ -2577,6 +2577,9 @@ function practicePool() {
       pool = QUESTION_BANK.filter(question => domain === 'all' || question.domain === domain);
     }
   }
+  // SAT-length Reading & Writing questions are kept for timed tests, so they stay new there. They come back
+  // in practice only through review and the mistake journal.
+  if (mode !== 'due' && mode !== 'mistakes') pool = pool.filter(question => !question.satLength);
   if (mode === 'adaptive' && domain === 'all') {
     const domains = Object.keys(DOMAINS).sort((a, b) => {
       const aStats = domainStats(a);
@@ -2769,7 +2772,7 @@ function studyGuide(domain) {
 
 function similarQuestion() {
   if (!currentQuestion) return;
-  const sameSkill = QUESTION_BANK.filter(q => q.id !== currentQuestion.id && q.skill === currentQuestion.skill);
+  const sameSkill = QUESTION_BANK.filter(q => q.id !== currentQuestion.id && q.skill === currentQuestion.skill && !q.satLength);
   const alternatives = sameSkill.length ? sameSkill : QUESTION_BANK.filter(q => q.id !== currentQuestion.id && q.domain === currentQuestion.domain && q.difficulty === currentQuestion.difficulty);
   const unseen = alternatives.filter(q => !state.attempts.some(a => a.questionId === q.id));
   const pool = unseen.length ? unseen : alternatives;
@@ -3324,10 +3327,13 @@ function takeQuestions(pool, count, route, seen) {
 function pickTestQuestions(route = 'standard', exclude = [], forSubject = 'math') {
   const seen = new Set(state.attempts.map(attempt => attempt.questionId)), skip = new Set(exclude);
   if (forSubject === 'rw') {
-    // Grouped by skill in test order, easier to harder within each group, as on the digital SAT.
+    // Module 1 and the harder Module 2 use the SAT-length questions written for timed tests; the easier
+    // Module 2 uses the shorter drill questions. Grouped by skill in test order, easier first within each group.
     return RW_TEST_BLUEPRINT.flatMap(([skills, count]) => {
       const pool = RW_BANK.filter(q => skills.includes(q.skill) && !skip.has(q.id));
-      return takeQuestions(pool, count, route, seen).sort((a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty]);
+      const satLength = pool.filter(q => q.satLength);
+      const source = route === 'easier' ? pool.filter(q => !q.satLength) : satLength.length >= count ? satLength : pool;
+      return takeQuestions(source, count, route === 'easier' ? route : 'standard', seen).sort((a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty]);
     }).map(question => question.id);
   }
   const picked = Object.entries(TEST_BLUEPRINT).flatMap(([domain, [mc, spr]]) => {
@@ -3425,7 +3431,8 @@ function renderTestIntro() {
         <li><b>Full section:</b> 54 questions in two ${setup.minutes}-minute modules. Module 2 is harder if you get ${setup.threshold} or more right in Module 1, and easier otherwise, like the adaptive digital SAT. (This cutoff is Scoreleap’s; College Board doesn’t publish its own.)</li>
         <li>No hints or explanations until you finish. You can skip, go back, and mark questions for review.</li>
         <li>The timer keeps running if you leave this page. At 0:00 the module is scored automatically.</li>
-        <li>This is a practice test for pacing and question types. Most Scoreleap passages are shorter than the SAT’s, so the real test will feel harder, and Scoreleap doesn’t predict a Reading &amp; Writing score from it.</li>` : `
+        <li>Module 1 and the harder Module 2 use ${RW_BANK.filter(q => q.satLength).length} questions written for timed tests, each with its own SAT-length passage. The easier Module 2 uses Scoreleap’s shorter drill questions.</li>
+        <li>This is a practice test for pacing and question types. Its results haven’t been compared with real SAT scores yet, so Scoreleap doesn’t predict a Reading &amp; Writing score from it.</li>` : `
         <li>Each module has 22 questions in SAT proportions: 8 Algebra, 8 Advanced Math, 3 Problem-Solving &amp; Data, 3 Geometry &amp; Trigonometry. About a quarter are grid-in: you type the answer instead of choosing one.</li>
         <li><b>Full section:</b> 44 questions in two ${setup.minutes}-minute modules. Module 2 is harder if you get ${setup.threshold} or more right in Module 1, and easier otherwise, like the adaptive digital SAT. (This cutoff is Scoreleap’s; College Board doesn’t publish its own.)</li>
         <li>No hints or explanations until you finish. You can skip, go back, and mark questions for review.</li>
@@ -3498,7 +3505,7 @@ function renderTestResults(record) {
       ${why ? `<p class="mistake-note">${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(q.explanation)}</p>${q.rule ? `<p><b>Rule:</b> ${escapeHtml(q.rule)}</p>` : ''}</article>`;
   }).join('');
   document.querySelector('#test-content').innerHTML = `
-    <div class="page-heading"><div><span class="eyebrow">${rw ? 'Reading &amp; Writing · ' : ''}${record.kind === 'section' ? 'Full section scored' : 'Module scored'}</span><h1 id="test-title">${correct} of ${total} correct</h1><p class="page-lede">${Math.round(correct / total * 100)}% in ${formatClock(record.seconds * 1000)}${record.timeUp ? ' (time ran out)' : ''}. This is practice accuracy, not an official SAT score${rw ? '. Scoreleap’s passages are shorter than the SAT’s, so expect the real test to feel harder' : ''}. For a scored test, use Bluebook.</p></div></div>
+    <div class="page-heading"><div><span class="eyebrow">${rw ? 'Reading &amp; Writing · ' : ''}${record.kind === 'section' ? 'Full section scored' : 'Module scored'}</span><h1 id="test-title">${correct} of ${total} correct</h1><p class="page-lede">${Math.round(correct / total * 100)}% in ${formatClock(record.seconds * 1000)}${record.timeUp ? ' (time ran out)' : ''}. This is practice accuracy, not an official SAT score${rw ? ' or a score prediction' : ''}. For a scored test, use Bluebook.</p></div></div>
     ${byModule}
     <div class="result-domains">${byDomain}</div>
     <div class="question-actions"><button class="secondary-button" type="button" data-route="review">Open mistake journal</button><button class="primary-button" type="button" id="test-intro">Back to timed practice</button></div>

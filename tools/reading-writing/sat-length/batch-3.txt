@@ -1,0 +1,372 @@
+skill: Central Ideas and Details
+P: Many people picture medieval European peasants eating little but bread and porridge. Analyses of food residues in cooking pots from English villages tell a richer story. Researchers found traces of dairy fats, meat stews, and leafy vegetables, and isotope studies of bones show that many villagers ate more protein than historians had assumed. The diet was plain and varied with the harvest, but for many peasants it was more diverse than the popular image suggests.
+Q: Which choice best states the main idea of the text?
+A: Chemical evidence indicates that many medieval English peasants ate a more varied diet than is commonly believed.
+B: Medieval English peasants ate mostly meat stews and dairy products rather than bread and porridge, as isotope studies of their bones confirm.
+C: Historians have long known that medieval peasants had a diverse diet.
+D: Isotope studies are more reliable than analyses of cooking pots.
+E: The text contrasts the bread-and-porridge image with residue and isotope evidence of dairy, meat and vegetables, concluding the diet was more diverse than the image. It doesn't say meat replaced grain, says historians had underestimated protein, and doesn't rank the methods.
+---
+skill: Central Ideas and Details
+P: The following text is from a short story. Marisol has just finished her first shift as a nurse.
+She had imagined the hard parts would be the emergencies, the alarms and running feet. But there had been only one alarm all night, and it had been a mistake. What wore her down instead was the small, endless arithmetic of the shift: which patient needed medicine at two, who could wait until three, how to be in four rooms at once. By dawn she understood that the job was not a series of crises but a long, unbroken act of attention.
+Q: Which choice best states the main idea of the text?
+A: Marisol realizes that her work is demanding mainly because of constant small decisions rather than dramatic events.
+B: Marisol is relieved that her first shift had no emergencies at all.
+C: Marisol decides that she is not suited to nursing.
+D: Marisol is frustrated that a false alarm interrupted the careful routine of medicines and patient visits she had planned for her shift.
+E: Marisol expected emergencies to be hardest, but what tired her was the ongoing juggling of small tasks; the last sentence states that realization. There was one alarm, she doesn't reject nursing, and the false alarm isn't her focus.
+---
+skill: Central Ideas and Details
+P: The domestic cat's ancestors were wildcats in the Near East that lived near early farming villages roughly 10,000 years ago. Stored grain attracted mice, and mice attracted wildcats. Archaeologists think that, unlike dogs, cats were not deliberately captured and bred at first. Instead, wildcats that tolerated people gained access to an abundant food source and gradually became more common around settlements, essentially domesticating themselves.
+Q: Which choice best states the main idea of the text?
+A: Cats probably became domesticated mainly through their own attraction to human settlements rather than through deliberate breeding.
+B: Cats were domesticated earlier than dogs because early farmers needed animals to protect their stored grain from mice.
+C: Early farmers captured wildcats and bred them to control mice.
+D: Wildcats in the Near East avoided people until about 10,000 years ago.
+E: The text says cats were not deliberately captured at first and that tolerant wildcats thrived near villages, “essentially domesticating themselves.” It doesn't compare dates with dogs and rejects deliberate breeding as the starting point.
+---
+skill: Central Ideas and Details
+P: Economists measuring national wealth have long relied on gross domestic product, the total value of goods and services sold in a country. Critics point out that GDP omits work that is not paid, such as cooking, cleaning, and caring for children or older relatives. Some statistical agencies now publish estimates of this household work alongside GDP; in several countries, the estimates equal a fifth or more of GDP itself.
+Q: According to the text, what have some statistical agencies begun to do?
+A: Publish estimates of the value of unpaid household work in addition to GDP
+B: Replace GDP with a new measure of national wealth that counts unpaid household work instead of goods sold
+C: Stop measuring the value of goods and services sold
+D: Pay households for cooking, cleaning, and caring for relatives
+E: The text says some agencies “now publish estimates of this household work alongside GDP.” They add to GDP rather than replacing it, and nothing is said about paying households.
+---
+skill: Central Ideas and Details
+P: For years, conservationists protecting sea turtles focused on beaches, guarding nests and keeping lights from disorienting hatchlings. These efforts helped, but tracking studies showed that many adult turtles were dying far from shore, caught accidentally in fishing nets and on longlines. Turtle populations began recovering more strongly in regions where fishing fleets adopted devices that let turtles escape from nets. Conservationists now argue that protecting turtles requires attention to the open ocean as well as to the beach.
+Q: Which choice best states the main idea of the text?
+A: Evidence about where adult sea turtles die has led conservationists to expand their efforts beyond nesting beaches.
+B: Protecting nesting beaches has done little to help sea turtles.
+C: Fishing nets are the only threat that sea turtles face.
+D: Lights on beaches pose a greater danger to sea turtles than fishing does, so conservationists should keep their efforts focused on nesting beaches.
+E: Tracking studies showed many adults die in fishing gear, and recovery was stronger where escape devices were used, so conservationists now include the ocean “as well as” the beach. The text says beach work helped, doesn't call nets the only threat, and doesn't rank lights above fishing.
+---
+skill: Central Ideas and Details
+P: The following text is from a novel. Mr. Lindqvist has run a hardware store for forty years.
+Customers came to Lindqvist's not because it was cheap, which it was not, nor because it was convenient, which it had stopped being when the highway moved. They came because Mr. Lindqvist would listen to a description of a dripping faucet, ask two questions, and walk directly to the drawer holding the one washer that would fix it. The big store by the highway had everything; Lindqvist's had him.
+Q: Which choice best states the main idea of the text?
+A: Customers value Mr. Lindqvist's store mainly for his knowledge and help, not for its prices or location.
+B: Mr. Lindqvist's store sells more kinds of products than the big store by the highway, which is why customers keep coming.
+C: Mr. Lindqvist's store is about to close because the highway moved.
+D: Customers prefer Mr. Lindqvist's store because it is the cheapest in town.
+E: The text rules out price and convenience and says customers come for Mr. Lindqvist's expertise; “Lindqvist's had him.” The big store “had everything,” the store isn't said to be closing, and it is not cheap.
+---
+skill: Central Ideas and Details
+P: Volcanic eruptions can cool the planet. When Mount Pinatubo in the Philippines erupted in 1991, it injected about 15 million tons of sulfur dioxide into the stratosphere, where it formed tiny droplets that reflected sunlight. Average global temperatures fell by about half a degree Celsius over the following year. Because the droplets gradually fell out of the stratosphere, the cooling was temporary, and temperatures returned to their previous trend within about two years.
+Q: According to the text, why was the cooling after the Pinatubo eruption temporary?
+A: The droplets that reflected sunlight gradually left the stratosphere.
+B: The eruption released less sulfur dioxide than scientists expected, so the droplets in the stratosphere were too few to last.
+C: The droplets absorbed sunlight instead of reflecting it.
+D: Other volcanoes erupted and warmed the planet.
+E: The text says the cooling was temporary “because the droplets gradually fell out of the stratosphere.” No other reason is given.
+---
+skill: Central Ideas and Details
+P: Linguist Sofía Echeverría studies how speakers of Spanish in the United States switch between Spanish and English within a single conversation. Some observers have treated such code-switching as evidence that speakers are not fully fluent in either language. Echeverría's recordings show the opposite: switches tend to occur at points where the grammar of both languages allows them, and speakers use them to signal shifts in topic, emphasis, or tone. Skillful code-switching, she argues, requires command of both grammars at once.
+Q: Which choice best states the main idea of the text?
+A: Research suggests that code-switching reflects knowledge of both languages rather than a lack of fluency.
+B: Most Spanish speakers in the United States are not fluent in English.
+C: Code-switching occurs randomly within conversations.
+D: Speakers switch languages mainly when they forget a word in one language, which suggests they are not fully fluent in either.
+E: Echeverría found switches follow both grammars and serve purposes, so skillful switching needs command of both languages, “the opposite” of the lack-of-fluency view. Her data show patterns, not randomness or forgotten words.
+---
+skill: Central Ideas and Details
+P: Mangrove forests grow along tropical coastlines, their tangled roots rising out of shallow, salty water. Researchers studying a 2004 tsunami found that villages behind wide belts of mangroves often suffered less damage than nearby villages with no mangroves. The roots slowed the water and trapped debris. The researchers note, however, that mangroves offered little protection against the largest waves, and they caution that the forests should supplement, not replace, warning systems and evacuation plans.
+Q: Which choice best states the main idea of the text?
+A: Mangroves can reduce tsunami damage to some extent but should not be relied on as the only protection.
+B: Mangroves completely protect coastal villages from tsunamis.
+C: Mangroves increase the damage caused by tsunamis by trapping debris.
+D: Warning systems are less useful than wide belts of mangroves for protecting coastal villages, which suffered less damage behind the trees.
+E: The text reports less damage behind wide mangroves but notes little protection against the largest waves and says forests should supplement warning systems. That rules out complete protection and the claim that mangroves beat warning systems; trapping debris helped.
+---
+skill: Central Ideas and Details
+P: The following text is from a poem.
+My mother's hands were never still:
+they kneaded, mended, scrubbed, and sewed.
+Now, when my own hands rest too long,
+I feel I've fallen in her debt;
+I find them reaching, as hers did,
+for something that needs doing yet.
+Q: Which choice best states the main idea of the text?
+A: The speaker finds that a parent's constant industriousness has shaped the speaker's own habits.
+B: The speaker resents having had to knead, mend, scrub, and sew as a child, and still feels indebted to the mother for that work.
+C: The speaker wishes that the mother had rested more often.
+D: The speaker describes learning to sew from the mother.
+E: The speaker describes the mother's always-busy hands and then feels the same urge when the speaker's own hands rest. Nothing expresses resentment, a wish for the mother to rest, or a sewing lesson.
+---
+skill: Central Ideas and Details
+P: Psychologists have found that people often overestimate how much others notice them. In one study, students were asked to wear a T-shirt with a large, unflattering picture of a singer into a room of peers. Afterward, the students guessed that about half the people in the room had noticed the shirt; in fact, fewer than a quarter had. The researchers called this the “spotlight effect”: people feel as if a spotlight follows them, when others are mostly focused on themselves.
+Q: According to the text, what did the students in the study do?
+A: They overestimated how many of their peers had noticed the shirt they wore.
+B: They underestimated how many of their peers had noticed the shirt they wore.
+C: They refused to wear the shirt into the room.
+D: They correctly guessed how many peers had noticed the shirt.
+E: Students guessed about half had noticed when fewer than a quarter had, an overestimate. They did wear the shirt.
+---
+skill: Central Ideas and Details
+P: Historian Lorenzo Vázquez argues that the spread of the bicycle in the 1890s did more to change daily life in American towns than is usually recognized. Before bicycles, most working people lived within walking distance of their jobs. Cheap bicycles let workers live farther from factories, widened the area where young people could meet and court, and gave many women a new freedom of movement, which in turn fueled demands for less restrictive clothing.
+Q: Which choice best states the main idea of the text?
+A: A historian argues that bicycles had wide-ranging and underappreciated effects on everyday life in the 1890s.
+B: Bicycles were too expensive for most working people in the 1890s.
+C: The bicycle was invented to help factory workers reach their jobs.
+D: Women in the 1890s rarely used bicycles because restrictive clothing made riding difficult, which historians have generally overlooked.
+E: Vázquez says bicycles changed daily life more than usually recognized and lists effects on housing, courtship and women's freedom. The text calls bicycles cheap, doesn't say why they were invented, and says women's cycling fueled demands for different clothing.
+---
+skill: Central Ideas and Details
+P: Many deep-sea creatures produce their own light, a trait called bioluminescence. Some use it to lure prey, like the anglerfish with its glowing lure. Others use it for camouflage: certain squid and shrimp emit a faint blue glow from their undersides that matches the dim light filtering down from above, so predators looking up cannot see their silhouettes. Still others release clouds of glowing fluid to startle attackers while they escape.
+Q: Which choice best states the main idea of the text?
+A: Deep-sea animals use bioluminescence for a variety of purposes.
+B: Bioluminescence is used mainly to attract mates in the deep sea.
+C: Only predators in the deep sea are able to produce light.
+D: Deep-sea squid produce more light than any other animals.
+E: The text lists luring prey, camouflage and startling attackers, so it is about the variety of uses. It never mentions mates, includes prey animals that glow, and makes no comparison of brightness.
+---
+skill: Central Ideas and Details
+P: The following text is from a story set in the nineteenth century. Edith has inherited her aunt's estate.
+The house was larger than Edith had supposed, and colder. She walked its corridors for an hour the first morning, opening doors on rooms that had not been used in years, their furniture shrouded in sheets. It was all hers, the lawyer had said, as if this were a simple thing. But standing in the long gallery, among the portraits of people she had never known, Edith felt less like an owner than a guest who had arrived too late to meet the family.
+Q: Which choice best states the main idea of the text?
+A: Edith feels disconnected from the estate she has inherited despite legally owning it.
+B: Edith is eager to remodel the house and fill its empty rooms.
+C: Edith is disappointed that the house is smaller than she expected.
+D: Edith meets members of her aunt's family for the first time.
+E: Although the house is legally hers, Edith feels like a late-arriving guest among strangers' portraits. Nothing suggests plans to remodel, the house is larger than she expected, and she meets no one.
+---
+skill: Central Ideas and Details
+P: Studies of hospital patients have long found that those whose rooms have windows facing trees recover slightly faster than those facing brick walls. Researchers have proposed several explanations: views of nature may lower stress, natural light may help regulate sleep, or a view may simply relieve boredom. A recent study tried to separate these factors by comparing rooms with the same light but different views. Patients with nature views still recovered somewhat faster, suggesting that light alone does not explain the effect.
+Q: According to the text, what did the recent study suggest?
+A: The faster recovery associated with nature views is not explained by light alone.
+B: Natural light is the only reason patients with nature views recover faster, since rooms facing brick walls receive less light.
+C: Views of nature have no effect on patients' recovery.
+D: Patients recover faster in rooms with no windows.
+E: With light held equal, nature views still sped recovery, “suggesting that light alone does not explain the effect.” That rules out light as the only reason and contradicts “no effect.”
+---
+skill: Central Ideas and Details
+P: For most of history, mapmakers drew coastlines and rivers by hand from surveys made on foot or by ship. Satellite imaging has transformed the work: features that once took years to survey can now be mapped in days. But cartographer Hannah Osei notes that satellites cannot record what places are called or what they mean to the people who live there. Local place names, sacred sites, and seasonal paths still require mapmakers to talk with residents.
+Q: Which choice best states the main idea of the text?
+A: Although satellites have greatly sped up mapping physical features, some important information still has to be gathered from local people.
+B: Satellite imaging has made traditional surveys of coastlines more accurate than ever, though local residents still disagree with mapmakers about place names.
+C: Mapmakers no longer need to visit the places they map.
+D: Local residents often disagree with mapmakers about place names.
+E: The text credits satellites with speeding up mapping, then says names, sacred sites and paths still require talking with residents. It doesn't say surveys got more accurate, contradicts the idea that visits are unnecessary, and reports no disagreement.
+---
+skill: Central Ideas and Details
+P: In the 1930s, the Works Progress Administration hired writers to interview more than 2,000 formerly enslaved people in the United States. The interviews are an invaluable record, but historians use them with care. Most interviewees were children when slavery ended and were in their eighties or nineties when interviewed. Many were questioned by white interviewers in the segregated South, a situation that may have made some reluctant to speak openly about cruelty they had experienced.
+Q: Which choice best states the main idea of the text?
+A: A valuable historical source has features that historians must consider when interpreting it.
+B: The interviews are unreliable and should not be used by historians.
+C: Most of the people interviewed had been adults when slavery ended.
+D: The interviewers were chosen because they shared the interviewees' experiences, which made the formerly enslaved people willing to speak openly.
+E: The text calls the interviews “invaluable” but lists reasons for care (interviewees' age, interviewers who may have discouraged candor). It doesn't call them unusable, says most were children when slavery ended, and describes many interviewers as white southerners.
+---
+skill: Central Ideas and Details
+P: Seeds of some pine trees are sealed inside cones with a resin that melts only at high temperatures. These “serotinous” cones can hang on a tree for years, opening en masse after a wildfire kills the parent tree. The seeds then fall onto ground cleared of competing plants and enriched by ash. For such species, fire is not merely a hazard but a part of the life cycle.
+Q: According to the text, when do serotinous cones release their seeds?
+A: After a fire's heat melts the resin sealing them
+B: Every spring, when the weather warms
+C: Only when the parent tree is very old
+D: Before a fire arrives, so that the seeds can escape the heat
+E: The cones are sealed with resin that melts only at high temperatures and open “after a wildfire.” The text describes no regular season or age trigger, and the seeds are released after a fire, not before.
+---
+skill: Central Ideas and Details
+P: The following text is from a short story. Joon-ho is visiting his grandfather in the hospital.
+His grandfather had always been the one who talked, filling car rides and dinners with stories about the war, the farm, the first television in the village. Now he lay quietly and asked Joon-ho questions: about school, about the girl he had mentioned once, about what he wanted to be. Joon-ho answered awkwardly at first, then at length. It was only on the drive home that he realized his grandfather had been gathering stories of his own to keep.
+Q: Which choice best states the main idea of the text?
+A: Joon-ho comes to see that his grandfather's questions were a way of holding on to Joon-ho's life.
+B: Joon-ho is upset that his grandfather no longer tells stories about the war.
+C: Joon-ho's grandfather asks questions because he has forgotten his own stories about the war, the farm, and the village.
+D: Joon-ho decides to write down his grandfather's stories.
+E: The usually talkative grandfather listens instead, and on the drive home Joon-ho realizes he was “gathering stories of his own to keep.” Joon-ho isn't upset, nothing suggests memory loss, and he decides nothing about writing.
+---
+skill: Central Ideas and Details
+P: Earthquake prediction, in the sense of naming the date and place of a large quake in advance, remains beyond current science. What seismologists can do is estimate probabilities: the chance that a fault will produce a major earthquake within the next thirty years, for example. Such forecasts guide building codes and insurance rates even though they cannot warn anyone to leave a city on a particular day.
+Q: Which choice best states the main idea of the text?
+A: Seismologists cannot predict specific earthquakes but can make long-term probability forecasts that have practical uses.
+B: Seismologists can now predict the exact date of most large earthquakes.
+C: Earthquake forecasts are too uncertain to be of any practical use.
+D: Building codes are based on the exact predicted dates of future earthquakes, which seismologists calculate for each fault every thirty years.
+E: The text says exact prediction is beyond current science but probability forecasts guide building codes and insurance. That contradicts the claims of exact dates and of no practical use.
+---
+skill: Central Ideas and Details
+P: Composer Clara Schumann was one of the most celebrated pianists of the nineteenth century, touring Europe for more than sixty years. She also composed, but she wrote little after her early thirties, and for a long time her works were rarely performed. Musicologists point to the demands of raising a large family and supporting the family through performing, along with her own doubts, expressed in her diary, that a woman should aspire to compose.
+Q: According to the text, which of the following is one reason musicologists give for why Clara Schumann composed little after her early thirties?
+A: She needed to support her family through her performing career.
+B: She had stopped performing in public by then and turned her attention to raising her children.
+C: Her compositions were banned from performance.
+D: She preferred teaching to composing.
+E: The text names raising children, supporting the family by performing, and her own doubts. She toured for decades, so she didn't stop performing, and nothing mentions a ban or teaching.
+---
+skill: Inferences
+P: Researchers studying a population of house sparrows noticed that birds nesting near a busy airport sang at a higher pitch than birds nesting in quiet farmland nearby. Engine noise is concentrated at low frequencies. When the researchers recorded the birds' songs during a week when the airport was closed for repairs, the airport birds' songs were still higher than the farmland birds' songs. This finding suggests that ____
+Q: Which choice most logically completes the text?
+A: the airport birds' higher-pitched songs are not simply an immediate response to engine noise being present at that moment.
+B: engine noise has no relationship to the pitch of sparrow song.
+C: sparrows near the airport sing at a lower pitch when the airport is closed.
+D: farmland sparrows would sing at a higher pitch if they moved near the airport, since engine noise is concentrated at low frequencies.
+E: Even without engine noise that week, the airport birds still sang higher, so they weren't just adjusting moment to moment. That doesn't show noise is irrelevant (it may have shaped the habit), the pitch didn't drop, and nothing tested moving farmland birds.
+---
+skill: Inferences
+P: A museum asked visitors to rate an exhibit on a scale of 1 to 10 at the exit. The average rating was 8.7. However, the museum's staff noticed that only about one in twenty visitors stopped to complete the rating, and that those who did often stayed in the exhibit much longer than other visitors. Staff therefore concluded that the average rating ____
+Q: Which choice most logically completes the text?
+A: may overstate how much visitors in general enjoyed the exhibit.
+B: proves that nearly all visitors enjoyed the exhibit, since the visitors who rated it stayed longer than others did.
+C: shows that visitors who stayed longer disliked the exhibit.
+D: was lowered by visitors who rushed through the exhibit.
+E: Only a few, unusually engaged visitors rated it, so the 8.7 likely reflects people who liked it most and may not represent everyone. It proves nothing about all visitors, and people who rushed mostly didn't rate it, so they couldn't lower it.
+---
+skill: Inferences
+P: Ancient Egyptian scribes recorded the height of the Nile's annual flood on stone gauges called nilometers. Officials used these records to set taxes: a high flood meant fertile fields and a large harvest, so taxes were raised, while a low flood meant smaller harvests and lower taxes. Because the records were tied to taxes, historians suspect that ____
+Q: Which choice most logically completes the text?
+A: officials had a reason to care about measuring the flood accurately.
+B: the Nile's floods were the same height every year.
+C: farmers paid the same taxes regardless of the harvest.
+D: nilometers were built mainly for religious ceremonies rather than for practical purposes such as setting taxes.
+E: Taxes depended on flood height, so accurate measurement mattered to the state. The text shows floods varied and taxes changed with them, and it gives an economic, not religious, purpose.
+---
+skill: Inferences
+P: The following text is from a short story.
+When the letter from the university arrived, Ana's mother held it up to the window as if she could read it through the envelope. She set it on the table, straightened it, picked it up again. “It's yours,” she said finally, and handed it over, then turned to the stove and began stirring a pot that, Ana noticed, had nothing in it.
+Q: Based on the text, what can most reasonably be inferred about Ana's mother?
+A: She is anxious about what the letter says but is trying not to show it.
+B: She has already read the letter and knows what it says.
+C: She is uninterested in whether Ana is admitted to the university.
+D: She is too busy cooking dinner to open the letter herself, so she hands it to Ana and returns to the stove.
+E: She fiddles with the envelope and then stirs an empty pot, a pretend task that hides her nerves. The letter is still sealed, her fidgeting shows she cares, and the pot is empty, so she isn't really cooking.
+---
+skill: Inferences
+P: In a study of reading habits, researchers found that children who had many books at home scored higher on reading tests than children with few books, even after accounting for family income. Some commentators concluded that simply giving books to families would raise children's scores. But the researchers noted that parents who keep many books may also read aloud more often and talk more with their children about what they read. If so, then ____
+Q: Which choice most logically completes the text?
+A: giving books to families might not raise scores as much as the commentators expected.
+B: the number of books at home has no connection to children's reading scores once family income and reading aloud are taken into account.
+C: family income is the main reason that children's reading scores differ.
+D: reading aloud to children lowers their scores on reading tests.
+E: If habits that come with owning books, like reading aloud, drive the scores, then handing out books alone may help less than predicted. The link with books was observed, so it isn't “no connection,” income was accounted for, and nothing suggests reading aloud hurts.
+---
+skill: Inferences
+P: Ice cores drilled from Greenland's ice sheet contain thin layers of dust and ash deposited year by year. In one core, scientists found a sharp spike in lead around 2,000 years ago that fell abruptly at several points, including during plagues and wars that disrupted the Roman Empire. Lead was released into the air mainly by the smelting of silver ore. The pattern suggests that ____
+Q: Which choice most logically completes the text?
+A: the amount of lead in the ice can serve as a rough record of ancient silver production and the economic activity tied to it.
+B: the Roman Empire did not mine silver.
+C: lead in the ice came mainly from volcanic eruptions.
+D: plagues and wars increased silver smelting in the Roman Empire, since lead levels in the ice changed sharply during those periods.
+E: Lead came mainly from silver smelting and dropped during disruptions, so it tracks smelting, and with it economic activity. That contradicts “no silver mining,” the text names smelting, not volcanoes, and lead fell, not rose, during plagues and wars.
+---
+skill: Inferences
+P: Bumblebees can be trained to roll a small ball into a goal to receive a sugar reward. In one experiment, bees that watched a trained bee perform the task learned it faster than bees that had to figure it out alone. Moreover, observer bees often moved the ball that was closest to the goal, even when the demonstrator had moved a farther ball. This suggests that the observer bees ____
+Q: Which choice most logically completes the text?
+A: did not simply copy the demonstrator's exact actions but improved on them.
+B: were unable to learn the task without a demonstrator.
+C: learned the task more slowly than bees without a demonstrator because they copied the demonstrator's less efficient choice of ball.
+D: moved balls at random rather than toward the goal.
+E: Observers chose the closer ball, a more efficient move than the demonstrator's, so they did more than copy. The text says solitary bees did learn, only more slowly, and observers aimed at the goal rather than moving balls at random.
+---
+skill: Inferences
+P: The town of Elmhurst replaced its streetlights with LED bulbs that use less electricity. The town's electricity bill for street lighting fell by 40 percent in the first year. However, the total amount the town spent on street lighting, including maintenance and loan payments for the new bulbs, fell by only 15 percent. This suggests that ____
+Q: Which choice most logically completes the text?
+A: costs other than electricity offset some of the savings from the new bulbs.
+B: the new bulbs used more electricity than the old ones.
+C: the town spent less on maintenance and loan payments after installing the bulbs than it had spent on electricity before.
+D: the town's electricity bill did not change.
+E: Electricity costs fell 40 percent but total costs only 15 percent, so other costs, such as loan payments and maintenance, ate into the savings. The bill clearly fell, so the bulbs used less power, and total costs suggest other spending didn't drop as much.
+---
+skill: Inferences
+P: Many species of frogs are declining worldwide because of a fungal disease called chytridiomycosis. In laboratory studies, the fungus grew best between 17°C and 25°C and died at temperatures above 28°C. In the wild, frog populations at high, cool elevations in Central America collapsed, while some populations of the same species in warm lowland streams survived. These observations suggest that ____
+Q: Which choice most logically completes the text?
+A: warmer conditions may have limited the fungus's effects on lowland frogs.
+B: frogs at high elevations were resistant to the fungus.
+C: the fungus grows best at temperatures above 28°C.
+D: lowland frogs belonged to a different species from highland frogs and were therefore naturally resistant to the fungus.
+E: The fungus dies above 28°C, and frogs survived in warm lowlands but not cool highlands, pointing to heat limiting the disease. Highland frogs collapsed, so they weren't resistant; the fungus dies above 28°C; and the text says the populations were the same species.
+---
+skill: Inferences
+P: The following text is from a novel. Rafael has applied for a job at his uncle's company.
+His uncle shook his hand warmly, asked after Rafael's mother, and talked for some time about the weather in Lisbon and the price of good coffee. He did not mention the position. When Rafael rose to leave, his uncle walked him to the door, clapped him on the shoulder, and said that it had been a great pleasure to see him, a great pleasure, and that he must come to dinner soon.
+Q: Based on the text, what can most reasonably be inferred about the uncle?
+A: He is avoiding discussing the job, perhaps because he does not plan to offer it to Rafael.
+B: He has decided to give Rafael the job but wants to tell Rafael's mother before he tells Rafael.
+C: He is unhappy to see Rafael.
+D: He has forgotten that Rafael applied for a job.
+E: The uncle is warm but talks around the job and ends the visit with a vague dinner invitation, a polite way to avoid the subject. Nothing suggests he's offering the job, he seems glad to see Rafael, and his deliberate avoidance makes forgetting unlikely.
+---
+skill: Inferences
+P: In the nineteenth century, many European scientists believed that a substance called “ether” filled space and carried light waves, just as air carries sound. If ether existed and Earth moved through it, light should travel at slightly different speeds depending on its direction relative to Earth's motion. In 1887, Albert Michelson and Edward Morley built an extremely sensitive instrument to detect such differences and found none. Their result therefore ____
+Q: Which choice most logically completes the text?
+A: cast doubt on the existence of the ether as scientists then imagined it.
+B: proved that light travels faster in the direction of Earth's motion through the ether than in other directions.
+C: showed that sound and light travel in the same way.
+D: confirmed that Earth is stationary in the ether.
+E: The ether idea predicted speed differences, and the sensitive test found none, which undermines that idea. No difference means light didn't travel faster in one direction, the experiment tested nothing about sound, and scientists didn't accept a motionless Earth as the answer.
+---
+skill: Inferences
+P: Sociologists studying neighborhood gardens in Philadelphia compared vacant lots that the city cleaned and planted with grass and trees to similar lots that were left untouched. Over the following eighteen months, reported gun violence fell in the areas around the cleaned lots compared with the areas around untouched lots. Because the lots had been randomly assigned to be cleaned or not, the researchers concluded that ____
+Q: Which choice most logically completes the text?
+A: cleaning the lots likely contributed to the drop in violence rather than merely coinciding with it.
+B: neighborhoods with more crime were deliberately chosen to have their lots cleaned, which explains why violence there changed.
+C: cleaning vacant lots had no effect on the surrounding areas.
+D: violence fell equally around cleaned and untouched lots.
+E: Random assignment means the cleaned and untouched areas should differ mainly in the cleaning, so the drop can reasonably be linked to it. Random assignment rules out choosing high-crime areas, and violence fell more near cleaned lots, so the other choices contradict the text.
+---
+skill: Inferences
+P: Archaeologists excavating a Bronze Age settlement found that most houses contained similar pottery made from local clay. A few houses, however, contained fine painted cups made from clay found only on an island several hundred kilometers away. These houses were also larger than the others and stood near the center of the settlement. The archaeologists suggest that ____
+Q: Which choice most logically completes the text?
+A: the imported cups may have been markers of status for wealthier households.
+B: every household in the settlement owned imported cups.
+C: the settlement's residents made all of their pottery, including the painted cups, from clay brought from the distant island.
+D: the island's residents lived in the settlement's largest houses.
+E: Only a few larger, central houses had cups from distant clay, so the cups likely signaled wealth or status. Most houses had local pottery only, and nothing indicates islanders lived there.
+---
+skill: Inferences
+P: Leafcutter ants do not eat the leaves they carry back to their nests. Instead, they chew the leaves into a paste on which they grow a fungus, and the fungus is what they eat. Researchers found that when ants were given leaves treated with a substance harmless to ants but toxic to the fungus, the ants soon stopped collecting that kind of leaf, even though the leaves themselves had not harmed them. This suggests that ____
+Q: Which choice most logically completes the text?
+A: the ants can detect, perhaps through the fungus's condition, which leaves are bad for their crop.
+B: the ants eat the treated leaves directly and avoid the ones that taste bitter to them after treatment.
+C: the substance was poisonous to the ants.
+D: the ants collect leaves at random.
+E: The ants stopped collecting leaves that harmed only the fungus, so they must sense something about the leaves' effect on their crop. The ants don't eat leaves, the substance was harmless to them, and their changed behavior shows they don't choose at random.
+---
+skill: Inferences
+P: Some early bird species had teeth, but all living birds are toothless. Studies of bird embryos have found that chickens still carry genes for making teeth, though these genes are switched off early in development. In a mutant chicken embryo, researchers observed small toothlike structures forming before the embryo died. This suggests that ____
+Q: Which choice most logically completes the text?
+A: modern birds retain some of the genetic ability to form teeth that their ancestors used.
+B: living birds have teeth that are too small to see.
+C: chickens evolved from birds that never had teeth.
+D: the genes for making teeth remain active throughout a chicken's life but produce structures too small to be seen.
+E: Chickens carry tooth genes, normally switched off, and a mutant formed toothlike structures, showing the inherited ability remains. Living birds are toothless, early birds had teeth, and the genes switch off early, not stay active.
+---
+skill: Inferences
+P: A company tested two versions of its online checkout page. Version 1 listed the shipping cost on the final screen; Version 2 showed it at the start. Shoppers using Version 2 were less likely to begin checking out, but those who began were much more likely to complete the purchase. Overall, both versions produced about the same number of completed purchases. This suggests that showing the shipping cost at the start ____
+Q: Which choice most logically completes the text?
+A: discouraged some shoppers earlier who would have abandoned their purchase later anyway.
+B: greatly increased the total number of purchases.
+C: had no effect on shoppers' behavior at any stage.
+D: caused shoppers who began checking out to abandon their purchases more often, which lowered the total number of completed purchases.
+E: Fewer started but more finished, with the same total, so the early cost mostly moved the drop-off earlier. Totals were the same, behavior did change at each stage, and those who began finished more often, not less.
+---
+skill: Inferences
+P: The following text is from a short story.
+Every winter, Mrs. Castellano complained that the cardinals at her feeder were eating her out of house and home. Every winter, she bought another fifty-pound bag of sunflower seeds. Her neighbor once offered to take down the feeder for her. Mrs. Castellano looked at him as though he had suggested burning down the house.
+Q: Based on the text, what can most reasonably be inferred about Mrs. Castellano?
+A: Despite her complaints, she values feeding the birds.
+B: She wants her neighbor to remove the feeder.
+C: She can no longer afford to buy birdseed.
+D: She dislikes the cardinals and keeps the feeder only so that her neighbor will not be disappointed.
+E: She complains but keeps buying seed and reacts with horror to the offer to remove the feeder, so she clearly cares about feeding the birds. That contradicts wanting the feeder gone or disliking cardinals, and she keeps buying seed.
+---
+skill: Inferences
+P: Researchers studying the effect of a new fertilizer applied it to corn fields in Iowa during a year with unusually heavy rain. Yields in the treated fields were 12 percent higher than in untreated fields nearby. The next year, which was unusually dry, treated fields produced no more corn than untreated fields. Based on these results, the researchers concluded that ____
+Q: Which choice most logically completes the text?
+A: the fertilizer's benefit may depend on how much rain falls during the growing season.
+B: the fertilizer increases corn yields by about 12 percent under all conditions, whether the growing season is wet or dry.
+C: the fertilizer reduces yields in dry years.
+D: rain has no effect on corn yields.
+E: The fertilizer helped in a wet year but not a dry one, so its benefit may depend on rainfall. That contradicts “all conditions,” the dry-year yields were equal, not lower, and the results point to rain mattering.
+---
+skill: Inferences
+P: Many historians once assumed that Vikings were exclusively men who raided and settled far from home. Then a 2017 genetic study of a warrior's grave in Birka, Sweden, filled with weapons and two horses, found that the skeleton was female. Some scholars have argued that the weapons might have been placed there for symbolic reasons. Even so, the finding indicates that ____
+Q: Which choice most logically completes the text?
+A: assumptions about who was buried with weapons cannot be based on grave goods alone.
+B: all Viking warriors were women.
+C: the grave at Birka contained no weapons.
+D: genetic studies of Viking graves are unreliable, since the weapons in the Birka grave show that the warrior must have been male.
+E: The grave goods suggested a man, but DNA showed a woman, so grave goods can't be trusted alone to identify who was buried. One grave says nothing about all warriors, the grave did have weapons, and the study is presented as reliable.

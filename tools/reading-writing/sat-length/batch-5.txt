@@ -1,0 +1,665 @@
+skill: Boundaries
+P: The axolotl, a salamander native to lakes near Mexico City, can regrow entire limbs, parts of its heart, and even sections of its spinal cord. Biologists studying this ability have identified a group of cells that gather at the site of an ____ these cells, called a blastema, behave much like the cells of a developing embryo.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: injury;
+B: injury,
+C: injury
+D: injury, and,
+E: Both “Biologists … injury” and “these cells … embryo” are independent clauses, so a semicolon can join them. A comma alone makes a comma splice, no punctuation makes a run-on, and “, and,” wrongly puts a comma after the conjunction.
+---
+skill: Boundaries
+P: In 1977 the Voyager 1 spacecraft was launched to study Jupiter and Saturn. Decades after completing that mission, it crossed into interstellar ____ making it the first human-made object to leave the bubble of charged particles that surrounds the Sun.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: space in 2012,
+B: space in 2012.
+C: space in 2012;
+D: space, in 2012
+E: “Making it the first…” is a participial phrase, not a complete sentence, so it must attach to the main clause with a comma. A period or semicolon would leave it as a fragment, and a comma between “space” and “in 2012” would split the phrase without closing it off.
+---
+skill: Boundaries
+P: Many early twentieth-century photographs of the American West were hand-colored. Studio artists applied thin washes of ____ watercolor, oil paint, and colored pencil to black-and-white prints, adding the blue of a sky or the red of a canyon wall.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: pigment, including
+B: pigment, including:
+C: pigment including,
+D: pigment: including
+E: “Including watercolor, oil paint, and colored pencil” is a phrase that adds examples, set off with a comma before “including.” No colon belongs after “including” or before it, since “including” already introduces the list, and a comma after “including” would split it from its objects.
+---
+skill: Boundaries
+P: Ecologist Monica Turner has spent decades studying how forests in Yellowstone National Park recover after fire. After the large fires of 1988, she and her colleagues ____ that lodgepole pine seedlings sprouted in enormous numbers in many burned areas, far faster than early observers predicted.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: documented
+B: documented:
+C: documented,
+D: documented;
+E: “Documented that lodgepole pine seedlings sprouted…” is a verb followed by its object clause, so no punctuation belongs between them.
+---
+skill: Boundaries
+P: The Svalbard Global Seed Vault, built into a mountain on a Norwegian island, stores backup copies of seeds from gene banks around the world. If a disaster destroys a collection elsewhere, the original gene bank can withdraw its seeds from the vault. In 2015, researchers in Syria did exactly ____ war had damaged their gene bank near Aleppo, so they requested seeds to rebuild their collection in Lebanon and Morocco.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: that:
+B: that,
+C: that
+D: that and
+E: “Researchers in Syria did exactly that” is complete, and what follows explains it, so a colon fits. A comma creates a comma splice, no punctuation creates a run-on, and “and” with no comma also runs the two clauses together.
+---
+skill: Boundaries
+P: The novelist Chinua Achebe wrote Things Fall Apart in English, a language he had learned in school. Some critics argued that African writers should write only in African languages. Achebe disagreed, maintaining that English could be bent to carry African ____ he filled the novel with Igbo proverbs translated into English.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: experience, and
+B: experience, so, and
+C: experience and,
+D: experience
+E: Two independent clauses (“Achebe disagreed…” and “he filled…”) can be joined with a comma plus “and.” No punctuation creates a run-on, “and,” misplaces the comma, and “so, and” stacks two conjunctions.
+---
+skill: Boundaries
+P: Mathematician Katherine Johnson calculated trajectories for NASA's early crewed spaceflights. Before John Glenn's 1962 orbital flight, he reportedly asked that Johnson personally check the numbers produced by the agency's new electronic ____ he would fly, he said, only if she confirmed them.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: computers;
+B: computers,
+C: computers
+D: computers, and,
+E: Both sides of the blank are independent clauses, so a semicolon joins them. A comma alone is a comma splice, no punctuation is a run-on, and “and,” wrongly adds a comma after the conjunction.
+---
+skill: Boundaries
+P: Sourdough bread rises without commercial yeast. Instead, bakers maintain a “starter,” a mixture of flour and water colonized by wild yeasts and ____ that produce the bread's characteristic tang.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: bacteria
+B: bacteria,
+C: bacteria;
+D: bacteria:
+E: “That produce the bread's characteristic tang” identifies which bacteria, so it is essential and takes no comma. A semicolon or colon would cut the clause off from the noun it describes and leave a fragment.
+---
+skill: Boundaries
+P: The Silk Road was not a single road but a shifting network of routes linking China with Central Asia, Persia, and the Mediterranean. Along these routes traveled silk, spices, and ____ also traveled ideas, including religions, artistic styles, and techniques for making paper.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: glass; along them
+B: glass, along them
+C: glass along them
+D: glass, along them,
+E: Each side is an independent clause (“Along these routes traveled…” and “along them also traveled ideas”), so a semicolon is needed. A comma creates a comma splice, and no punctuation creates a run-on.
+---
+skill: Boundaries
+P: Astronomer Vera Rubin measured how fast stars orbit the centers of their galaxies. According to the laws of gravity, stars far from the center should move more slowly than stars near it, much as outer planets orbit the Sun more slowly than inner ones. Rubin found that the outer stars moved just as ____ a result that pointed to large amounts of unseen “dark matter.”
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: fast,
+B: fast;
+C: fast.
+D: fast
+E: “A result that pointed to…” is a noun phrase renaming the whole finding, so it attaches with a comma. A semicolon or period would leave it as a fragment, and no punctuation runs it into “fast.”
+---
+skill: Boundaries
+P: Founded in 1955 by Ella Baker and others, the organization In Friendship raised money to support civil rights activists facing economic retaliation in the South. Baker later helped launch the Student Nonviolent Coordinating Committee (SNCC), urging the young ____ to remain independent of older civil rights groups.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: activists who founded it
+B: activists who, founded it
+C: activists, who founded it
+D: activists who founded it,
+E: “Who founded it” identifies which young activists Baker urged, so it is essential and takes no commas. The other choices put a comma inside the clause or split it from the rest of the phrase “urging … to remain.”
+---
+skill: Boundaries
+P: In medieval Europe, manuscripts were copied by hand, usually by monks working in a room called a scriptorium. Producing a single large Bible could require the skins of hundreds of ____ such books were enormously expensive and were often chained to library shelves.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: animals. As a result,
+B: animals, as a result,
+C: animals as a result,
+D: animals, as a result
+E: Two independent clauses must be separated; a period does that, and “As a result,” begins the new sentence with its comma. The comma-only versions create comma splices or a run-on.
+---
+skill: Boundaries
+P: Parts of the Atacama Desert in northern Chile receive almost no rain; some weather stations there have never recorded any. Its dry, thin air and lack of light pollution make it ideal for ____ several of the world's largest telescopes have been built on its high plateaus.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: astronomy, and
+B: astronomy and,
+C: astronomy,
+D: astronomy
+E: Two independent clauses can be joined by a comma and “and.” A comma alone is a comma splice, no punctuation is a run-on, and “and,” places the comma after the conjunction.
+---
+skill: Boundaries
+P: Before the invention of refrigerators, many households kept food cold with blocks of ice cut from frozen lakes in winter. The ice was stored in insulated ____ packed in sawdust, it could last well into summer.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: buildings;
+B: buildings,
+C: buildings
+D: buildings, and,
+E: “The ice was stored in insulated buildings” and “packed in sawdust, it could last…” are both independent clauses, so a semicolon is correct. A comma alone would also make “packed in sawdust” ambiguous and create a comma splice.
+---
+skill: Boundaries
+P: Jazz pianist Mary Lou Williams arranged music for some of the most famous bands of the 1930s and 1940s. Her Harlem apartment became a gathering place for younger ____ Thelonious Monk and Dizzy Gillespie, who were developing the new style known as bebop.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: musicians, such as
+B: musicians, such as,
+C: musicians such as,
+D: musicians: such as
+E: “Such as” introduces examples and is set off with a comma before it, with no punctuation after it. A colon shouldn't precede “such as,” and a comma after “such as” splits it from its examples.
+---
+skill: Boundaries
+P: Termite mounds in parts of Africa can rise more than three meters tall. Their walls are riddled with tunnels that let air flow in and out, helping regulate the temperature and gas levels inside the nest. Engineers have studied these structures for ideas about ____ buildings that stay cool without air conditioning.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: designing
+B: designing:
+C: designing,
+D: designing;
+E: “Designing buildings that stay cool…” is one phrase: the verb form and its object. No punctuation should separate them.
+---
+skill: Boundaries
+P: The Hubble Space Telescope was launched in 1990, but its first images were blurry because its main mirror had been ground to a slightly wrong shape. In ____ astronauts installed corrective optics during a spacewalk, and the telescope went on to produce some of the most detailed images of space ever taken.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: 1993,
+B: 1993;
+C: 1993:
+D: 1993.
+E: “In 1993” is an introductory phrase, set off from the main clause with a comma. A semicolon, colon or period would leave “In 1993” as a fragment.
+---
+skill: Boundaries
+P: Painter Jacob Lawrence's Migration Series, completed in 1941, consists of sixty panels depicting the movement of Black Americans from the rural South to northern cities. Each panel is accompanied by a short ____ the panels together tell the story much as the chapters of a book would.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: caption, and
+B: caption and,
+C: caption,
+D: caption
+E: Two independent clauses are joined by a comma and “and.” A comma alone is a comma splice, no punctuation is a run-on, and “and,” misplaces the comma.
+---
+skill: Boundaries
+P: Most of Earth's freshwater is not in lakes or rivers. About two-thirds is locked in glaciers and ice sheets, and most of the ____ underground in soil and rock.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: rest is stored
+B: rest, is stored
+C: rest is stored,
+D: rest; is stored
+E: “Most of the rest is stored underground” is one clause; no punctuation belongs between the subject and its verb or between the verb and “underground.”
+---
+skill: Boundaries
+P: In 1912, astronomer Henrietta Swan Leavitt published her finding that certain pulsing stars, called Cepheids, brighten and dim at a rate tied to their true brightness. The relationship she ____ astronomers a way to measure distances to faraway galaxies.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: identified gave
+B: identified, gave
+C: identified; gave
+D: identified: gave
+E: “The relationship she identified” is the subject, and “gave” is its verb. No punctuation should separate a subject from its verb.
+---
+skill: Boundaries
+P: The city of Venice is built on more than one hundred small islands in a lagoon. Its buildings rest on wooden pilings ____ deep into the mud centuries ago; deprived of oxygen underwater, the wood has hardened rather than rotted.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: that were driven
+B: that were driven,
+C: that, were driven
+D: ; that were driven
+E: “That were driven deep into the mud centuries ago” is an essential clause describing the pilings, so it takes no punctuation inside it or before it. A comma after “driven” or after “that” splits the clause, and a semicolon would leave it as a fragment.
+---
+skill: Boundaries
+P: Some plants can tell when insects are eating them. In laboratory experiments, thale cress plants exposed to recordings of caterpillars chewing produced more defensive chemicals than plants exposed to ____ the sound of wind or recordings of other insects.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: silence,
+B: silence;
+C: silence:
+D: silence.
+E: “Silence, the sound of wind, or recordings” is a list of three items, separated by commas. A semicolon or period would break the list, and a colon after “silence” would wrongly make the other items an explanation of it.
+---
+skill: Boundaries
+P: The playwright Lorraine Hansberry's A Raisin in the Sun opened on Broadway in 1959. Its title comes from a line in a poem by Langston ____ “What happens to a dream deferred? / Does it dry up / like a raisin in the sun?”
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: Hughes:
+B: Hughes;
+C: Hughes, and
+D: Hughes and
+E: The sentence before the blank is complete, and the quotation that follows is the line it refers to, so a colon introduces it. A semicolon needs a clause on both sides, and “and” would wrongly join a quotation as a second item.
+---
+skill: Boundaries
+P: Unlike most fish, which are cold-blooded, the opah keeps parts of its body warmer than the surrounding water. Blood vessels in its gills are arranged so that warm blood flowing out from the body heats cold blood flowing in from the ____ an arrangement that helps the fish stay active in deep, chilly water.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: gills,
+B: gills;
+C: gills.
+D: gills
+E: “An arrangement that helps…” renames the whole preceding idea and must attach with a comma. A semicolon or period would leave it as a fragment, and no punctuation would run it into “gills.”
+---
+skill: Boundaries
+P: Food historian Jessica B. Harris traces many dishes of the American South to West African cooking. Okra, black-eyed peas, and sesame all arrived with enslaved Africans, and techniques such as one-pot stews over rice shaped regional ____ gumbo, jambalaya, and hoppin' John.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: cuisines, as seen in
+B: cuisines; as seen in
+C: cuisines as seen in,
+D: cuisines. As seen in
+E: “As seen in gumbo, jambalaya, and hoppin' John” is a phrase, not a clause, so it attaches with a comma and no punctuation after “in.” A semicolon or period would leave it as a fragment.
+---
+skill: Boundaries
+P: For centuries, sailors used a simple tool called a chip log to measure a ship's speed. A wooden board tied to a rope with knots at regular intervals was thrown overboard, and sailors counted how many knots passed through their hands in a set ____ the origin of the term “knot” for a unit of speed.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: time,
+B: time;
+C: time.
+D: time
+E: “The origin of the term…” renames the counting method described before it, so it attaches with a comma. A semicolon or period would make it a fragment, and no punctuation would blur it into “time.”
+---
+skill: Boundaries
+P: The first successful vaccine was developed in 1796 by the English physician Edward ____ noticed that milkmaids who had caught cowpox, a mild disease, seemed protected from deadly smallpox.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: Jenner, who had
+B: Jenner who had
+C: Jenner. Who had
+D: Jenner; who had
+E: “Who had noticed…” adds information about a person already named, so it is nonessential and set off with a comma. Without the comma it reads as if it identified which Edward Jenner, and a period or semicolon would make it a fragment.
+---
+skill: Boundaries
+P: Unlike oil paint, which dries slowly over days, egg tempera dries within ____ Renaissance painters using tempera built up color with many fine, quick strokes rather than blending large areas.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: minutes, so
+B: minutes so,
+C: minutes,
+D: minutes
+E: Two independent clauses are joined by a comma and “so.” A comma alone is a comma splice, no punctuation is a run-on, and “so,” misplaces the comma.
+---
+skill: Boundaries
+P: When the Erie Canal opened in 1825, it connected the Great Lakes with the Hudson River and the port of New York. Shipping costs between Buffalo and New York City fell ____ some estimates, by more than 90 percent.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: dramatically: by
+B: dramatically; by
+C: dramatically by
+D: dramatically. By
+E: “Shipping costs … fell dramatically” is complete, and “by some estimates, by more than 90 percent” specifies how much, so a colon fits. A semicolon or period leaves a fragment, and no punctuation makes “dramatically by some estimates” read as one unclear phrase.
+---
+skill: Boundaries
+P: Neuroscientist Santiago Ramón y Cajal stained brain tissue with silver and drew what he saw under the microscope. His detailed drawings showed that the nervous system is made of separate cells rather than a continuous ____ a view that became the foundation of modern neuroscience.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: web,
+B: web;
+C: web.
+D: web
+E: “A view that became…” renames the finding and must attach with a comma. A semicolon or period would leave it as a fragment.
+---
+skill: Boundaries
+P: Every spring, millions of red crabs on Christmas Island, an Australian territory in the Indian Ocean, migrate from the forest to the coast to ____ roads are closed, and park rangers build fences and tunnels to guide the crabs safely across.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: breed. During the migration,
+B: breed, during the migration,
+C: breed during the migration,
+D: breed, during the migration
+E: Two independent clauses need a strong boundary. A period ends the first, and “During the migration,” introduces the second. The comma versions create comma splices or attach “during the migration” to the wrong clause.
+---
+skill: Boundaries
+P: The architect ____ designed the Vietnam Veterans Memorial in Washington, DC, was a twenty-one-year-old undergraduate when her design was chosen from more than 1,400 entries in 1981.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: Maya Lin, who
+B: Maya Lin who
+C: Maya Lin; who
+D: Maya Lin who,
+E: The clause “who designed the Vietnam Veterans Memorial in Washington, DC,” adds information about Maya Lin and closes with a comma after “DC,” so it needs an opening comma to match. The other choices leave the pair unbalanced or create a fragment.
+---
+skill: Boundaries
+P: Saturn's rings are made mostly of chunks of ice, some as small as grains of sand and others as large as houses. Data from the Cassini spacecraft suggest that the rings may be relatively ____ perhaps only a few hundred million years old, far younger than Saturn itself.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: young,
+B: young;
+C: young.
+D: young
+E: “Perhaps only a few hundred million years old” is an added phrase describing “young,” set off with a comma. A semicolon or period would leave it as a fragment, and no punctuation runs it into “young.”
+---
+skill: Boundaries
+P: Rice paddies produce large amounts of methane, a potent greenhouse gas, because bacteria in the flooded soil release it as they break down organic matter. Farmers in some regions now drain their fields briefly in the middle of the growing ____ this practice, known as alternate wetting and drying, can cut methane emissions by about a third without reducing yields.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: season;
+B: season,
+C: season
+D: season, and,
+E: Both sides are independent clauses, so a semicolon fits. A comma alone is a comma splice, no punctuation is a run-on, and “and,” misplaces the comma.
+---
+skill: Boundaries
+P: The word “robot” first appeared in R.U.R., a 1920 play by the Czech writer Karel Čapek. The term comes from robota, a Czech word for forced ____ the play's robots are artificial workers who eventually rebel against their human makers.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: labor, and
+B: labor and,
+C: labor,
+D: labor
+E: Two independent clauses are joined by a comma and “and.” A comma alone is a comma splice, no punctuation is a run-on, and “and,” misplaces the comma.
+---
+skill: Boundaries
+P: Fireflies flash to attract mates, and each species has its own pattern of flashes. Females of one genus, Photuris, have learned to ____ the flash patterns of other species' females to lure males of those species, which they then eat.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: mimic
+B: mimic,
+C: mimic:
+D: mimic;
+E: “Mimic the flash patterns” is a verb and its object, which should not be separated by punctuation.
+---
+skill: Boundaries
+P: The Great Green Wall initiative aims to restore degraded land across the Sahel, the semi-arid region along the southern edge of the Sahara. Originally conceived as a continuous belt of trees stretching from Senegal to ____ the project has since shifted toward a patchwork of local efforts, including reviving traditional farming techniques that capture rainwater.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: Djibouti,
+B: Djibouti;
+C: Djibouti.
+D: Djibouti
+E: “Originally conceived as … Djibouti” is an introductory phrase that must be separated from the main clause, “the project has since shifted…,” with a comma. A semicolon or period would leave the phrase as a fragment.
+---
+skill: Boundaries
+P: Musician and composer Tania León was born in Havana, Cuba, and moved to New York in 1967. In 2021 she won the Pulitzer Prize for Music for ____ an orchestral work inspired by the suffragist Susan B. Anthony.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: Stride,
+B: Stride;
+C: Stride:
+D: Stride
+E: “An orchestral work…” renames Stride and is nonessential, so a comma separates it. A semicolon would leave a fragment, a colon after a preposition's object breaks the sentence awkwardly, and no punctuation would run the appositive into the title.
+---
+skill: Boundaries
+P: Spiders produce several kinds of silk, each suited to a different task. Dragline silk, which a spider uses to build the frame of its web and to catch itself when it ____ stronger by weight than steel.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: falls, is
+B: falls is
+C: falls; is
+D: falls, is,
+E: The clause “which a spider uses … when it falls” interrupts the subject “Dragline silk” and must be closed with a comma before the verb “is.” Leaving it open runs the clause into the verb, a semicolon splits the subject from its verb, and a comma after “is” separates the verb from its complement.
+---
+skill: Boundaries
+P: Historian Natalie Zemon Davis's book The Return of Martin Guerre retells a sixteenth-century French court case. A man claiming to be Martin ____ who had disappeared years earlier, lived with Guerre's wife for three years before the real Martin Guerre returned.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: Guerre, a peasant
+B: Guerre a peasant
+C: Guerre; a peasant
+D: Guerre: a peasant
+E: “A peasant who had disappeared years earlier” is an appositive describing Martin Guerre, and it closes with the comma after “earlier,” so it needs an opening comma. A semicolon or colon would break the subject from its verb, “lived.”
+---
+skill: Boundaries
+P: Some bacteria can survive in extreme environments. Species of Deinococcus can withstand doses of radiation thousands of times higher than would kill a human. Researchers believe this ability is a side effect of adaptations to another ____ the bacteria's efficient DNA repair, which evolved to cope with drying out, also repairs radiation damage.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: stress:
+B: stress,
+C: stress
+D: stress, and,
+E: The first clause is complete, and the second explains what that other stress and adaptation were, so a colon fits. A comma creates a comma splice, no punctuation creates a run-on, and “and,” misplaces the comma.
+---
+skill: Boundaries
+P: The Mexican painter Diego Rivera's murals at the Detroit Institute of Arts, completed in ____ the city's automobile factories in enormous detail, showing workers alongside the machines they operated.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: 1933, depict
+B: 1933 depict
+C: 1933; depict
+D: 1933, depict,
+E: “Completed in 1933” interrupts the subject “murals” and must close with a comma before the verb “depict,” matching the comma after “Arts.” A semicolon splits subject from verb, and a comma after “depict” separates the verb from its object.
+---
+skill: Form, Structure, and Sense
+P: The collection of letters written by Abigail Adams to her husband, John, during the American Revolution ____ historians a vivid picture of wartime life in Massachusetts, from shortages of sugar and coffee to outbreaks of smallpox.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: gives
+B: give
+C: are giving
+D: have given
+E: The subject is the singular “collection,” not “letters” or “husband,” so the verb must be singular: “gives.” The other choices are plural.
+---
+skill: Form, Structure, and Sense
+P: Each of the hundreds of sculptures that the artist Ruth Asawa created from looped and woven ____ to hang from the ceiling so that viewers can walk around it and see its shadows on the floor.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: wire is designed
+B: wire are designed
+C: wire have been designed
+D: wire were designed
+E: The subject is “Each,” which is singular, so the verb must be singular: “is designed.” The plural verbs agree with “sculptures,” which is inside a phrase and isn't the subject. “Its shadows” also confirms a singular subject.
+---
+skill: Form, Structure, and Sense
+P: In the 1840s, Ada Lovelace wrote notes on a proposed calculating machine designed by Charles Babbage. Her notes included a method for calculating a sequence of numbers using the machine, which many historians consider the first published computer program. Lovelace also ____ that such machines might someday manipulate symbols other than numbers, such as musical notes.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: speculated
+B: speculates
+C: will speculate
+D: has speculated
+E: The passage narrates events in the 1840s in the past tense (“wrote,” “included”), so “speculated” keeps the tense consistent. Present, future and present perfect forms don't fit a completed historical event.
+---
+skill: Form, Structure, and Sense
+P: Hummingbirds have the highest metabolic rate of any warm-blooded animal. To conserve energy on cold nights, many species enter torpor, a deep sleep-like state in which their body temperature and heart rate drop sharply. By morning, a hummingbird that has been in torpor ____ its body temperature and is ready to feed again.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: has restored
+B: have restored
+C: restoring
+D: to restore
+E: The subject is the singular “a hummingbird,” and the sentence needs a main verb parallel with “is ready,” so “has restored.” “Have” is plural, and “restoring” and “to restore” aren't main verbs.
+---
+skill: Form, Structure, and Sense
+P: The novelist Toni Morrison worked for nearly twenty years as an editor at Random House, where she published books by Angela Davis, Toni Cade Bambara, and Gayl Jones. Writing in the early mornings before going to the office, ____ her first novel, The Bluest Eye, in 1970.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: Morrison published
+B: Morrison's first book was published as
+C: the publication of Morrison's book was
+D: it was Morrison who published, as
+E: “Writing in the early mornings…” must describe the subject that comes right after the comma. Morrison was the one writing, so “Morrison published” is correct. The other choices make “first book,” “publication” or “it” the writer.
+---
+skill: Form, Structure, and Sense
+P: The city's new bus network was designed around three goals: to shorten waits at transfer points, ____ and to make routes easy to remember.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: to run buses more often on major streets,
+B: running buses more often on major streets,
+C: buses running more often on major streets,
+D: that buses run more often on major streets,
+E: The list uses infinitives (“to shorten,” “to make”), so the middle item must too: “to run.” The other forms break the parallel structure.
+---
+skill: Form, Structure, and Sense
+P: Neither the original architect's drawings nor the photographs taken during construction ____ exactly how the cathedral's dome was supported while its mortar set, so engineers have proposed several competing explanations.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: show
+B: shows
+C: has shown
+D: is showing
+E: With “neither … nor,” the verb agrees with the nearer subject, “photographs,” which is plural, so “show.” The other choices are singular.
+---
+skill: Form, Structure, and Sense
+P: Beavers are sometimes called ecosystem engineers because their dams transform streams into ponds and wetlands. These new habitats support fish, frogs, and birds that ____ not otherwise live there, and they store water that keeps streams flowing during droughts.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: could
+B: can have
+C: had been able to
+D: will have
+E: The sentence describes general present conditions, and “could not otherwise live there” expresses what would be impossible without the dams. “Can have not otherwise live” and “will have not otherwise live” are ungrammatical, and the past perfect doesn't fit a general statement.
+---
+skill: Form, Structure, and Sense
+P: When the archaeologists opened the tomb, they found that the pottery and the jewelry ____ been arranged around the body according to a pattern seen in other burials from the same period.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: had
+B: has
+C: was
+D: is
+E: The compound subject “the pottery and the jewelry” is plural, and the arranging happened before the tomb was opened, so the past perfect plural “had” is correct. “Has,” “was” and “is” are singular, and “was been” and “is been” are ungrammatical.
+---
+skill: Form, Structure, and Sense
+P: Before the 1960s, most scientists believed that the continents were fixed in place. The discovery of matching rock formations on opposite sides of the Atlantic, along with evidence that the seafloor was spreading, ____ them to accept the theory that continents drift.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: eventually led
+B: eventually leading
+C: having eventually led
+D: to eventually lead
+E: The subject is “The discovery,” and the sentence needs a main verb in the past tense: “led.” The phrase “along with evidence…” doesn't make the subject plural. The other choices are not main verbs, which leaves a fragment.
+---
+skill: Form, Structure, and Sense
+P: Octopuses have about 500 million neurons, two-thirds of which are located in their arms rather than in their central brain. As a result, each arm can respond to touch and taste on ____ own, even reaching for food while the octopus's brain is focused elsewhere.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: its
+B: their
+C: it's
+D: they're
+E: The pronoun refers to “each arm,” which is singular, and the possessive form is “its.” “Their” is plural, and “it's” and “they're” are contractions.
+---
+skill: Form, Structure, and Sense
+P: Weavers in the Andes have made textiles from the wool of alpacas and llamas for thousands of years. Many of the dyes they use come from local plants and insects; cochineal insects, for example, ____ a deep red that was later exported to Europe in large quantities.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: produce
+B: produces
+C: has produced
+D: is producing
+E: The subject is “cochineal insects,” which is plural, so the verb must be plural: “produce.” The other choices are singular.
+---
+skill: Form, Structure, and Sense
+P: The sculptor Augusta Savage founded an art school in Harlem in the 1930s. Many of her ____ went on to become important artists, including Jacob Lawrence and Gwendolyn Knight.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: students
+B: student's
+C: students'
+D: students's
+E: The sentence needs the plural noun “students” as the subject; nothing belongs to the students here. The other choices are possessive forms.
+---
+skill: Form, Structure, and Sense
+P: Glaciologists drilling into Antarctic ice have recovered cores containing air bubbles trapped hundreds of thousands of years ago. By measuring the gases in these ____ scientists can reconstruct how levels of carbon dioxide in the atmosphere have changed over time.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: bubbles,
+B: bubble's,
+C: bubbles',
+D: bubbles's,
+E: The gases are measured in the bubbles, so the plural noun “bubbles” is needed; nothing is possessed here. The other choices are possessive forms.
+---
+skill: Form, Structure, and Sense
+P: The poet Gwendolyn Brooks was the first Black writer to win a Pulitzer Prize, which she received in 1950 for her collection Annie Allen. Throughout her career, Brooks wrote about the everyday lives of people in her Chicago neighborhood, ____ their struggles and joys with both sympathy and precision.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: portraying
+B: portrayed
+C: she portrayed
+D: and she portrays
+E: The participle “portraying” correctly begins a phrase that describes how Brooks wrote. “Portrayed” and “she portrayed” after a comma create a comma splice or a confusing structure, and “portrays” shifts to present tense.
+---
+skill: Form, Structure, and Sense
+P: A team of researchers studying the effects of noise on songbirds ____ that birds living near busy roads begin singing earlier in the morning, possibly to avoid competing with rush-hour traffic.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: has found
+B: have found
+C: are finding
+D: find
+E: The subject is “A team,” which is singular; “researchers” and “songbirds” are inside phrases. So the verb must be singular: “has found.” The other choices are plural.
+---
+skill: Form, Structure, and Sense
+P: Having studied the ruins of Great Zimbabwe for decades, ____ that the stone city was built by ancestors of the Shona people, overturning colonial-era claims that it must have been built by outsiders.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: archaeologists have concluded
+B: the conclusion of archaeologists is
+C: it has been concluded by archaeologists
+D: archaeologists' conclusion is
+E: The opening phrase “Having studied the ruins…” must describe the subject that follows it. Archaeologists did the studying, so “archaeologists have concluded” is correct. The other choices make a conclusion or “it” the one who studied.
+---
+skill: Form, Structure, and Sense
+P: The first public libraries in the United States were often funded by local residents who paid a small fee to borrow books. By the end of the nineteenth century, many towns ____ free libraries supported by taxes, and philanthropist Andrew Carnegie was funding the construction of hundreds more.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: had established
+B: establish
+C: will establish
+D: are establishing
+E: “By the end of the nineteenth century” signals an action completed before a point in the past, so the past perfect “had established” fits. Present and future forms don't fit a past time frame.
+---
+skill: Form, Structure, and Sense
+P: Some species of bats use echolocation to find insects in complete darkness. A bat emits high-pitched calls and listens for the echoes that bounce back; by comparing the timing and loudness of the echoes that ____ each ear, it can locate an insect precisely.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: reach
+B: reaches
+C: has reached
+D: was reaching
+E: “That” refers to “the echoes,” which is plural, so the verb is plural: “reach.” The other choices are singular, and “was reaching” also shifts tense.
+---
+skill: Form, Structure, and Sense
+P: Unlike most paintings of the period, which depicted famous battles or wealthy patrons, ____ ordinary people at work: laundresses, dancers rehearsing, and milliners arranging hats.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: Edgar Degas's paintings often showed
+B: Edgar Degas often showed
+C: Edgar Degas, in his paintings, often showed
+D: the artist Edgar Degas often showed
+E: “Unlike most paintings of the period” must be compared with other paintings, so the subject must be “Edgar Degas's paintings.” The other choices compare paintings with a person.
+---
+skill: Form, Structure, and Sense
+P: Monarch butterflies migrate thousands of kilometers each fall from Canada and the United States to forests in central Mexico. No single butterfly completes the round trip; the monarchs that return north in spring are the ____ of the ones that left.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: descendants
+B: descendant's
+C: descendants'
+D: descendant
+E: The plural subject “the monarchs” needs a plural noun after “are the”: “descendants.” Nothing is possessed, so the possessive forms are wrong, and the singular “descendant” doesn't match the plural subject.
+---
+skill: Boundaries
+P: Composer Hildegard of Bingen, a twelfth-century German abbess, wrote more surviving music than any other known composer of her era. In addition to her music, she wrote works on medicine and natural ____ with visions she described in vivid detail.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: history, along
+B: history; along
+C: history. Along
+D: history along,
+E: “Along with visions…” is a phrase that adds to the list of her works; it attaches with a comma. A semicolon or period would leave it as a fragment, and “along,” misplaces the comma.
+---
+skill: Form, Structure, and Sense
+P: For years, the bridge connecting the two halves of the city was so congested that drivers routinely waited twenty minutes to cross. After the city added a light-rail line across the bridge, traffic surveys showed that the number of cars crossing each day ____ by almost a quarter.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: had fallen
+B: have fallen
+C: falling
+D: fall
+E: The subject is “the number,” which is singular, and the drop happened before the surveys reported it, so “had fallen” is correct. “Have fallen” and “fall” are plural, and “falling” is not a main verb.
+---
+skill: Form, Structure, and Sense
+P: The Spanish scientist Margarita Salas discovered an enzyme from a virus that can copy DNA quickly and accurately. Her discovery, which became the basis of a widely used method for copying tiny amounts of DNA, ____ some of the most profitable patents in the history of Spain's national research council.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: earned
+B: earning
+C: to earn
+D: having earned
+E: The subject is “Her discovery,” and after the clause “which became…” the sentence still needs a main verb: “earned.” The other choices are not main verbs, which leaves the sentence incomplete.
+---
+skill: Form, Structure, and Sense
+P: Many ancient Greek statues that now appear white were originally painted in bright colors. Researchers using ultraviolet light have detected traces of pigment on their surfaces, and some museums ____ painted replicas to show visitors what the statues may once have looked like.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: have created
+B: has created
+C: creating
+D: to create
+E: The subject is “some museums,” which is plural, and the clause needs a main verb: “have created.” “Has” is singular, and “creating” and “to create” are not main verbs.
+---
+skill: Form, Structure, and Sense
+P: The Hmong textile tradition known as paj ntaub combines embroidery, appliqué, and reverse appliqué. After many Hmong families resettled in the United States in the 1970s and 1980s, some artists began making story cloths that ____ the families' experiences of war and migration in rows of stitched figures.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: depict
+B: depicts
+C: has depicted
+D: depicting,
+E: “That” refers to the plural “story cloths,” so the verb is plural: “depict.” The present describes what the cloths show now. “Depicts” and “has depicted” are singular, and “depicting,” leaves the clause without a verb.
+---
+skill: Form, Structure, and Sense
+P: Scientists once assumed that animals living in caves had simply lost their eyes because they no longer needed them. Studies of blind cavefish suggest a more complicated story: the genes that reduce their eyes also ____ their sense of taste and the number of sensory organs on their heads.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: enhance
+B: enhances
+C: enhancing
+D: has enhanced
+E: The subject of this clause is “the genes,” which is plural, so the verb must be plural and parallel with “reduce”: “enhance.” The other choices are singular or not main verbs.
+---
+skill: Boundaries
+P: Before radio and television, traveling Chautauqua shows brought lectures, music, and theater to small towns across the United States. A typical program might feature a politician, a string quartet, and a ____ all under a large canvas tent.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: magician,
+B: magician;
+C: magician:
+D: magician
+E: “All under a large canvas tent” is a phrase that ends the sentence after the list, so it is set off with a comma. A semicolon would leave a fragment, a colon wrongly makes it an explanation, and no punctuation runs it into the last list item.
+---
+skill: Form, Structure, and Sense
+P: The Andean condor is one of the largest flying birds in the world, with a wingspan of up to three meters. Rather than flapping, it rides rising columns of warm air; one study found that a condor ____ its wings for only about 1 percent of its total flight time.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: flapped
+B: flap
+C: have flapped
+D: flapping
+E: The singular subject “a condor” needs a singular main verb, and the past “flapped” matches the reported study (“found”). “Flap” and “have flapped” are plural forms, and “flapping” is not a main verb.
+---
+skill: Form, Structure, and Sense
+P: Margaret Hamilton studied mathematics before joining a laboratory at the Massachusetts Institute of Technology in the 1960s. Though she was trained as a mathematician, ____ best known for leading the team that wrote the onboard flight software for the Apollo missions.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: she is
+B: they are
+C: it is
+D: her work is
+E: “Though she was trained as a mathematician” must describe the same person as the subject: “she.” “They” doesn't match a single person, “it” has no clear antecedent, and “her work” wasn't trained as a mathematician.
+---
+skill: Form, Structure, and Sense
+P: Few people outside Japan had heard of the woodblock printmaker Katsushika Hokusai before European collectors began buying his prints in the nineteenth century. Today his image of a towering wave curling over three small boats, part of a series of views of Mount Fuji, ____ among the most reproduced artworks in the world.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: is
+B: are
+C: were
+D: have been
+E: The subject is “his image,” which is singular; “boats” and “views” are inside modifying phrases. So the verb is singular, and “Today” calls for the present: “is.”
+---
+skill: Boundaries
+P: Some cities have experimented with “participatory budgeting,” in which residents propose and vote on how to spend part of the city's money. In one program, residents chose to fund new streetlights, repair a ____ and build a small library branch.
+Q: Which choice completes the text so that it conforms to the conventions of Standard English?
+A: playground,
+B: playground;
+C: playground
+D: playground:
+E: The list “fund …, repair …, and build …” needs commas between items. A semicolon would be used only if the items contained commas, no punctuation runs two items together, and a colon would wrongly introduce the last item.

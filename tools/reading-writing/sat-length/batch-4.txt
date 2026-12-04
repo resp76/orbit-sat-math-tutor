@@ -1,0 +1,462 @@
+skill: Command of Evidence (Textual)
+P: Biologist Imani Sato hypothesizes that city-dwelling blackbirds have become bolder than forest-dwelling blackbirds because urban birds that fled from every passing person would waste too much time and energy to survive in crowded places.
+Q: Which finding, if true, would most directly support Sato's hypothesis?
+A: When approached by a person, urban blackbirds let the person come much closer before flying away than forest blackbirds did.
+B: Urban blackbirds and forest blackbirds ate similar kinds of insects and berries.
+C: Forest blackbirds sang earlier in the morning than urban blackbirds did.
+D: Urban blackbirds built their nests higher off the ground and farther from sidewalks than forest blackbirds did, apparently to stay away from people.
+E: Letting people come closer before fleeing is a direct measure of boldness toward people, the trait the hypothesis is about. Diet, singing time and nest height don't measure boldness.
+---
+skill: Command of Evidence (Textual)
+P: The following text is from a short story. The narrator describes her brother Tomás.
+Tomás treated every machine as a puzzle that had been left for him personally. At seven he took apart the kitchen clock to see where the ticking lived; at twelve he rebuilt a neighbor's lawnmower engine from a heap of parts in a bucket. Our mother, who had to replace the clock, called it a talent. Our father, who had to explain things to the neighbor, called it a hazard.
+Q: Which quotation from the text most effectively illustrates the claim that Tomás's parents viewed his habit differently?
+A: “Our mother, who had to replace the clock, called it a talent. Our father, who had to explain things to the neighbor, called it a hazard.”
+B: “Tomás treated every machine as a puzzle that had been left for him personally.”
+C: “At seven he took apart the kitchen clock to see where the ticking lived”
+D: “at twelve he rebuilt a neighbor's lawnmower engine from a heap of parts in a bucket”
+E: Only the final two sentences show both parents' views side by side: the mother calls it a talent and the father a hazard. The other quotations describe Tomás's habit, not his parents' reactions.
+---
+skill: Command of Evidence (Textual)
+P: Some researchers argue that the sharp decline in honeybee colonies in the early 2000s was caused mainly by a parasitic mite that weakens bees and spreads viruses, rather than by pesticides. Entomologist Rhea Vann supports this view.
+Q: Which finding, if true, would most directly support Vann's view?
+A: Colonies declined about as much where pesticide use was light as where it was heavy, but colonies treated for mites declined far less.
+B: Honeybee colonies declined more in some years than in others.
+C: Mites were found on bees in colonies that did not decline.
+D: Colonies in areas with heavy pesticide use declined much more than colonies in areas with little pesticide use, even when mites were present in both areas.
+E: This finding shows that pesticide levels made little difference while removing mites did, which fits mites being the main cause. Year-to-year variation doesn't separate causes, mites in healthy colonies weaken the claim, and a pesticide effect would undercut it.
+---
+skill: Command of Evidence (Textual)
+P: Historian Oluwaseun Bello claims that newspapers in nineteenth-century Lagos were read by far more people than their small print runs suggest, because single copies were commonly shared and read aloud.
+Q: Which finding, if true, would most directly support Bello's claim?
+A: Letters and diaries from the period describe groups gathering in markets and homes to hear one person read a newspaper aloud.
+B: Most newspapers in nineteenth-century Lagos printed fewer than 500 copies of each issue.
+C: Newspapers in nineteenth-century Lagos often published news from Britain.
+D: Several newspapers in nineteenth-century Lagos stopped publishing after a few years because too few copies were sold to cover the cost of printing.
+E: Accounts of groups listening to one reader show single copies reaching many people, the mechanism Bello describes. Small print runs are the starting point, not support, and foreign news or short-lived papers don't address readership.
+---
+skill: Command of Evidence (Textual)
+P: The following text is from a poem. The speaker describes an old orchard.
+No one has pruned these trees in thirty years.
+Their branches cross and knot like tangled thread,
+yet every autumn, without fail, the fruit appears,
+small, hard, and sweeter than the market's bread.
+Q: Which quotation from the poem most effectively illustrates the claim that the orchard remains productive despite neglect?
+A: “yet every autumn, without fail, the fruit appears”
+B: “No one has pruned these trees in thirty years.”
+C: “Their branches cross and knot like tangled thread”
+D: “small, hard, and sweeter than the market's bread”
+E: “Yet” turns from the neglect described earlier to the trees still bearing fruit every year, so this line shows both parts of the claim. The first two lines show only neglect, and the last line describes the fruit's quality, not the trees' continued output.
+---
+skill: Command of Evidence (Textual)
+P: Ecologist Daniela Ruiz hypothesizes that wolves in a mountain park choose dens mainly to avoid people rather than to be close to prey.
+Q: Which finding, if true, would most strongly weaken Ruiz's hypothesis?
+A: Wolves in the park consistently placed dens near elk calving areas, even when those areas were close to busy hiking trails.
+B: Wolves in the park placed most dens far from roads and campgrounds, even when that meant traveling long distances from elk calving areas.
+C: Wolves in the park used the same dens for several years in a row.
+D: Wolves in the park hunted elk more often than deer.
+E: Choosing dens near prey even beside busy trails puts prey ahead of avoiding people, the reverse of the hypothesis. Dens far from roads would support it, and den reuse and prey choice don't bear on the question.
+---
+skill: Command of Evidence (Textual)
+P: Economist Robert Jensen argues that the spread of mobile phones among fishermen in Kerala, India, in the late 1990s reduced waste and stabilized fish prices, because fishermen could call markets while at sea and sell where buyers were waiting.
+Q: Which finding, if true, would most directly support Jensen’s argument?
+A: Once phone coverage arrived, less fish went unsold and prices varied much less between nearby markets.
+B: Fishermen in Kerala caught more fish in the late 1990s than in earlier decades, as boats grew larger and more fishermen bought mobile phones.
+C: Mobile phones were adopted more quickly in cities than in fishing villages.
+D: Fish prices in Kerala rose steadily throughout the 1990s.
+E: Less unsold fish and smaller price gaps after coverage arrived match both parts of Jensen’s argument, reduced waste and stable prices. A larger catch, adoption rates in cities, or a steady price rise don't connect phones to waste or price stability.
+---
+skill: Command of Evidence (Textual)
+P: The following text is from a novel. Halvard is a ship's captain.
+Halvard trusted his instruments, but he trusted the sea more. When the barometer insisted on fair weather, he would still go on deck at dawn, wet a finger, and study the long swells rolling in from the southwest. More than once he had ordered the sails reefed under a clear sky, to his crew's quiet amusement, and more than once the storm had come by noon.
+Q: Which quotation from the text most effectively illustrates the claim that Halvard's own observations often proved more reliable than his instruments?
+A: “More than once he had ordered the sails reefed under a clear sky, to his crew's quiet amusement, and more than once the storm had come by noon.”
+B: “Halvard trusted his instruments, but he trusted the sea more.”
+C: “When the barometer insisted on fair weather, he would still go on deck at dawn”
+D: “wet a finger, and study the long swells rolling in from the southwest”
+E: Only this sentence shows results: he prepared for storms the clear sky didn't show, and the storms came, so his judgment proved right. The other quotations show his preference or method but not that it was borne out.
+---
+skill: Command of Evidence (Textual)
+P: Psychologist Ines Carvalho claims that people remember information better when they test themselves on it than when they simply reread it, even if rereading feels more productive.
+Q: Which finding, if true, would most directly support Carvalho's claim?
+A: Students who quizzed themselves recalled more a week later than rereaders, who had predicted they would remember more.
+B: Students who reread a passage finished studying more quickly than students who quizzed themselves, and they reported feeling more confident about the material.
+C: Students preferred rereading to self-testing when asked which method they would use.
+D: Students who quizzed themselves recalled about as much as students who reread the passage.
+E: This finding matches both parts of the claim: better recall from self-testing, and rereading feeling more effective. Speed and preference don't measure memory, and equal recall would contradict the claim.
+---
+skill: Command of Evidence (Textual)
+P: Art historian Thandiwe Mokoena argues that the painter Gerard Sekoto, who left South Africa for Paris in 1947, continued to draw heavily on memories of South African township life in his later work.
+Q: Which finding, if true, would most directly support Mokoena's argument?
+A: Many of Sekoto's Paris paintings show township streets, musicians, and family scenes like those in his South African work.
+B: Sekoto exhibited his paintings in several Paris galleries during the 1950s, where French critics praised his use of color and his portraits of Parisians.
+C: Sekoto's early paintings were praised by critics in Johannesburg.
+D: Sekoto also worked as a musician during his years in Paris.
+E: Paris paintings of township scenes like his earlier ones directly show South African memories in his later work. Exhibitions, early praise and his music don't show what his later paintings depicted.
+---
+skill: Command of Evidence (Textual)
+P: Marine biologist Kofi Asante hypothesizes that a species of reef fish changes color at night mainly to hide from predators, not because of a daily hormone cycle that would occur regardless of conditions.
+Q: Which finding, if true, would most directly support Asante's hypothesis?
+A: Fish in tanks without predators stopped changing color at night but resumed when predator odors were added.
+B: The fish changed color at night in both the wild and in laboratory tanks.
+C: The fish's color change took about twenty minutes to complete.
+D: Fish kept in constant light, with no predators present, still changed color at the same time every day, just as fish in the wild did.
+E: Color change that stops without predators and returns with predator odors ties it to predators, not to a fixed internal cycle. Changing color everywhere or on a fixed schedule in constant light would fit the hormone explanation, and the speed of the change doesn't separate the two.
+---
+skill: Command of Evidence (Quantitative)
+P: Share of Survey Respondents Who Reported Reading a Print Book in the Past Year, by Age
+
+Age group | 2012 | 2022
+18–29 | 71% | 68%
+30–49 | 66% | 61%
+50–64 | 63% | 59%
+65 and older | 57% | 60%
+
+A researcher studying reading habits claims that print book reading declined between 2012 and 2022 for most age groups but not for the oldest respondents.
+Q: Which choice most effectively uses data from the table to support the researcher's claim?
+A: The share of respondents reading a print book fell in each age group from 18–29 through 50–64 but rose from 57% to 60% among those 65 and older.
+B: In both years, respondents aged 18–29 were the most likely to have read a print book.
+C: The share of respondents aged 30–49 who read a print book fell from 66% to 61%.
+D: In 2022, respondents aged 65 and older were more likely than those aged 50–64 to have read a print book, though less likely than those aged 18–29.
+E: The claim has two parts: declines for most groups and none for the oldest. The first three groups fell, and 65 and older rose from 57% to 60%. The other choices are accurate but cover only one group or one year, not both parts of the claim.
+---
+skill: Command of Evidence (Quantitative)
+P: Average Daily Visitors to Four City Parks Before and After New Playgrounds Opened
+
+Park | Before | After
+Ashford | 410 | 690
+Brook Hill | 520 | 540
+Cedar Flats | 300 | 560
+Dunmore | 650 | 660
+
+City planners installed new playgrounds in all four parks. A planner notes that the playgrounds appear to have increased visits much more in some parks than in others: ____
+Q: Which choice most effectively uses data from the table to complete the statement?
+A: visits rose by 280 at Ashford and 260 at Cedar Flats but by only 20 at Brook Hill and 10 at Dunmore.
+B: Dunmore had the most daily visitors both before and after the playgrounds opened, with 650 before and 660 after.
+C: visits rose at all four parks after the playgrounds opened.
+D: Cedar Flats had the fewest daily visitors before the playgrounds opened.
+E: The statement is about uneven increases, so it needs the size of each change: 690 − 410 = 280, 560 − 300 = 260, 540 − 520 = 20, 660 − 650 = 10. The other choices are true but don't compare the increases.
+---
+skill: Command of Evidence (Quantitative)
+P: Germination Rates of Wildflower Seeds Stored Under Different Conditions
+
+Storage | 1 year | 5 years
+Room temperature, open container | 82% | 18%
+Room temperature, sealed container | 85% | 47%
+Refrigerated, sealed container | 88% | 79%
+
+A botanist claims that storage conditions made little difference to germination after one year but a large difference after five years.
+Q: Which choice most effectively uses data from the table to support the botanist's claim?
+A: After one year, germination rates ranged only from 82% to 88%, but after five years they ranged from 18% to 79%.
+B: Refrigerated seeds in sealed containers had the highest germination rate after five years.
+C: Germination rates fell for every storage condition between one and five years.
+D: After five years, seeds in sealed containers at room temperature germinated at a rate of 47%, compared with 18% for seeds in open containers.
+E: The claim compares the spread of rates at one year with the spread at five years. A 6-point range (82–88%) versus a 61-point range (18–79%) shows exactly that. The other choices describe a single condition or a general decline.
+---
+skill: Command of Evidence (Quantitative)
+P: Results of a Trial Comparing Two Methods of Teaching Fractions
+
+Method | Students | Average pretest score | Average posttest score
+Number-line lessons | 120 | 54 | 78
+Standard lessons | 118 | 55 | 66
+
+Researchers compared two methods of teaching fractions to fourth graders. Students in both groups started at similar levels, but ____
+Q: Which choice most effectively uses data from the table to complete the text?
+A: students in the number-line group improved by an average of 24 points, compared with 11 points for students in the standard group.
+B: the number-line group included two more students than the standard group.
+C: students in the standard group had a slightly higher average pretest score, 55 compared with 54 for students in the number-line group.
+D: both groups had average posttest scores above 60.
+E: “But” sets up a difference in outcomes after a similar start. Gains of 78 − 54 = 24 and 66 − 55 = 11 show that difference. Group sizes and pretest scores are about the starting point, and both groups scoring above 60 hides the difference.
+---
+skill: Command of Evidence (Quantitative)
+P: Percentage of Households With Rooftop Solar Panels in Three Towns
+
+Town | 2015 | 2020 | 2025
+Marlow | 2% | 6% | 14%
+Pinecrest | 5% | 7% | 9%
+Riverton | 1% | 9% | 11%
+
+A student claims that Marlow's adoption of rooftop solar accelerated over the decade, while Riverton's slowed.
+Q: Which choice most effectively uses data from the table to support the student's claim?
+A: Marlow gained 4 percentage points from 2015 to 2020 and 8 from 2020 to 2025, while Riverton gained 8 and then only 2.
+B: In 2025, Marlow had a higher percentage of households with solar panels than either Pinecrest or Riverton, at 14 percent.
+C: Riverton had the lowest percentage of households with solar panels in 2015.
+D: All three towns had more households with solar panels in 2025 than in 2015.
+E: Accelerating means bigger gains later: Marlow went +4 then +8. Slowing means smaller gains later: Riverton went +8 then +2. The other choices give single-year levels or overall growth, not the pace of change.
+---
+skill: Command of Evidence (Quantitative)
+P: Nesting Success of a Shorebird on Beaches With and Without Fencing
+
+Beach | Nests | Nests that produced chicks
+Fenced | 40 | 26
+Unfenced | 60 | 21
+
+A conservation group fenced off part of a beach to keep people and dogs away from nesting shorebirds. The group claims that nests on the fenced beach were more successful than nests on the unfenced beach.
+Q: Which choice most effectively uses data from the table to support the group's claim?
+A: 65% of nests on the fenced beach produced chicks, compared with 35% on the unfenced beach.
+B: The unfenced beach had 20 more nests than the fenced beach.
+C: 26 nests on the fenced beach produced chicks, compared with 21 on the unfenced beach, a difference of 5 successful nests.
+D: 47 nests across both beaches produced chicks.
+E: The beaches had different numbers of nests, so success must be compared as rates: 26 ÷ 40 = 65% and 21 ÷ 60 = 35%. Raw counts (26 versus 21) understate the difference, and the other choices don't compare success.
+---
+skill: Command of Evidence (Quantitative)
+P: Average Commute Time in Minutes by Travel Mode, Two Cities
+
+Mode | Harlow | Easton
+Car | 24 | 31
+Bus | 38 | 35
+Bicycle | 19 | 22
+
+A transportation researcher claims that in Harlow, but not in Easton, the bus was the slowest travel mode by a wide margin.
+Q: Which choice most effectively uses data from the table to support the researcher's claim?
+A: In Harlow, the bus took 14 minutes longer than a car, while in Easton it took only 4 minutes longer.
+B: In both cities, the bicycle was the fastest travel mode.
+C: Car commutes were 7 minutes longer in Easton than in Harlow.
+D: Bus commutes were 3 minutes longer in Harlow than in Easton, while bicycle commutes were 3 minutes shorter in Harlow.
+E: The claim compares how much slower the bus was than the next-slowest mode in each city. In Harlow, car is next: 38 − 24 = 14. In Easton, car is next: 35 − 31 = 4. The other choices don't show the size of the bus's lag within each city.
+---
+skill: Command of Evidence (Quantitative)
+P: Results of a Study of Sleep and Test Performance
+
+Group | Average hours of sleep | Average test score
+A | 5.2 | 71
+B | 6.6 | 78
+C | 7.9 | 84
+D | 9.4 | 83
+
+Researchers grouped students by how much they slept the week before an exam. They concluded that scores rose with sleep up to a point, after which additional sleep was not associated with higher scores.
+Q: Which choice most effectively uses data from the table to support the researchers' conclusion?
+A: Scores rose from 71 to 84 as sleep rose from 5.2 to 7.9 hours, but students sleeping 9.4 hours scored 83.
+B: Students in group A slept the least, an average of 5.2 hours, and had the lowest average score, 71.
+C: Students in group D slept more than 9 hours on average.
+D: Students in groups C and D had average scores above 80.
+E: The conclusion has two parts: scores rise with sleep, then stop rising. Scores climb 71 to 84 through group C and then stay about the same (83) for group D. The other choices show only part of the pattern or none of it.
+---
+skill: Command of Evidence (Quantitative)
+P: Library Card Sign-Ups in the Month After Each Outreach Event
+
+Event | Attendance | New library cards
+School visit | 250 | 50
+Farmers' market booth | 800 | 64
+Book fair | 400 | 72
+
+A librarian claims that although the farmers' market booth reached the most people, it was the least effective of the three events at converting attendees into new cardholders.
+Q: Which choice most effectively uses data from the table to support the librarian's claim?
+A: Only 8% of farmers' market attendees signed up, compared with 20% at the school visit and 18% at the book fair.
+B: The farmers' market booth had 800 attendees, more than the other two events combined, and produced 64 new library cards.
+C: The book fair produced the most new library cards of the three events.
+D: The school visit had the lowest attendance of the three events.
+E: Effectiveness at converting attendees is a rate: 64 ÷ 800 = 8%, 50 ÷ 250 = 20%, 72 ÷ 400 = 18%. The farmers' market has the lowest rate. Attendance alone or total cards don't show conversion.
+---
+skill: Command of Evidence (Quantitative)
+P: Average Yield of Two Wheat Varieties Under Different Rainfall, in Bushels per Acre
+
+Rainfall | Variety X | Variety Y
+Low | 28 | 36
+Medium | 45 | 44
+High | 61 | 47
+
+An agronomist argues that farmers in drought-prone areas should consider planting Variety Y even though Variety X produces more in some conditions.
+Q: Which choice most effectively uses data from the table to support the agronomist's argument?
+A: Under low rainfall, Variety Y yielded 36 bushels per acre to Variety X's 28, though X did far better under high rainfall.
+B: Under medium rainfall, the two varieties yielded about the same amount.
+C: Variety X yielded 61 bushels per acre under high rainfall, the highest yield in the table, while Variety Y yielded 47 bushels per acre.
+D: Both varieties yielded more as rainfall increased.
+E: The argument is for drought-prone areas, so the key comparison is low rainfall, where Y beats X by 8 bushels; the choice also acknowledges X's advantage in high rainfall. The other choices don't show Y's edge in dry conditions.
+---
+skill: Command of Evidence (Quantitative)
+P: Number of Volunteer Hours Logged at a Food Bank, by Volunteer Group
+
+Group | Volunteers | Total hours
+High school students | 60 | 540
+College students | 25 | 400
+Retirees | 15 | 450
+
+The food bank's director observes that although high school students logged the most total hours, retirees contributed the most time per volunteer: ____
+Q: Which choice most effectively uses data from the table to complete the statement?
+A: retirees averaged 30 hours each, compared with 16 for college students and 9 for high school students.
+B: high school students logged 540 hours, more than either college students, who logged 400, or retirees, who logged 450.
+C: retirees were the smallest of the three groups, with 15 volunteers.
+D: college students logged 50 fewer hours than retirees.
+E: Time per volunteer is total hours divided by volunteers: 450 ÷ 15 = 30, 400 ÷ 25 = 16, 540 ÷ 60 = 9. The other choices give totals or group sizes, not time per volunteer.
+---
+skill: Command of Evidence (Quantitative)
+P: Survival of Transplanted Oak Seedlings After Two Years
+
+Treatment | Seedlings planted | Seedlings alive after two years
+Tube shelter | 200 | 152
+Wire cage | 200 | 138
+No protection | 200 | 64
+
+Researchers transplanted oak seedlings into a meadow grazed by deer. They concluded that both kinds of protection greatly improved survival, though the difference between the two kinds of protection was small.
+Q: Which choice most effectively uses data from the table to support the researchers' conclusion?
+A: 76% of sheltered and 69% of caged seedlings survived, compared with 32% of unprotected seedlings.
+B: The tube shelters produced the highest survival of any treatment, with 152 of the 200 seedlings still alive after two years.
+C: Fewer than half of the unprotected seedlings survived.
+D: 200 seedlings were planted in each treatment group.
+E: The conclusion compares both protections with none and with each other. 152 ÷ 200 = 76% and 138 ÷ 200 = 69% are close, and both far exceed 64 ÷ 200 = 32%. The other choices show only one comparison or none.
+---
+skill: Command of Evidence (Quantitative)
+P: Hours of Television Watched per Week, Survey of Adults
+
+Age group | 2010 | 2020
+18–34 | 22 | 11
+35–54 | 28 | 22
+55 and older | 37 | 38
+
+A media analyst claims that the decline in television viewing between 2010 and 2020 was concentrated among younger adults.
+Q: Which choice most effectively uses data from the table to support the analyst's claim?
+A: Viewing fell by 11 hours a week among adults aged 18–34 and by 6 among those 35–54 but rose by 1 among those 55 and older.
+B: In both years, adults 55 and older watched the most television.
+C: Adults aged 35–54 watched 22 hours of television per week in 2020.
+D: Adults aged 18–34 watched less television than older adults in 2020, averaging 11 hours a week compared with 22 and 38 hours.
+E: The claim is about where the decline happened. The changes are −11, −6 and +1 hours, so the drop was largest among the youngest and absent among the oldest. The other choices describe levels, not changes.
+---
+skill: Command of Evidence (Quantitative)
+P: Average Number of Bird Species Recorded per Survey, by Farm Type
+
+Farm type | Hedgerows | Field interiors
+Organic | 14 | 8
+Conventional | 12 | 4
+
+An ecologist argues that the advantage of organic farming for bird diversity is greater in field interiors than along hedgerows.
+Q: Which choice most effectively uses data from the table to support the ecologist's argument?
+A: Organic farms recorded 4 more species than conventional farms in field interiors but only 2 more along hedgerows.
+B: Hedgerows had more bird species than field interiors on both kinds of farms.
+C: Organic farm hedgerows had the most bird species, 14 per survey.
+D: Conventional farm field interiors had the fewest bird species, 4 per survey, while organic farm hedgerows had the most, 14 per survey.
+E: The argument compares the organic advantage in two places: interiors 8 − 4 = 4, hedgerows 14 − 12 = 2. The other choices are true but don't compare the size of the advantage.
+---
+skill: Command of Evidence (Quantitative)
+P: Share of Electricity Generated From Wind in Three Countries
+
+Country | 2010 | 2015 | 2020
+Country P | 3% | 10% | 12%
+Country Q | 1% | 4% | 16%
+Country R | 8% | 9% | 10%
+
+An energy analyst states that Country Q went from having the smallest share of wind power of the three countries to having the largest.
+Q: Which choice most effectively uses data from the table to support the analyst's statement?
+A: In 2010, Country Q generated 1% of its electricity from wind, the lowest of the three, but by 2020 its 16% was the highest.
+B: Country Q's share of wind power quadrupled between 2010 and 2015.
+C: Country R's share of wind power changed the least between 2010 and 2020.
+D: In 2015, Country P generated 10% of its electricity from wind, more than Country Q's 4%, and Country R generated 9%.
+E: The statement compares rankings in the first and last years: Q was lowest at 1% in 2010 and highest at 16% in 2020. The other choices are accurate but don't show Q moving from smallest to largest.
+---
+skill: Command of Evidence (Quantitative)
+P: Results of a Study on Reminder Messages and Appointment Attendance
+
+Reminder type | Patients | Missed appointments
+None | 500 | 90
+Text message | 500 | 55
+Phone call | 500 | 50
+
+A clinic manager concluded that reminders reduced missed appointments, but that the more costly phone calls offered little advantage over text messages.
+Q: Which choice most effectively uses data from the table to support the manager's conclusion?
+A: The missed-appointment rate was 18% with no reminder, 11% with text messages, and 10% with phone calls.
+B: Patients who received no reminder missed 90 appointments.
+C: Phone calls produced the fewest missed appointments of the three groups, 50 out of 500, while 90 patients with no reminder missed appointments.
+D: Each group in the study included 500 patients.
+E: The conclusion needs both comparisons: reminders versus none (18% versus 11% and 10%) and calls versus texts (only 1 point apart). The other choices give one group's result or the setup.
+---
+skill: Command of Evidence (Quantitative)
+P: Average Price per Pound of Coffee Beans Paid to Growers, by Certification
+
+Certification | 2018 | 2023
+Fair trade | $1.60 | $1.80
+Organic | $1.75 | $2.20
+Uncertified | $1.20 | $1.55
+
+An economist notes that although certified growers were paid more than uncertified growers in both years, the price gap between fair trade and uncertified beans narrowed over the period.
+Q: Which choice most effectively uses data from the table to support the economist's claim about the price gap?
+A: Fair trade beans earned $0.40 more per pound than uncertified beans in 2018 but only $0.25 more in 2023.
+B: Organic beans earned the highest price in both years.
+C: Prices rose for all three kinds of beans between 2018 and 2023, with organic beans rising the most, from $1.75 to $2.20.
+D: Uncertified beans earned $1.55 per pound in 2023.
+E: The claim is about the gap between fair trade and uncertified: $1.60 − $1.20 = $0.40 in 2018 and $1.80 − $1.55 = $0.25 in 2023, a narrower gap. The other choices don't measure that gap.
+---
+skill: Command of Evidence (Quantitative)
+P: Students Choosing Each Lunch Option Before and After a Menu Change
+
+Option | Before | After
+Hot meal | 310 | 380
+Salad bar | 90 | 150
+Packed lunch from home | 200 | 70
+
+After a school redesigned its lunch menu, a nutrition coordinator claimed that the change drew many students away from bringing lunch from home.
+Q: Which choice most effectively uses data from the table to support the coordinator's claim?
+A: Packed lunches fell from 200 to 70, while hot meals rose by 70 and salad bar lunches by 60.
+B: The hot meal was the most popular option both before and after the change, chosen by 310 students before and 380 after.
+C: More students chose the salad bar after the change than before.
+D: 600 students ate lunch both before and after the change.
+E: The claim is that students switched away from packed lunches. A drop of 130 packed lunches alongside rises of 70 and 60 in school options (130 in total) shows that shift. The other choices give one option or totals only.
+---
+skill: Command of Evidence (Quantitative)
+P: Hatching Success of Turtle Eggs at Different Nest Temperatures
+
+Average nest temperature | Eggs | Eggs hatched | Hatchlings that were female
+27°C | 120 | 96 | 10%
+29°C | 120 | 102 | 50%
+31°C | 120 | 90 | 90%
+33°C | 120 | 42 | 100%
+
+In many turtle species, nest temperature determines whether hatchlings are male or female. A biologist warns that warming beaches could threaten turtle populations not only by skewing the sex ratio but also by reducing the number of eggs that hatch.
+Q: Which choice most effectively uses data from the table to support the biologist's warning?
+A: At 33°C, all hatchlings were female, and only 42 of 120 eggs hatched, compared with 102 at 29°C.
+B: At 29°C, half of the hatchlings were female.
+C: At 27°C, 96 of 120 eggs hatched.
+D: The share of female hatchlings rose steadily as nest temperature rose, from 10% at 27°C to 100% at 33°C.
+E: The warning has two parts: skewed sex ratio and fewer hatchings. At 33°C every hatchling was female and hatching fell to 42 from 102 at 29°C, which shows both. The other choices show only one part or neither.
+---
+skill: Command of Evidence (Quantitative)
+P: Results of a Study of Two Approaches to Reducing Household Water Use
+
+Approach | Households | Average change in monthly water use
+Low-flow fixtures | 150 | −18%
+Monthly comparison letters | 150 | −6%
+Both | 150 | −22%
+Neither | 150 | −1%
+
+A city official argues that adding monthly comparison letters to low-flow fixtures produced only a modest additional reduction in water use.
+Q: Which choice most effectively uses data from the table to support the official's argument?
+A: Households using both approaches cut water use by 22%, just 4 points more than those with fixtures alone.
+B: Households with neither approach reduced water use by only 1%, while households with low-flow fixtures alone reduced it by 18%.
+C: Monthly comparison letters alone reduced water use by 6%.
+D: Each group in the study included 150 households.
+E: The argument is about what letters add on top of fixtures: 22% with both versus 18% with fixtures alone, a 4-point difference. The other choices don't compare “both” with fixtures alone.
+---
+skill: Central Ideas and Details
+P: Historian Grace Ndlovu studies the account books of nineteenth-century traders in southern Africa. Earlier historians mostly used such books to reconstruct prices and profits. Ndlovu reads them differently, tracing the names that appear repeatedly beside small loans and credits. These patterns, she argues, reveal networks of trust among traders, farmers, and laborers that rarely show up in official records.
+Q: Which choice best states the main idea of the text?
+A: A historian uses account books to uncover relationships of trust that other sources rarely record.
+B: Account books from the nineteenth century are too incomplete to reveal much about prices and profits, so historians should rely on official records.
+C: Earlier historians were mistaken about prices and profits in southern Africa.
+D: Traders in southern Africa refused to lend money to farmers and laborers.
+E: Ndlovu reads repeated names beside loans to find trust networks missing from official records. The text doesn't call the books useless, fault earlier price research, or say traders refused loans; the loans are her evidence.
+---
+skill: Inferences
+P: Most tomato plants sold in stores are varieties bred to ripen at the same time, which suits large farms that harvest by machine. Home gardeners, however, often prefer “indeterminate” varieties, which keep producing new fruit throughout the season. A gardener who wants a single large harvest for canning sauce would therefore most likely ____
+Q: Which choice most logically completes the text?
+A: prefer a variety bred to ripen all at once.
+B: prefer an indeterminate variety that ripens over the season.
+C: avoid growing tomatoes altogether.
+D: harvest tomatoes by machine.
+E: A single large harvest matches varieties bred to ripen together, not indeterminate ones that produce a little at a time all season. Nothing suggests avoiding tomatoes, and machine harvesting is for large farms.
+---
+skill: Inferences
+P: In a study of how people judge distances, participants estimated how far away a target on a hill was. Participants wearing heavy backpacks judged the hill steeper and the target farther than participants without backpacks. When a separate group was told that the backpacks contained equipment for measuring their judgments, rather than being a burden, their estimates were no different from those of participants without backpacks. These findings suggest that ____
+Q: Which choice most logically completes the text?
+A: how people interpret a burden, not merely its physical weight, may affect how they judge distance.
+B: backpacks have no effect on how people judge distances.
+C: the physical weight of a backpack always makes hills seem steeper and targets seem farther away, whatever people believe it contains.
+D: people judge distances more accurately when carrying equipment.
+E: The backpacks changed estimates only when participants saw them as a burden, so interpretation mattered. That contradicts “no effect” and “always,” and the text says nothing about accuracy.
+---
+skill: Inferences
+P: Researchers placed small speakers in a forest and played recordings of predator calls near some songbird nests but not others. Parents at the nests exposed to predator calls fed their chicks less often, and those chicks grew more slowly, even though no actual predators were present. The researchers concluded that ____
+Q: Which choice most logically completes the text?
+A: fear of predators alone can harm prey populations, apart from predators killing them.
+B: songbirds cannot hear predator calls.
+C: chicks grow faster when their parents hear predator calls.
+D: real predators, drawn by the recorded calls, had attacked the nests exposed to the recordings and reduced the chicks' food.
+E: With no predators present, the calls alone reduced feeding and slowed growth, so fear by itself had a cost. The birds clearly heard the calls, chicks grew more slowly, and no predators were there.

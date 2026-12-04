@@ -35,3 +35,43 @@ After the fixes, no answer-choice opening of four words is used only for keys in
 - Difficulty labels are by item family (scene drills foundation, trials medium, archive and competing-explanation items advanced), not calibrated with students.
 - Grammar items within a family reuse the same four choices.
 - Timed Reading and Writing modules (added 2026-12-04) draw from this bank, so they are labeled practice tests with no predicted score until longer, harder passages are added.
+
+# SAT-length questions for timed tests (2026-12-04)
+
+## Source
+
+300 questions (RW-1401 to RW-1700) written by Claude for Scoreleap's timed Reading and Writing tests, kept in `tools/reading-writing/sat-length/batch-*.txt` and added to the app by `node tools/build-rw-questions.mjs`. Each has its own passage, like the digital SAT: median 60 words, 23 to 122 words (the drill bank's median is 32).
+
+| Domain | Skill | Questions |
+| --- | --- | --- |
+| Craft and Structure | Words in Context | 44 |
+| | Text Structure and Purpose | 22 |
+| | Cross-Text Connections | 22 |
+| Information and Ideas | Central Ideas and Details | 22 |
+| | Command of Evidence (Textual) | 11 |
+| | Command of Evidence (Quantitative) | 22 |
+| | Inferences | 22 |
+| Standard English Conventions | Boundaries | 45 |
+| | Form, Structure, and Sense | 34 |
+| Expression of Ideas | Transitions | 22 |
+| | Rhetorical Synthesis | 34 |
+
+That is enough for about 11 timed modules before any question repeats.
+
+## What the passages are
+
+- Science, history, social science and arts passages describe real research and real people where named (for example Vera Rubin, Chien-Shiung Wu, the 1854 Broad Street cholera map, Michelson and Morley). Facts about named people were checked when written. Several passages describe a study without naming anyone; some of those are simplified or invented to set up the question and should not be cited as fact. Scholars with invented names (for example “historian Clara Vint”) are fictional.
+- Literary passages (“The following text is from a short story…”) are original and were written for Scoreleap. No passage quotes a real author's work, so nothing needs a license.
+- Tables in the quantitative questions are invented data.
+
+## Originality
+
+All 300 passages were compared with the same 789 official College Board Question Bank Reading and Writing items used for the drill bank. After removing the standard notes stem (“While researching a topic, a student has taken the following notes”), no passage shares more than two five-word phrases with any official item, and the only remaining two-phrase match is generic (“in New York City in the”). Five drafts that covered the same subject as an official item (Florence Price's symphony, Robin Wall Kimmerer on sweetgrass, Photo 51, the Pando aspen grove, cuckoo egg-laying) were replaced with different subjects, even though their wording differed. Question stems use the SAT's standard wording.
+
+## Answer keys
+
+Every question has one key and an explanation that says why the key is right and why the other choices fail. Each was re-read against its passage after writing. Six drafts had a second defensible answer (four punctuation items, one word item, one transition) and were rewritten, and about a dozen factual details or attributions were corrected or removed. Unlike the drill bank, these were not yet solved blind by a separate reviewer; that is a good next step before the Product Hunt launch.
+
+In the source every key is written as choice A; the build script shuffles choice order with a fixed seed so each letter is the key 75 times.
+
+Wrong answers were written to be tempting: in reading and notes questions most include a true detail from the passage that doesn't answer the question, or a claim that goes one step too far. A first draft had the key as the longest choice in 151 of 155 reading and notes questions; after rewriting, the key is the longest choice in 10% of them (it was 83–93% in two skills of the drill bank before its fixes).

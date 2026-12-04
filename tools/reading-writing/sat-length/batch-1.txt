@@ -1,0 +1,404 @@
+skill: Words in Context
+P: For decades, the town's oral historians treated the flood of 1911 as a story of collective heroism, retelling how neighbors carried strangers to the church on the hill. When archivist Lena Moraes compared those accounts with the relief committee's ledgers, she found that aid had been distributed unevenly, with households near the mill receiving supplies days before those on the east bank. Her findings do not erase the rescues, but they ____ the familiar story by showing that solidarity had limits.
+Q: Which choice completes the text with the most logical and precise word?
+A: complicate
+B: confirm
+C: popularize
+D: invent
+E: Moraes's ledgers keep the rescues in the story but add evidence that aid was unequal, so they make the familiar account less simple: they “complicate” it. They do not confirm it unchanged, spread it, or create it.
+---
+skill: Words in Context
+P: The following text is from a short story. Mrs. Okafor has run the corner bakery for thirty years.
+Every morning she set out the same three trays, and every morning the regulars took the same pastries without looking. So when she slid a fourth tray onto the counter, plum tarts glazed the color of a bruise, the room went quiet. Mr. Haddad, who had not varied his order since his wedding, regarded the tarts for a long moment, then pointed. It was, Mrs. Okafor would later say, the most ____ thing she had ever seen him do.
+Q: Which choice completes the text with the most logical and precise word?
+A: daring
+B: predictable
+C: tedious
+D: courteous
+E: Mr. Haddad has ordered the same thing for years, so choosing the new tart breaks a long habit. From Mrs. Okafor's view that is bold, or “daring.” “Predictable” is the opposite, and nothing suggests the act was dull or merely polite.
+---
+skill: Words in Context
+P: Coral reefs are often described as fragile, and in one sense they are: a few weeks of unusually warm water can cause corals to expel the algae they depend on. Yet reefs that have bleached sometimes recover within a decade if the water cools and local stresses such as runoff are reduced. Marine ecologists therefore caution that “fragile” should not be read as “doomed,” since many reefs are ____ when conditions allow it.
+Q: Which choice completes the text with the most logical and precise word?
+A: resilient
+B: stagnant
+C: ornamental
+D: isolated
+E: The text says bleached reefs can recover when conditions improve, so the word must mean able to bounce back: “resilient.” None of the other words is about recovery.
+---
+skill: Words in Context
+P: In her 1962 survey of rural schools, sociologist Ruth Albrecht noted that teachers in one-room schoolhouses rarely followed the state curriculum page by page. Instead, they ____ lessons to suit whichever pupils happened to attend on a given day, teaching fractions to a farmer's son one week and letter writing to his younger sister the next.
+Q: Which choice completes the text with the most logical and precise word?
+A: tailored
+B: abandoned
+C: memorized
+D: postponed
+E: The example shows teachers adjusting lessons to each pupil present, which is what “tailored” means. The teachers still taught, so they did not abandon or postpone lessons, and memorizing lessons doesn't fit the adjustment described.
+---
+skill: Words in Context
+P: The violinist's early recordings were technically flawless but, critics complained, curiously cold. Her later albums, made after she began performing folk music in small cafés, kept the precision while adding a warmth that listeners found hard to describe. One reviewer wrote that the change did not ____ her technique so much as give it a purpose.
+Q: Which choice completes the text with the most logical and precise word?
+A: diminish
+B: reveal
+C: rehearse
+D: imitate
+E: The reviewer says her precision stayed while warmth was added, so the change did not reduce her technique: it did not “diminish” it. The contrast “so much as give it a purpose” needs a word about losing something, not showing, practicing or copying it.
+---
+skill: Words in Context
+P: Early telescopes produced images fringed with color because lenses bend different wavelengths of light by different amounts. Isaac Newton concluded that the problem could not be solved with lenses at all and built a telescope that used a curved mirror instead. Later opticians showed that Newton had been too ____: by pairing two lenses made of different kinds of glass, they cancelled most of the color fringing.
+Q: Which choice completes the text with the most logical and precise word?
+A: pessimistic
+B: meticulous
+C: secretive
+D: generous
+E: Newton thought the lens problem could not be solved, and later work showed it could. He was too doubtful about the possibility: “pessimistic.” Nothing in the text concerns his care, secrecy or generosity.
+---
+skill: Words in Context
+P: When the city's light-rail line opened, planners predicted that most riders would be commuters traveling downtown. Ridership counts from the first year told a different story: the busiest stretch ran between two hospitals and a community college, and weekend use nearly matched weekday use. The planners' assumptions, in other words, did not ____ how residents actually used the line.
+Q: Which choice completes the text with the most logical and precise word?
+A: anticipate
+B: discourage
+C: resemble
+D: regulate
+E: The planners expected downtown commuters, but riders used the line differently. Their assumptions failed to foresee real use: they did not “anticipate” it. The planners did not try to discourage or regulate riding, and “resemble how residents used” is not idiomatic for a prediction.
+---
+skill: Words in Context
+P: The following text is from a novel. Teodora has returned to her grandmother's village after many years away.
+The square was smaller than she remembered, the fountain dry, the café shuttered. Yet when an old man on a bench lifted his hat and called her by her grandmother's name, Teodora felt the years ____, as though she had only stepped out for an afternoon.
+Q: Which choice completes the text with the most logical and precise word?
+A: collapse
+B: lengthen
+C: multiply
+D: harden
+E: The old man's greeting makes Teodora feel she has barely been away, so the years seem to shrink to nothing: they “collapse.” The other choices would make the time feel longer or heavier, the opposite of “as though she had only stepped out for an afternoon.”
+---
+skill: Words in Context
+P: Many bird species migrate at night, navigating partly by the stars. To test whether young indigo buntings learn star patterns or are born knowing them, researchers raised one group under a planetarium sky that rotated around the normal pole star and another under a sky that rotated around a different star. In autumn, each group oriented itself relative to the center of rotation it had seen, which suggests that the birds' star map is ____ rather than inherited.
+Q: Which choice completes the text with the most logical and precise word?
+A: acquired
+B: inaccurate
+C: temporary
+D: universal
+E: Each group used whichever center of rotation it had grown up with, so the map comes from experience, the opposite of “inherited.” “Acquired” names that contrast. The study says nothing about the map being wrong, short-lived, or the same for all birds; the groups in fact differed.
+---
+skill: Words in Context
+P: Architect Mira Chandran designs libraries with few interior walls, arguing that open floors let patrons see the full range of activity in a building, from children's story hours to quiet study. Critics counter that the noise of such spaces can be ____, driving away readers who came precisely for silence.
+Q: Which choice completes the text with the most logical and precise word?
+A: off-putting
+B: inaudible
+C: instructive
+D: customary
+E: The critics say noise drives readers away, so it must be unpleasant to them: “off-putting.” Noise that drives people away is not inaudible, and “instructive” and “customary” don't explain why readers would leave.
+---
+skill: Words in Context
+P: In 1928 the chemist Alexander Fleming noticed that bacteria had failed to grow near a patch of mold in one of his culture dishes. Fleming published his observation, but he lacked the methods to purify the mold's active substance in useful quantities, and for a decade the finding attracted little interest. Only when a team at Oxford took up the problem in the late 1930s did penicillin's medical promise begin to be ____.
+Q: Which choice completes the text with the most logical and precise word?
+A: realized
+B: questioned
+C: concealed
+D: predicted
+E: The text contrasts a decade of little interest with the Oxford team's work that made the substance usable, so penicillin's promise finally began to be fulfilled: “realized.” Fleming had already noticed the effect, so the promise was not first being predicted, and nothing suggests it was doubted or hidden.
+---
+skill: Words in Context
+P: The following text is from a short story.
+Arturo's apology arrived in the form of a casserole left on the porch with no note. His sister studied it from the doorway for a long while. It was, she decided, very like him: generous, a little burnt at the edges, and completely ____ about what it was meant to say.
+Q: Which choice completes the text with the most logical and precise word?
+A: silent
+B: emphatic
+C: accurate
+D: repetitive
+E: The casserole came with no note, so it says nothing directly about the apology: it is “silent.” “Emphatic” and “repetitive” suggest saying a great deal, and “accurate” makes no sense for something that says nothing.
+---
+skill: Words in Context
+P: Most studies of animal play focus on mammals and birds, but biologists have recently documented behavior in some octopuses that meets standard criteria for play: it is repeated, voluntary, and serves no obvious immediate purpose. In aquarium trials, several octopuses repeatedly pushed a floating bottle into a water jet and caught it as it drifted back. Because the animals were well fed and unstressed, the researchers argue that the behavior cannot be ____ as foraging or escape.
+Q: Which choice completes the text with the most logical and precise word?
+A: explained away
+B: carried out
+C: sought after
+D: set apart
+E: The researchers rule out other accounts of the bottle behavior: since the animals were fed and calm, it can't be dismissed as foraging or escape. “Explained away” means dismissed by a simpler explanation. The other phrases don't fit “cannot be ____ as foraging or escape.”
+---
+skill: Words in Context
+P: Weaving historian Amara Diallo argues that the narrow-strip cloth of West Africa should not be viewed as a technical limitation imposed by small looms. Weavers, she notes, could have built wider looms but instead chose to sew narrow strips together, a method that allowed them to ____ patterns across the finished cloth by shifting each strip slightly relative to its neighbors.
+Q: Which choice completes the text with the most logical and precise word?
+A: stagger
+B: erase
+C: duplicate
+D: conceal
+E: Shifting each strip slightly relative to the next offsets the pattern from strip to strip, which is what “stagger” means. Shifting strips doesn't erase or conceal patterns, and duplicating them would need no shifting.
+---
+skill: Words in Context
+P: Composer Dmitri Shostakovich wrote much of his music under close government scrutiny, and listeners have long debated whether passages that sound triumphant are sincere or quietly mocking. Some musicologists caution against reading every bright passage as ____, arguing that some of the composer's celebrations were simply celebrations.
+Q: Which choice completes the text with the most logical and precise word?
+A: ironic
+B: mournful
+C: original
+D: simplistic
+E: The debate is whether triumphant passages are sincere or “quietly mocking.” The musicologists warn against treating them all as mocking, that is, as “ironic,” since some were sincere. “Mournful” misses the mocking sense, and the text says nothing about originality or simplicity.
+---
+skill: Words in Context
+P: Hydrologists studying a mountain watershed found that streamflow in late summer depended less on that year's snowfall than on how quickly the snow melted. In years when warm spring storms melted the snowpack early, the water ran off quickly and streams were low by August. A deep but slow-melting snowpack, by contrast, ____ water through the dry season.
+Q: Which choice completes the text with the most logical and precise word?
+A: doled out
+B: blocked off
+C: drained away
+D: froze up
+E: A slow-melting snowpack releases water gradually, keeping streams fed through late summer. “Doled out” means given out bit by bit. “Drained away” describes the quick early runoff it is contrasted with, and the other phrases mean stopping water rather than releasing it.
+---
+skill: Words in Context
+P: The following text is from a story set in the nineteenth century. Mr. Penrose has just learned that his nephew wishes to become a painter.
+Mr. Penrose received the news with perfect composure. He did not object; he did not argue; he merely observed, in a tone of the mildest interest, that the boy's grandfather had also once had a fancy for the arts, and that it had passed. His nephew found this far more difficult to answer than any ____ would have been.
+Q: Which choice completes the text with the most logical and precise word?
+A: outburst
+B: compliment
+C: agreement
+D: silence
+E: The contrast is between the uncle's calm, mild remark and the open anger the nephew might have expected. An angry “outburst” would have been easier to answer. A compliment or agreement wouldn't need answering, and Mr. Penrose did speak, so “silence” doesn't fit the contrast.
+---
+skill: Words in Context
+P: Ants of many species lay chemical trails that lead nestmates to food. Because each ant reinforces a trail only while the food lasts, trails to exhausted sources fade within hours. This self-correcting system means that colonies need no central planner to ____ their foragers; the distribution of workers adjusts as food sources appear and disappear.
+Q: Which choice completes the text with the most logical and precise word?
+A: allocate
+B: protect
+C: outnumber
+D: recognize
+E: The text is about how workers get distributed among food sources, which normally takes a planner to assign them. “Allocate” means assign or distribute. The other words do not describe distributing workers.
+---
+skill: Words in Context
+P: Economists long assumed that people value a dollar saved the same as a dollar earned. Yet in a series of experiments, participants who were told they could avoid a $20 fee by filling out a form were far more likely to do so than participants who were told the same form would earn them a $20 rebate. Such findings suggest that losses ____ more heavily in people's decisions than equivalent gains.
+Q: Which choice completes the text with the most logical and precise word?
+A: weigh
+B: wane
+C: borrow
+D: recede
+E: People acted more to avoid a $20 loss than to gain $20, so losses count for more in their choices: they “weigh” more heavily. “Weigh … heavily” is the idiom for counting more. “Wane” and “recede” mean shrink, and “borrow” makes no sense here.
+---
+skill: Words in Context
+P: Many of Frida Kahlo's paintings place her own face at the center, staring directly at the viewer. Some art historians argue that these self-portraits are less acts of vanity than of ____: by painting herself again and again, through years of illness and surgery, Kahlo asserted control over a body she could not otherwise command.
+Q: Which choice completes the text with the most logical and precise word?
+A: self-assertion
+B: self-doubt
+C: self-indulgence
+D: self-effacement
+E: The historians say the portraits let Kahlo assert control over her body, so they are acts of “self-assertion.” “Self-indulgence” is close to the vanity reading that the historians reject, “self-effacement” means making oneself less visible, and nothing suggests doubt.
+---
+skill: Words in Context
+P: Glaciers are commonly pictured as frozen and still, but even a glacier that is losing ice can be moving forward. Ice continues to flow downhill under its own weight while melting at its lower end outpaces that flow. The glacier's front can therefore ____ even as the ice within it advances.
+Q: Which choice completes the text with the most logical and precise word?
+A: retreat
+B: thicken
+C: freeze
+D: accelerate
+E: Melting at the lower end outpaces the downhill flow, so the front of the glacier moves back even though the ice keeps flowing forward. “Retreat” captures that contrast with “advances.” The other words don't contrast with forward movement.
+---
+skill: Words in Context
+P: In the 1950s, many American cities replaced streetcar lines with buses, which needed no rails and could be rerouted easily. Transit scholar Dana Ellery argues that this flexibility had a hidden cost: because bus routes could change overnight, businesses and homeowners were less willing to invest near them. A rail line, by contrast, signaled ____, assuring investors that service would still be there in twenty years.
+Q: Which choice completes the text with the most logical and precise word?
+A: permanence
+B: efficiency
+C: modernity
+D: affordability
+E: The argument is that rails, unlike buses, can't be moved overnight, which tells investors that service will last. “Permanence” is that signal. Efficiency, modernity and affordability don't explain why service would “still be there in twenty years.”
+---
+skill: Words in Context
+P: The following text is from a short story.
+Nadia had rehearsed the speech for weeks, but when her turn came she found the audience's polite attention more unsettling than any heckling. She began too quickly, lost her place, and paused. Then, abandoning her notes, she simply told them what had happened the night the river rose. The room, which had been merely courteous, grew ____.
+Q: Which choice completes the text with the most logical and precise word?
+A: rapt
+B: restless
+C: hostile
+D: empty
+E: “Which had been merely courteous” sets up a change to something stronger than politeness once Nadia speaks from experience. “Rapt” means completely absorbed. “Restless,” “hostile” and “empty” would mean the story lost the room, which the turn in the story doesn't suggest.
+---
+skill: Words in Context
+P: Pollinators visit flowers for nectar, but many plants appear to hold back. Botanists studying a desert sage found that each flower produced only a small amount of nectar at a time and refilled slowly. Rather than a defect, the researchers argue, this ____ is a strategy: a bee that finds little nectar in one flower moves on to others, carrying pollen farther.
+Q: Which choice completes the text with the most logical and precise word?
+A: stinginess
+B: abundance
+C: fragrance
+D: fragility
+E: The flowers give only small amounts of nectar and refill slowly, which the text frames as holding back. “Stinginess” names that. “Abundance” is the opposite, and neither scent nor fragility is described.
+---
+skill: Words in Context
+P: The Brooklyn Bridge, completed in 1883, was built when engineers had limited data on how steel cables would behave under heavy, shifting loads. Its designers responded by making the bridge several times stronger than their calculations required. That ____ is one reason the bridge still carries traffic far heavier than any its builders imagined.
+Q: Which choice completes the text with the most logical and precise word?
+A: margin
+B: shortcut
+C: ornament
+D: rivalry
+E: Building the bridge several times stronger than calculations required leaves extra capacity, a safety “margin.” That extra strength explains why it carries heavier traffic. It was not a shortcut, decoration or competition.
+---
+skill: Words in Context
+P: Historian Kenji Mori observes that many accounts of the Meiji era emphasize Japan's rapid adoption of Western technology. Mori argues that such accounts ____ the selectivity of the process: officials studied railways, postal systems, and schools from several nations and adopted only those features they judged suited to Japanese conditions.
+Q: Which choice completes the text with the most logical and precise word?
+A: obscure
+B: exaggerate
+C: document
+D: celebrate
+E: Mori says the usual accounts stress how fast Japan adopted technology and lose sight of how choosy officials were. They hide that selectivity: they “obscure” it. If the accounts exaggerated, documented or celebrated selectivity, Mori would not need to point it out.
+---
+skill: Words in Context
+P: Most deep-sea fish have weak, watery muscles and slow metabolisms, traits once thought to be direct effects of cold and pressure. Marine biologists tested this idea by comparing fish species that live at the same depths but differ in whether they hunt by sight. Visual hunters had much faster metabolisms than other fish at those depths, suggesting that the slow pace of deep-sea life reflects reduced pressure to ____ prey in the dark rather than the physical environment alone.
+Q: Which choice completes the text with the most logical and precise word?
+A: pursue
+B: digest
+C: resemble
+D: illuminate
+E: Fish that hunt by sight, and so chase prey, have faster metabolisms. In the dark, most fish don't need to chase prey, so the slow pace reflects less need to “pursue” it. Digesting, resembling or lighting prey doesn't connect visual hunting to speed.
+---
+skill: Words in Context
+P: The following text is from a memoir.
+My father believed that any problem could be fixed with enough patience and the right wrench, and for most of my childhood the evidence was on his side. The truck ran, the furnace ran, the neighbor's lawnmower ran. So I was not prepared for the morning he came in from the garage, set his toolbox down, and said, quietly, that the old engine was ____.
+Q: Which choice completes the text with the most logical and precise word?
+A: beyond repair
+B: in good shape
+C: worth selling
+D: under warranty
+E: The setup stresses that the father could always fix things, and the narrator “was not prepared” for what he said next. The surprise is that something can't be fixed: it is “beyond repair.” The other choices wouldn't be a surprise or a turn in the story.
+---
+skill: Words in Context
+P: Before the 1990s, many astronomers doubted that planets were common around other stars, since none had ever been detected. The discovery of the first planets orbiting sunlike stars, followed by thousands more found by space telescopes, ____ that doubt. Current estimates suggest that most stars host at least one planet.
+Q: Which choice completes the text with the most logical and precise word?
+A: dispelled
+B: justified
+C: echoed
+D: introduced
+E: Thousands of discoveries and the estimate that most stars have planets show the earlier doubt was wrong, so the discoveries removed it: they “dispelled” it. The doubt already existed, so the discoveries didn't introduce it, and they contradicted rather than justified or echoed it.
+---
+skill: Words in Context
+P: In the 1980s, sociolinguist Penelope Eckert observed students at high schools near Detroit and found that differences in pronunciation tracked social groups more closely than family background. Students who identified with their school's academic and athletic activities used one set of vowel sounds; students oriented toward the local neighborhood used another. Speech, Eckert concluded, was not merely inherited but ____, a way of signaling which group one belonged to.
+Q: Which choice completes the text with the most logical and precise word?
+A: performed
+B: forgotten
+C: corrected
+D: borrowed
+E: Eckert's point is that students use pronunciation actively to show group membership, not just pass it down. Speech is something students do for others to see: “performed.” “Corrected” and “forgotten” don't fit signaling, and “borrowed” suggests taking from outside the group.
+---
+skill: Words in Context
+P: The following text is from a novel. Aunt Bea is visiting her nephew's new apartment.
+Aunt Bea surveyed the bare walls, the single chair, and the mattress on the floor, and said that it was all very ____. Her nephew, who knew her well, understood that she meant it was dreadful.
+Q: Which choice completes the text with the most logical and precise word?
+A: interesting
+B: shabby
+C: crowded
+D: expensive
+E: The nephew has to know his aunt well to understand that she means “dreadful,” so her word must sound polite or neutral while hiding criticism. “Interesting” works that way. “Shabby” is openly critical and would need no decoding, and the room is not crowded.
+---
+skill: Words in Context
+P: Many plants respond to being touched. Researchers who stroked the leaves of thale cress plants a few times a day found that the plants grew shorter and sturdier than untouched plants and flowered later. Because the touched plants spent more energy strengthening their stems, the researchers argue, they had less available for growth, a ____ that may help plants in windy places avoid being snapped.
+Q: Which choice completes the text with the most logical and precise word?
+A: trade-off
+B: malfunction
+C: coincidence
+D: disguise
+E: The plants gain sturdiness but lose growth because energy spent on stems is not available for height. Giving up one benefit for another is a “trade-off.” The text presents it as a useful response, not a malfunction or accident, and nothing is hidden.
+---
+skill: Words in Context
+P: Novelist and critic Toni Morrison argued that classic American novels were shaped by the presence of Black Americans even when no Black characters appeared on the page. The ____ of such characters, she suggested, was itself meaningful, revealing what white authors preferred not to confront.
+Q: Which choice completes the text with the most logical and precise word?
+A: absence
+B: complexity
+C: popularity
+D: dignity
+E: The text is about novels in which “no Black characters appeared,” and the critic says this missing presence was meaningful. That is their “absence.” The other words describe characters who are present.
+---
+skill: Words in Context
+P: In the early 2000s, many paleontologists considered birds' feathers an adaptation for flight. The discovery in China of small, flightless dinosaurs covered in simple, hairlike feathers forced a ____: feathers, it appeared, had first evolved for some other purpose, such as insulation or display, and were only later put to use in flight.
+Q: Which choice completes the text with the most logical and precise word?
+A: reconsideration
+B: celebration
+C: postponement
+D: repetition
+E: Feathered dinosaurs that could not fly contradicted the idea that feathers began as a flight adaptation, so scientists had to rethink it. That is a “reconsideration.” The other words don't describe changing a scientific view.
+---
+skill: Words in Context
+P: The Brazilian composer Chiquinha Gonzaga wrote hundreds of songs and stage works in the late nineteenth and early twentieth centuries, blending European dance forms with Afro-Brazilian rhythms. After her death in 1935, much of her work fell out of print, and many scores survived only in scattered private collections. In recent decades, archivists have gathered and digitized these scores, and musicians have ____ pieces that had not been performed in generations.
+Q: Which choice completes the text with the most logical and precise word?
+A: revived
+B: discarded
+C: concealed
+D: shortened
+E: After decades out of print, the scores were gathered and musicians began performing pieces again: they “revived” them. The other words describe losing or hiding the music, the opposite of performing long-unheard pieces.
+---
+skill: Words in Context
+P: Placebo effects are sometimes dismissed as imaginary, but researchers have measured real physical changes in patients who receive inactive treatments. In one study, patients given a saline injection they believed was a painkiller released more of the body's own pain-relieving chemicals. Such findings suggest that expectation is not ____ to healing but can be part of it.
+Q: Which choice completes the text with the most logical and precise word?
+A: incidental
+B: superior
+C: identical
+D: harmful
+E: The text says expectation can be part of healing, contrasted with a view that it is unrelated to it. “Incidental” means minor or unrelated, which makes the contrast work. Expectation can't be “superior” or “identical” to healing, and nothing says it is harmful.
+---
+skill: Words in Context
+P: The following text is from a short story. Luis has been learning to sail from his grandfather.
+His grandfather never raised his voice on the water. When Luis let the sail luff or steered too close to the wind, the old man simply lifted one finger, and Luis would ____ his mistake before the boat had lost much speed.
+Q: Which choice completes the text with the most logical and precise word?
+A: correct
+B: repeat
+C: admire
+D: explain
+E: The grandfather's lifted finger signals a mistake, and the boat loses little speed, so Luis fixes it quickly: he “corrects” it. Repeating or admiring the mistake would not save speed, and nothing suggests he explains anything.
+---
+skill: Words in Context
+P: Large wind farms were once expected to have little effect on local weather. Measurements around several wind farms in Texas, however, showed that nighttime temperatures near the turbines were slightly higher than in surrounding areas. The turbines, researchers concluded, ____ the air, pulling warmer air from higher up down toward the ground.
+Q: Which choice completes the text with the most logical and precise word?
+A: mix
+B: cool
+C: purify
+D: calm
+E: Pulling warmer air from above down toward the ground stirs the layers together: the turbines “mix” the air. The text reports warmer nights, so “cool” is wrong, and nothing concerns cleaning or calming the air.
+---
+skill: Words in Context
+P: Linguists once regarded sign languages as gestural versions of spoken languages. William Stokoe's research in the 1960s showed that American Sign Language has its own grammar, built from handshapes, locations, and movements that combine according to consistent rules. His findings ____ the idea that ASL was simply English expressed with the hands.
+Q: Which choice completes the text with the most logical and precise word?
+A: undermined
+B: inspired
+C: supported
+D: preceded
+E: Stokoe showed ASL has its own grammar, which contradicts the idea that it is “simply English expressed with the hands.” His findings weakened that idea: they “undermined” it. The idea existed before and was opposed, not inspired or supported.
+---
+skill: Words in Context
+P: Lichens grow so slowly on rock surfaces, sometimes less than a millimeter a year, that geologists use them to estimate how long a surface has been exposed. The method works only where growth rates have been ____ against surfaces of known age, such as dated gravestones or buildings.
+Q: Which choice completes the text with the most logical and precise word?
+A: calibrated
+B: accelerated
+C: disguised
+D: abandoned
+E: Comparing lichen growth with surfaces of known age sets the scale for the method, which is what “calibrated” means. The text gives no reason to think rates are sped up, hidden or abandoned.
+---
+skill: Words in Context
+P: In her study of Victorian letter writing, historian Clara Vint found that correspondents often apologized for brief notes and promised fuller letters later. Vint argues that these apologies were largely ____: writers rarely sent the promised letters, and the apology itself had become a polite way to open a short message.
+Q: Which choice completes the text with the most logical and precise word?
+A: formulaic
+B: heartfelt
+C: impolite
+D: unprecedented
+E: The apologies had become a standard polite opening rather than sincere promises, which makes them routine: “formulaic.” “Heartfelt” is the opposite reading, the apologies were polite, and they were common, not unprecedented.
+---
+skill: Words in Context
+P: Many cities plant trees along streets to cool neighborhoods in summer. A study of tree cover in Madison, Wisconsin, found that the cooling effect was ____ to neighborhoods with dense canopies: blocks with only scattered trees were nearly as hot as blocks with none.
+Q: Which choice completes the text with the most logical and precise word?
+A: confined
+B: unrelated
+C: harmful
+D: introduced
+E: Cooling showed up only on blocks with dense canopies, so the effect was limited to them: “confined to.” The study found a link, so “unrelated” is wrong, and nothing suggests the trees were harmful.
+---
+skill: Words in Context
+P: The following text is from a story set in the early twentieth century. Anna has just been offered a position as a governess.
+Anna accepted at once, with a promptness that surprised even herself. Only on the walk home did she begin to consider the distance, the strangers, the long winter; and by the time she reached her door, her resolve had begun to ____.
+Q: Which choice completes the text with the most logical and precise word?
+A: waver
+B: harden
+C: sparkle
+D: return
+E: Anna accepted quickly, then started thinking of the difficulties, so her determination grew less steady: it began to “waver.” “Harden” would mean the opposite, and her resolve hadn't left, so it couldn't “return.”
+---
+skill: Words in Context
+P: Ecologist Suzanne Simard's research suggested that trees in a forest can exchange carbon through underground networks of fungi. Some later researchers have argued that the evidence for such exchange is ____: many studies found only small transfers, and few were conducted in mature forests rather than in seedlings or greenhouses.
+Q: Which choice completes the text with the most logical and precise word?
+A: thin
+B: overwhelming
+C: fabricated
+D: obsolete
+E: The later researchers point to small transfers and few studies in mature forests, so the evidence is limited, or “thin.” That doesn't mean the evidence was invented or outdated, and “overwhelming” is the opposite.

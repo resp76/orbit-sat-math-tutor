@@ -6,10 +6,11 @@ Newest first. Add an entry for every app change.
 
 - Practice → Timed practice now works in Reading & Writing: one 27-question module in 32 minutes, or the full 54-question section in two modules, like the digital SAT. Module 2 is harder with 18 or more right in Module 1 (Scoreleap's cutoff), easier otherwise.
 - Each module follows the SAT domain mix (8 Craft & Structure, 7 Information & Ideas, 7 Conventions, 5 Expression of Ideas), grouped by question type in the real test's order, easier first within each group. Passages show on every question and in the review.
-- Labeled a practice test with no predicted score: most passages are shorter than the SAT's, so the results page says the real test will feel harder.
+- 300 new SAT-length Reading & Writing questions (RW-1401 to RW-1700) for the timed tests: one passage each, median 60 words and up to 122 (the drill bank's median is 32), across all 11 skills in SAT proportions. Module 1 and the harder Module 2 use them; the easier Module 2 uses drill questions. They stay out of everyday practice so tests remain new, and come back through review and the mistake journal. Source and format: `tools/reading-writing/sat-length/`.
+- Labeled a practice test with no predicted score until results can be compared with real SAT scores.
 - Needs the Full SAT pass; a Math-only pass gets an upgrade prompt. Past tests and progress show each subject's tests separately. Tests saved before today count as Math.
 - Only one timed test runs at a time; switching subjects mid-test shows a link back to it.
-- Landing page and pass dialog mention timed Reading & Writing. Service worker cache is now `orbit-tutor-v9-rw-timed`.
+- Landing page and pass dialog mention timed Reading & Writing; the landing page now counts 1,700 Reading & Writing questions. Service worker cache is now `orbit-tutor-v9-rw-timed`.
 
 ## 2026-12-04 — Two Season Passes: Full SAT $39 and Math-only $29
 
