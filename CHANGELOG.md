@@ -9,6 +9,14 @@ Newest first. Add an entry for every app change.
 - 530 questions had giveaway wrong answers rewritten before release; review and originality check in `docs/READING_WRITING_PROVENANCE.md`.
 - Timed modules stay Math-only for now. The free tier's 10 questions a day are shared across both subjects; the Season Pass covers both.
 
+## 2026-12-04 — Question bank grows to 1,400
+
+- Added 654 generated questions (487 multiple choice, 167 grid-in) from 61 new templates in `tools/generate-questions.mjs` (a third and a fourth pass). The bank is now Algebra 490, Advanced Math 490, Problem-Solving and Data Analysis 210, Geometry and Trigonometry 210, which matches the digital SAT's 35/35/15/15 weighting. Difficulty: 306 foundation, 695 medium, 399 advanced.
+- New skills include number of solutions, linear equations in two variables, interpreting linear models, perpendicular lines, systems of inequalities, solving formulas for a variable, compound inequalities, comparing linear rates, discriminants, factoring, the remainder theorem, rational exponents, compound interest, exponential models, line-and-parabola systems, completing the square, rational expressions, function shifts, radicals, reverse percents, combined means, sampling estimates, density, polygon angles, cone and sphere volume, special right triangles and scale factors.
+- Every answer was re-solved by a separate script that reads only the question text (0 mismatches), and the new questions were compared with 632 official Question Bank items (see `docs/QUESTION_PROVENANCE.md`).
+- The earlier 580 generated questions are byte-for-byte unchanged, so saved progress and review history still match.
+- Landing page now says 1,400 questions. Service worker cache is now `orbit-tutor-v8-1400-questions`.
+
 ## 2026-12-04 — Originality check on the hand-written questions
 
 - Compared all 166 questions in `app.js` against 1,079 official SAT math questions from College Board's Question Bank. None was copied. Rewrote 4 questions and 2 templates (10 more items) whose setup was close to an official question; answers, difficulty and skills are unchanged. Details in `docs/QUESTION_PROVENANCE.md`.
