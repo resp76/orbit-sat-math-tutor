@@ -433,8 +433,8 @@ const sameExact = (a, b) => a[0] === b[0] && a[1] === b[1];
 const SPR_EXCLUDE = new Set(['Circle area', 'Volume', 'Arc length']); // π answers can't be typed into the SAT answer box
 const keyOf = q => q.prompt + (q.figure ? JSON.stringify(q.figure) : '');
 
-function buildSpr(domain, prefix, total, keys) {
-  const templates = [...T[domain], ...(T2[domain] || [])].filter(([skill]) => !SPR_EXCLUDE.has(skill)), out = [];
+function buildSpr(domain, prefix, total, keys, templates = [...T[domain], ...(T2[domain] || [])].filter(([skill]) => !SPR_EXCLUDE.has(skill))) {
+  const out = [];
   templates.forEach(([skill, difficulty, rule, make], t) => {
     const per = Math.floor(total / templates.length) + (t < total % templates.length ? 1 : 0);
     let made = 0, tries = 0;
@@ -481,6 +481,332 @@ for (const q of extra) {
   }
 }
 
+// ---------- Third pass (2026-12-04): grow the bank to 1,000 ----------
+// Adds 254 questions to Algebra and Advanced Math, the two domains the digital SAT weights most (about 35% each).
+// Runs after the second pass, so every earlier question keeps its exact content and ID.
+// Every template is written from scratch for Scoreleap; none starts from an official question (see docs/QUESTION_PROVENANCE.md).
+
+// A reduced fraction with the sign on the numerator: sfrac(3, -6) → '-1/2'.
+const sfrac = (n, d) => (d < 0 ? frac(-n, -d) : frac(n, d));
+const lin = (m, b) => `${m === 1 ? '' : m === -1 ? '−' : m < 0 ? `−${-m}` : m}x${term(b)}`;
+const coef = (a, v) => (a === 1 ? v : a === -1 ? `−${v}` : `${a < 0 ? `−${-a}` : a}${v}`);
+const poly = cs => { // [a, b, c] → 'ax² + bx + c', skipping zero terms
+  const vars = ['x³', 'x²', 'x', ''].slice(4 - cs.length);
+  let out = '';
+  cs.forEach((c, i) => {
+    if (!c) return;
+    const body = vars[i] ? (Math.abs(c) === 1 ? vars[i] : `${Math.abs(c)}${vars[i]}`) : `${Math.abs(c)}`;
+    out += out ? ` ${c < 0 ? '−' : '+'} ${body}` : `${c < 0 ? '−' : ''}${body}`;
+  });
+  return out || '0';
+};
+const factor = (u, v) => `${u === 1 ? 'x' : `${u}x`}${term(v)}`; // ux + v
+const point = (x, y) => `(${x}, ${y})`;
+
+const T3 = {
+  algebra: [
+    ['Linear equations with fractions', 'medium', 'Clearing fractions: multiply every term by a common denominator, or add the fractions using one.', () => {
+      const [a, b] = pick([[2, 3], [3, 6], [2, 4], [4, 6], [3, 4], [2, 6], [3, 5], [4, 12], [5, 10]]), L = a * b / gcd(a, b), x = L * int(1, 6), c = x / a + x / b;
+      return { prompt: `If x/${a} + x/${b} = ${c}, what is the value of x?`, answer: x,
+        wrong: [[c * (a + b), `Fractions don’t add by adding denominators: x/${a} + x/${b} is not x/${a + b}.`], [c * a, `That ignores the x/${b} term. Both fractions contain x.`], [c * b, `That ignores the x/${a} term. Both fractions contain x.`]],
+        hint: `Multiply every term by ${L} to clear the fractions.`, explanation: `Multiplying by ${L}: ${coef(L / a, 'x')} + ${coef(L / b, 'x')} = ${c * L}, so ${coef(L / a + L / b, 'x')} = ${c * L} and x = ${x}.` };
+    }],
+    ['Number of solutions', 'advanced', 'Counting solutions: after simplifying, different x-coefficients give one solution; same x-coefficients give none if the constants differ and infinitely many if they match.', () => {
+      const a = int(2, 7), b = int(-6, 6), c = int(-9, 9), kind = pick(['one', 'none', 'many']); if (!b) return null;
+      const left = a * b + c, e = kind === 'one' ? a + pick([-1, 1, 2]) : a, d = kind === 'many' ? left : left + pick([-5, -3, -2, 2, 4, 7]);
+      if (e === 0) return null;
+      const labels = { one: 'Exactly one', none: 'No solution', many: 'Infinitely many', two: 'Exactly two' };
+      const why = {
+        one: 'Exactly one solution needs different x-coefficients after simplifying. Here they match.',
+        none: kind === 'many' ? 'The constants match too, so every x works.' : `The x-coefficients differ (${a} and ${e}), so the lines cross exactly once.`,
+        many: kind === 'none' ? `The constants differ (${left} and ${d}), so no x makes the sides equal.` : 'Infinitely many needs both sides to be identical after simplifying.',
+        two: 'A linear equation can’t have exactly two solutions. It has zero, one or infinitely many.'
+      };
+      return { prompt: `How many values of x satisfy ${a}(x${term(b)})${term(c)} = ${lin(e, d)}?`, answer: labels[kind],
+        wrong: Object.keys(labels).filter(k => k !== kind).map(k => [labels[k], why[k]]),
+        hint: 'Distribute and combine terms on the left, then compare the two sides.',
+        explanation: `The left side simplifies to ${lin(a, left)}. ${kind === 'one' ? `The x-coefficients ${a} and ${e} differ, so there is exactly one solution.` : kind === 'none' ? `Both sides have ${a}x, but the constants ${left} and ${d} differ, so there is no solution.` : 'Both sides are identical, so every value of x works: infinitely many solutions.'}` };
+    }],
+    ['Linear equations in two variables', 'medium', 'Linear equation in two variables: when one quantity is known, substitute it and solve for the other.', () => {
+      const ctx = pick([
+        { s: (p, q, n, T) => `A florist uses ${p} roses in each small bouquet and ${q} roses in each large bouquet. She used ${T} roses to make ${n} small bouquets and some large bouquets. How many large bouquets did she make?`, unit: 'roses', small: 'small bouquets', big: 'large bouquets' },
+        { s: (p, q, n, T) => `A robotics club sells stickers for $${p} each and T-shirts for $${q} each. It made $${T} by selling ${n} stickers and some T-shirts. How many T-shirts did it sell?`, unit: 'dollars', small: 'stickers', big: 'T-shirts' },
+        { s: (p, q, n, T) => `A delivery driver spends ${p} minutes at each apartment stop and ${q} minutes at each office stop. One shift had ${T} minutes of stops, including ${n} apartment stops. How many office stops were there?`, unit: 'minutes', small: 'apartment stops', big: 'office stops' }
+      ]);
+      const p = int(2, 6), q = p + int(2, 9), n = int(3, 15), L = int(2, 12), T = p * n + q * L;
+      return { prompt: ctx.s(p, q, n, T), answer: L,
+        wrong: [[L + n, `That’s the total number of ${ctx.small} and ${ctx.big} together.`], [Math.round(T / q), `You divided all ${T} ${ctx.unit} by ${q} without first taking out the ${p * n} used by the ${ctx.small}.`], [L + 1, SLIP]],
+        hint: `Write ${p}(${n}) + ${q}L = ${T}.`, explanation: `${p}(${n}) = ${p * n}, so ${q}L = ${T} − ${p * n} = ${q * L} and L = ${L}.` };
+    }],
+    ['Interpreting linear models', 'medium', 'Linear model y = b + mx: m is the change in y for each 1-unit increase in x, and b is the value of y when x = 0.', () => {
+      const ctx = pick([
+        { v: 'C', x: 'h', desc: 'gives the cost C, in dollars, to rent a kayak for h hours', m: [5, 12], b: [10, 30], slope: m => `The rental costs $${m} for each hour`, int: b => `The rental has a flat charge of $${b} before any hours are added`, x1: 'The kayak is rented for that many hours', x2: n => `Renting for 1 hour costs $${n} in total` },
+        { v: 'R', x: 'd', desc: 'gives the total number of pages R of a novel that a student has read d days after starting a daily reading plan', m: [12, 40], b: [20, 90], slope: m => `The student reads ${m} pages each day`, int: b => `The student had read ${b} pages before starting the plan`, x1: 'The reading plan lasts that many days', x2: n => `After 1 day the student has read ${n} pages` },
+        { v: 'H', x: 'd', desc: 'gives the height H, in centimeters, of a bamboo shoot d days after it was first measured', m: [3, 9], b: [12, 40], slope: m => `The shoot grows ${m} centimeters each day`, int: b => `The shoot was ${b} centimeters tall when first measured`, x1: 'The shoot was measured for that many days', x2: n => `The shoot is ${n} centimeters tall after 1 day` },
+        { v: 'P', x: 'n', desc: 'gives the price P, in dollars, a print shop charges for an order of n posters', m: [2, 8], b: [15, 45], slope: m => `Each poster adds $${m} to the price`, int: b => `Every order has a $${b} setup charge`, x1: 'The order contains that many posters', x2: n => `One poster costs $${n} in total` },
+        { v: 'E', x: 't', desc: 'gives the elevation E, in feet, of a hiker t hours after she starts walking down a mountain', m: [-450, -150], b: [2000, 4000], slope: m => `The hiker descends ${-m} feet each hour`, int: b => `The hiker started at an elevation of ${b} feet`, x1: 'The hike down takes that many hours', x2: n => `After 1 hour the hiker is at ${n} feet` }
+      ]);
+      const step = ctx.v === 'E' ? 50 : 1;
+      const m = step * int(ctx.m[0] / step, ctx.m[1] / step), b = step * int(ctx.b[0] / step, ctx.b[1] / step), ask = pick(['slope', 'int']);
+      const eq = `${ctx.v} = ${b} ${m < 0 ? '−' : '+'} ${Math.abs(m)}${ctx.x}`, num = ask === 'slope' ? Math.abs(m) : b;
+      const right = ask === 'slope' ? ctx.slope(m) : ctx.int(b);
+      return { prompt: `The equation ${eq} ${ctx.desc}. What is the best interpretation of ${num} in this context?`, answer: right,
+        wrong: [[ask === 'slope' ? ctx.int(m < 0 ? -m : m) : ctx.slope(m < 0 ? -b : b), ask === 'slope' ? `${num} is multiplied by ${ctx.x}, so it changes as ${ctx.x} grows. It’s a rate, not a starting amount.` : `${num} stands alone, not multiplied by ${ctx.x}, so it’s the starting value, not a rate.`],
+          [ctx.x1, `${ctx.x} is the input. The question asks what the number ${num} means.`], [ctx.x2(b + m), `That’s the value of ${ctx.v} when ${ctx.x} = 1, which is ${b} ${m < 0 ? '−' : '+'} ${Math.abs(m)} = ${b + m}.`]],
+        hint: `Ask what happens to ${ctx.v} when ${ctx.x} goes up by 1, and what ${ctx.v} is when ${ctx.x} = 0.`,
+        explanation: ask === 'slope' ? `${Math.abs(m)} is the coefficient of ${ctx.x}: each 1-unit increase in ${ctx.x} changes ${ctx.v} by ${m}. ${right}.` : `When ${ctx.x} = 0, ${ctx.v} = ${b}, so ${b} is the starting value. ${right}.` };
+    }],
+    ['Linear functions from two values', 'medium', 'A linear function changes by the same amount (the slope) for every 1-unit change in x.', () => {
+      const m = pick([-5, -4, -3, -2, 2, 3, 4, 5, 6]), b = int(-12, 12), x1 = int(0, 4), x2 = x1 + int(2, 5), x3 = x2 + int(2, 8), f = x => m * x + b;
+      return { prompt: `A linear function f has f(${x1}) = ${f(x1)} and f(${x2}) = ${f(x2)}. What is f(${x3})?`, answer: f(x3),
+        wrong: [[m, `${m} is the slope. Use it to find f(${x3}).`], [b, `${b} is f(0), the y-intercept.`], [f(x2) + m * (x3 - x2) * -1, `Sign slip: going from x = ${x2} to x = ${x3} changes f by ${m} × ${x3 - x2} = ${m * (x3 - x2)}.`]],
+        hint: 'Find the slope from the two given values first.', explanation: `Slope = (${f(x2)} − ${paren(f(x1))}) ÷ (${x2} − ${x1}) = ${m}. f(${x3}) = f(${x2}) + ${paren(m)} × ${x3 - x2} = ${f(x2)}${term(m * (x3 - x2))} = ${f(x3)}.` };
+    }],
+    ['Slope from standard form', 'foundation', 'Standard form ax + by = c rearranges to y = −(a/b)x + c/b, so the slope is −a/b.', () => {
+      const a = int(1, 9) * pick([1, -1]), b = int(2, 9) * pick([1, -1]), c = int(-24, 24);
+      if (gcd(a, b) !== 1 || !c) return null;
+      return { prompt: `What is the slope of the line ${a < 0 ? '−' : ''}${Math.abs(a) === 1 ? '' : Math.abs(a)}x ${b < 0 ? '−' : '+'} ${Math.abs(b)}y = ${c < 0 ? `−${-c}` : c}?`, answer: sfrac(-a, b),
+        wrong: [[sfrac(a, b), 'Sign slip: moving the x-term to the other side changes its sign.'], [sfrac(-b, a), 'Upside down: divide the x-coefficient by the y-coefficient, not the reverse.'], [sfrac(c, b), `${sfrac(c, b)} is the y-intercept, c ÷ b.`]],
+        hint: 'Solve for y and read the coefficient of x.', explanation: `Moving the x-term gives ${coef(b, 'y')} = ${lin(-a, c)}. Dividing by ${paren(b)}, the coefficient of x is ${paren(-a)} ÷ ${paren(b)} = ${sfrac(-a, b)}, so the slope is ${sfrac(-a, b)}.` };
+    }],
+    ['Perpendicular lines', 'medium', 'Perpendicular slopes are negative reciprocals: if one slope is m, the other is −1/m.', () => {
+      const p = int(1, 7) * pick([1, -1]), q = int(1, 6), c = int(-10, 10); if (gcd(p, q) !== 1 || Math.abs(p) === q) return null;
+      const m = sfrac(p, q);
+      return { prompt: `Line ℓ is defined by y = ${q === 1 ? `${p < 0 ? '−' : ''}${Math.abs(p) === 1 ? '' : Math.abs(p)}x` : `(${p < 0 ? '−' : ''}${Math.abs(p)}/${q})x`}${term(c)}. Line k is perpendicular to line ℓ. What is the slope of line k?`, answer: sfrac(-q, p),
+        wrong: [[m, 'That’s the slope of a parallel line. Perpendicular slopes are negative reciprocals.'], [sfrac(q, p), 'You took the reciprocal but kept the sign. Perpendicular slopes have opposite signs.'], [sfrac(-p, q), 'You changed the sign but forgot to take the reciprocal.']],
+        hint: 'Flip the slope and change its sign.', explanation: `Line ℓ has slope ${m}. The negative reciprocal is ${sfrac(-q, p)}.` };
+    }],
+    ['Systems in context', 'medium', 'Translate the situation into two equations, one for the count and one for the total, then solve the system.', () => {
+      const ctx = pick([
+        { s: (n, a, b, T) => `A bike shop rented out ${n} bikes in one day. Standard bikes rent for $${a} and electric bikes rent for $${b}. The rentals brought in $${T}. How many electric bikes were rented?`, unit: 'dollars', r: [12, 25, 5, 20] },
+        { s: (n, a, b, T) => `A farm stand sold ${n} baskets of fruit. Plum baskets cost $${a} and peach baskets cost $${b}. Sales totaled $${T}. How many peach baskets were sold?`, unit: 'dollars', r: [4, 9, 1, 6] },
+        { s: (n, a, b, T) => `A choir bought ${n} folders for its music. Plain folders cost $${a} and folders with a pocket cost $${b}. The order cost $${T}. How many folders with a pocket did the choir buy?`, unit: 'dollars', r: [2, 5, 1, 4] }
+      ]);
+      const a = int(ctx.r[0], ctx.r[1]), b = a + int(ctx.r[2], ctx.r[3]), x = int(4, 20), y = int(3, 18), n = x + y, T = a * x + b * y;
+      return { prompt: ctx.s(n, a, b, T), answer: y,
+        wrong: [[x, `That’s the number of the $${a} kind. The question asks about the $${b} kind.`], [Math.round(T / b), `You divided the total by ${b} as if every item were the ${b} kind.`], [n - y + 1, SLIP]],
+        hint: `Let x be the number at $${a} and y the number at $${b}: x + y = ${n} and ${a}x + ${b}y = ${T}.`, explanation: `Substitute x = ${n} − y: ${a}(${n} − y) + ${b}y = ${T}, so ${coef(b - a, 'y')} = ${T - a * n} and y = ${y}.` };
+    }],
+    ['Systems by substitution', 'foundation', 'Substitution: when one equation gives y in terms of x, replace y in the other equation.', () => {
+      const m = int(-4, 5), b = int(-8, 8), p = int(1, 6), q = int(1, 4), x = int(-6, 9); if (!m || p + q * m === 0) return null;
+      const y = m * x + b, r = p * x + q * y;
+      return { prompt: `If y = ${lin(m, b)} and ${coef(p, 'x')} + ${coef(q, 'y')} = ${r}, what is the value of x?`, answer: x,
+        wrong: [[y, 'That’s the value of y. The question asks for x.'], [-x, SIGN], [x + 2, SLIP]],
+        hint: `Replace y with ${lin(m, b)} in the second equation.`, explanation: `${coef(p, 'x')} + ${q === 1 ? '' : q}(${lin(m, b)}) = ${r} gives ${lin(p + q * m, q * b)} = ${r}, so x = ${x}.` };
+    }],
+    ['Inequalities in context', 'medium', 'When an inequality asks for a greatest whole number of items, solve it and round down, since rounding up breaks the limit.', () => {
+      const ctx = pick([
+        { s: (W, w, b) => `A student has ${W} minutes to study tonight. She spends ${w} minutes reviewing notes, then works practice problems that take ${b} minutes each. What is the greatest number of practice problems she can finish?`, what: 'problems', base: 'review time', u: 'minutes', r: [4, 15, 5, 20, 15, 45] },
+        { s: (W, w, b) => `A phone has ${W} gigabytes of free storage. A system update will use ${w} gigabytes, and each downloaded movie uses ${b} gigabytes. After the update, what is the greatest number of movies that can be downloaded?`, what: 'movies', base: 'update', u: 'gigabytes', r: [2, 6, 4, 15, 3, 12] },
+        { s: (W, w, b) => `A shelf is ${W} centimeters long. A decorative bookend takes up ${w} centimeters, and each binder is ${b} centimeters thick. What is the greatest number of binders that fit on the shelf with the bookend?`, what: 'binders', base: 'bookend', u: 'centimeters', r: [3, 9, 6, 30, 8, 25] }
+      ]);
+      const b = int(ctx.r[0], ctx.r[1]), n = int(ctx.r[2], ctx.r[3]), w = int(ctx.r[4], ctx.r[5]), W = w + b * n + int(1, b - 1);
+      return { prompt: ctx.s(W, w, b), answer: n,
+        wrong: [[n + 1, `${n + 1} ${ctx.what} need ${b * (n + 1)} ${ctx.u}, which goes over the limit with the ${ctx.base}. Round down, not up.`], [Math.floor(W / b), `You left out the ${ctx.base}’s ${w} ${ctx.u}.`], [n - 1, `${n} ${ctx.what} still fit, so ${n - 1} isn’t the greatest number.`]],
+        hint: `Write ${w} + ${b}n ≤ ${W}.`, explanation: `${b}n ≤ ${W - w}, so n ≤ ${((W - w) / b).toFixed(2)}. The greatest whole number is ${n}.` };
+    }],
+    
+['Systems of inequalities', 'advanced', 'A point is a solution to a system of inequalities only if it makes every inequality true.', () => {
+      const m1 = pick([-3, -2, -1, 1, 2, 3]), b1 = int(-5, 5), m2 = pick([-3, -2, -1, 1, 2, 3]), b2 = int(-2, 8); if (m1 === m2) return null;
+      const s1 = pick(['>', '≥']), s2 = pick(['<', '≤']);
+      const ok1 = (x, y) => (s1 === '>' ? y > m1 * x + b1 : y >= m1 * x + b1), ok2 = (x, y) => (s2 === '<' ? y < m2 * x + b2 : y <= m2 * x + b2);
+      const pts = []; for (let x = -5; x <= 5; x++) for (let y = -8; y <= 12; y++) pts.push([x, y]);
+      const good = pts.filter(([x, y]) => ok1(x, y) && ok2(x, y)), f1 = pts.filter(([x, y]) => !ok1(x, y) && ok2(x, y)), f2 = pts.filter(([x, y]) => ok1(x, y) && !ok2(x, y)), f12 = pts.filter(([x, y]) => !ok1(x, y) && !ok2(x, y));
+      if (!good.length || !f1.length || !f2.length || !f12.length) return null;
+      const [g, a, c, d] = [pick(good), pick(f1), pick(f2), pick(f12)];
+      return { prompt: `Which point (x, y) is a solution to the system y ${s1} ${lin(m1, b1)} and y ${s2} ${lin(m2, b2)}?`, answer: point(...g),
+        wrong: [[point(...a), `It satisfies the second inequality but not y ${s1} ${lin(m1, b1)}: at x = ${a[0]}, ${lin(m1, b1)} = ${m1 * a[0] + b1}.`], [point(...c), `It satisfies the first inequality but not y ${s2} ${lin(m2, b2)}: at x = ${c[0]}, ${lin(m2, b2)} = ${m2 * c[0] + b2}.`], [point(...d), 'It fails both inequalities.']],
+        hint: 'Substitute each point into both inequalities.', explanation: `At ${point(...g)}: ${lin(m1, b1)} = ${m1 * g[0] + b1} and ${lin(m2, b2)} = ${m2 * g[0] + b2}, so y = ${g[1]} makes both inequalities true.` };
+    }],
+    ['Solving for a variable in a formula', 'medium', 'Isolating a variable: undo the operations around it in reverse order, doing the same thing to both sides.', () => {
+      const f = pick([
+        ['A cyclist’s distance is d = rt, where r is speed and t is time. Which equation gives t in terms of d and r?', 't = d/r', [['t = dr', 'Multiplying by r undoes nothing. Divide both sides by r.'], ['t = r/d', 'Upside down: dividing both sides of d = rt by r gives t = d/r.'], ['t = d − r', 'r multiplies t, so undo it by dividing, not subtracting.']]],
+        ['The perimeter of a rectangle is P = 2L + 2W. Which equation gives W in terms of P and L?', 'W = (P − 2L)/2', [['W = P − 2L', 'You subtracted 2L but still need to divide by 2.'], ['W = (P + 2L)/2', 'Sign slip: subtract 2L from both sides.'], ['W = P/2 − 2L', 'Dividing by 2 must divide both terms: (P − 2L)/2 = P/2 − L.']]],
+        ['A taxi fare is F = 3 + 2m, where m is the number of miles. Which equation gives m in terms of F?', 'm = (F − 3)/2', [['m = F/2 − 3', 'Undo the + 3 first, then divide by 2.'], ['m = (F + 3)/2', 'Sign slip: subtract 3 from both sides.'], ['m = 2F − 3', 'Divide by 2; don’t multiply.']]],
+        ['Temperature converts by F = (9/5)C + 32. Which equation gives C in terms of F?', 'C = (5/9)(F − 32)', [['C = (9/5)(F − 32)', 'Undo multiplying by 9/5 by multiplying by its reciprocal, 5/9.'], ['C = (5/9)F − 32', 'Subtract 32 before multiplying by 5/9.'], ['C = (5/9)(F + 32)', 'Sign slip: subtract 32 from both sides.']]],
+        ['The area of a triangle is A = (1/2)bh. Which equation gives h in terms of A and b?', 'h = 2A/b', [['h = A/(2b)', 'Undo the 1/2 by multiplying by 2, so the 2 goes with A.'], ['h = 2Ab', 'Divide by b; don’t multiply.'], ['h = A/b', 'You forgot to undo the 1/2. Multiply both sides by 2.']]],
+        ['Simple interest is I = Prt. Which equation gives r in terms of I, P and t?', 'r = I/(Pt)', [['r = IPt', 'Divide by P and t; don’t multiply.'], ['r = Pt/I', 'Upside down: r = I ÷ (Pt).'], ['r = I − Pt', 'P and t multiply r, so undo them by dividing.']]],
+        ['A line is given by y = mx + b. Which equation gives x in terms of y, m and b?', 'x = (y − b)/m', [['x = y/m − b', 'Subtract b before dividing by m.'], ['x = (y + b)/m', 'Sign slip: subtract b from both sides.'], ['x = m(y − b)', 'Divide by m; don’t multiply.']]],
+        ['The volume of a box is V = LWH. Which equation gives H in terms of V, L and W?', 'H = V/(LW)', [['H = VLW', 'Divide by L and W; don’t multiply.'], ['H = LW/V', 'Upside down: H = V ÷ (LW).'], ['H = V − LW', 'L and W multiply H, so undo them by dividing.']]],
+        ['The average of two numbers is A = (p + q)/2. Which equation gives q in terms of A and p?', 'q = 2A − p', [['q = A − p', 'Multiply both sides by 2 before subtracting p.'], ['q = 2A + p', 'Sign slip: subtract p from both sides.'], ['q = 2(A − p)', 'Multiply A by 2 first, then subtract p: 2A − p.']]]
+      ]);
+      return { prompt: f[0], answer: f[1], wrong: f[2], hint: 'Undo the operations around the variable in reverse order.', explanation: `Isolating the variable gives ${f[1]}.` };
+    }],
+    ['Linear equations with distribution', 'advanced', 'Distributive property: a negative factor multiplies every term inside the parentheses, so −c(x + d) = −cx − cd.', () => {
+      const a = int(2, 9), c = int(1, 8), b = int(-6, 9), d = int(1, 9), x = int(-5, 10); if (a === c) return null;
+      const e = a * (x - b) - c * (x + d), wrongX = (e + a * b - c * d) / (a - c);
+      return { prompt: `If ${a}(x${term(-b)}) − ${c}(x + ${d}) = ${e}, what is the value of x?`, answer: x,
+        wrong: [[Number.isInteger(wrongX) ? wrongX : x + 3, `The minus sign multiplies both terms: −${c}(x + ${d}) = −${c}x − ${c * d}, not −${c}x + ${c * d}.`], [-x, SIGN], [x - 2, SLIP]],
+        hint: 'Distribute both products, keeping the minus sign with the second one.', explanation: `${a}x${term(-a * b)} − ${c}x − ${c * d} = ${e}, so ${lin(a - c, -a * b - c * d)} = ${e} and x = ${x}.` };
+    }],
+    ['Systems: value of an expression', 'advanced', 'Shortcut: when the question asks for a combination like ax + by, look for a way to add or subtract the given equations to get it directly.', () => {
+      const p1 = int(1, 7), q1 = int(1, 7), p2 = int(1, 7), q2 = int(1, 7), x = int(-4, 8), y = int(-4, 8);
+      if (p1 * q2 === p2 * q1 || (p1 === p2 && q1 === q2)) return null;
+      const r1 = p1 * x + q1 * y, r2 = p2 * x + q2 * y, op = pick(['+', '−']);
+      const P = op === '+' ? p1 + p2 : p1 - p2, Q = op === '+' ? q1 + q2 : q1 - q2; if (P <= 0 || Q <= 0) return null;
+      const ans = op === '+' ? r1 + r2 : r1 - r2;
+      return { prompt: `If ${coef(p1, 'x')} + ${coef(q1, 'y')} = ${r1} and ${coef(p2, 'x')} + ${coef(q2, 'y')} = ${r2}, what is the value of ${coef(P, 'x')} + ${coef(Q, 'y')}?`, answer: ans,
+        wrong: [[op === '+' ? r1 - r2 : r1 + r2, `${op === '+' ? 'Add' : 'Subtract'} the equations: ${coef(P, 'x')} + ${coef(Q, 'y')} comes from ${op === '+' ? 'adding' : 'subtracting'} them.`], [x + y, `${x + y} is x + y. The question asks for ${coef(P, 'x')} + ${coef(Q, 'y')}.`], [P * y + Q * x, 'You swapped the values of x and y.']],
+        hint: `Try ${op === '+' ? 'adding' : 'subtracting'} the two equations.`, explanation: `${op === '+' ? 'Adding' : 'Subtracting'} the equations gives ${coef(P, 'x')} + ${coef(Q, 'y')} = ${r1} ${op} ${paren(r2)} = ${ans}. (Solving fully gives x = ${x}, y = ${y}.)` };
+    }],
+    ['Rate of change in context', 'foundation', 'Rate of change = (change in the quantity) ÷ (change in time).', () => {
+      const ctx = pick([
+        { s: (t1, v1, t2, v2) => `A weather balloon rises at a constant rate. It is ${v1} feet above the ground ${t1} minutes after launch and ${v2} feet above the ground ${t2} minutes after launch. How many feet does it rise each minute?`, u: 'feet' },
+        { s: (t1, v1, t2, v2) => `Enrollment in an online course grows at a constant rate. It had ${v1} students on day ${t1} and ${v2} students on day ${t2}. How many students enroll each day?`, u: 'students' },
+        { s: (t1, v1, t2, v2) => `A 3D printer adds material at a constant rate. After ${t1} minutes the part weighs ${v1} grams, and after ${t2} minutes it weighs ${v2} grams. How many grams does the printer add each minute?`, u: 'grams' }
+      ]);
+      const r = int(3, 60), t1 = int(1, 6), t2 = t1 + int(2, 8), v0 = int(5, 200), v1 = v0 + r * t1, v2 = v0 + r * t2;
+      return { prompt: ctx.s(t1, v1, t2, v2), answer: r,
+        wrong: [[v2 - v1, `${v2 - v1} ${ctx.u} is the total change. Divide by the ${t2 - t1} minutes or days it took.`], [Math.round(v2 / t2), `That divides the total by the time, which ignores the starting amount.`], [v0, `${v0} is the starting amount at time 0, not the rate.`]],
+        hint: 'Divide the change in amount by the change in time.', explanation: `(${v2} − ${v1}) ÷ (${t2} − ${t1}) = ${v2 - v1} ÷ ${t2 - t1} = ${r}.` };
+    }]
+  ],
+  advanced: [
+    ['Number of real solutions', 'advanced', 'Discriminant: for ax² + bx + c = 0, b² − 4ac > 0 gives two real solutions, = 0 gives one, and < 0 gives none.', () => {
+      const kind = pick(['two', 'one', 'none']), a = pick([1, 1, 2, 3]);
+      let b, c;
+      if (kind === 'one') { const r = int(-6, 6) || 3; b = -2 * a * r; c = a * r * r; } else { b = int(-10, 10); c = int(-12, 15); }
+      const D = b * b - 4 * a * c; if ((kind === 'two' && D <= 0) || (kind === 'none' && D >= 0) || !b) return null;
+      const labels = { two: 'Exactly two', one: 'Exactly one', none: 'No real solutions', many: 'Infinitely many' };
+      const why = { two: 'Two solutions needs b² − 4ac > 0.', one: 'One solution needs b² − 4ac = 0 exactly.', none: 'No real solutions needs b² − 4ac < 0.', many: 'A quadratic equation can’t have infinitely many solutions.' };
+      return { prompt: `How many distinct real solutions does ${poly([a, b, c])} = 0 have?`, answer: labels[kind],
+        wrong: Object.keys(labels).filter(k => k !== kind).map(k => [labels[k], `${why[k]} Here b² − 4ac = ${D}.`]),
+        hint: 'Compute the discriminant b² − 4ac.', explanation: `b² − 4ac = ${paren(b)}² − 4(${a})(${paren(c)}) = ${D}, which is ${D > 0 ? 'positive, so there are two real solutions' : D === 0 ? 'zero, so there is exactly one real solution' : 'negative, so there are no real solutions'}.` };
+    }],
+    ['Quadratics with one solution', 'advanced', 'A quadratic x² + bx + c = 0 has exactly one solution when b² − 4c = 0, that is, when c = (b/2)².', () => {
+      const h = int(1, 12) * pick([1, -1]), b = 2 * h;
+      return { prompt: `For what value of c does x² ${b < 0 ? '−' : '+'} ${Math.abs(b)}x + c = 0 have exactly one real solution?`, answer: h * h,
+        wrong: [[Math.abs(h), `That’s b/2. Square it: (${Math.abs(b)}/2)² = ${h * h}.`], [b * b, `That’s b². One solution needs b² − 4c = 0, so c = b²/4.`], [b * b / 2, 'Divide b² by 4, not 2.']],
+        hint: 'Set the discriminant b² − 4c equal to 0.', explanation: `${b * b} − 4c = 0, so c = ${b * b} ÷ 4 = ${h * h}. Then the equation is (x${term(h)})² = 0.` };
+    }],
+    ['Factoring quadratics', 'medium', 'Factor check: (ux + v) is a factor of a polynomial exactly when the polynomial equals 0 at x = −v/u.', () => {
+      const u = pick([1, 1, 2, 3]), v = int(-9, 9), w = int(-9, 9); if (!v || !w || gcd(u, Math.abs(v)) !== 1) return null;
+      const A = u, B = u * w + v, C = v * w, P = x => A * x * x + B * x + C; // (ux + v)(x + w)
+      const isFactor = (s, t) => (s === 1 ? P(-t) === 0 : A * t * t - B * t * s + C * s * s === 0);
+      const cands = [[u, -v, 'Sign slip: check by setting the factor to 0 and substituting.'], [u, w, `That pairs ${u}x with the wrong constant. Multiply it out to check.`], [1, v * w, `${C} is the product of the constants, not a factor’s constant.`], [u, v + w, 'Factors don’t come from adding the constants. Multiply out to check.'], [1, -w, 'Sign slip: check by setting the factor to 0 and substituting.']]
+        .filter(([s, t]) => t && !isFactor(s, t) && !(s === u && t === v)).map(([s, t, why]) => [factor(s, t), why]);
+      return { prompt: `Which expression is a factor of ${poly([A, B, C])}?`, answer: factor(u, v), wrong: cands,
+        hint: u === 1 ? `Find two numbers that multiply to ${C} and add to ${B}.` : `Try factoring as (${u}x + ?)(x + ?), then multiply out to check.`,
+        explanation: `${poly([A, B, C])} = (${factor(u, v)})(${factor(1, w)}), so ${factor(u, v)} is a factor.` };
+    }],
+    ['Polynomial remainder theorem', 'advanced', 'Remainder theorem: when p(x) is divided by x − k, the remainder is p(k).', () => {
+      const a = int(-5, 5), b = int(-8, 8), c = int(-12, 12), k = int(-3, 4); if (!k || k === 1) return null;
+      const p = x => x ** 3 + a * x * x + b * x + c, r = p(k);
+      return { prompt: `What is the remainder when p(x) = ${poly([1, a, b, c])} is divided by x${term(-k)}?`, answer: r,
+        wrong: [[p(-k), `That’s p(${-k}). Dividing by x${term(-k)} means evaluating at x = ${k}.`], [c, `${c} is p(0), the constant term.`], [-r, SIGN]],
+        hint: `Evaluate p(${k}).`, explanation: `p(${k}) = ${[k ** 3, a * k * k, b * k, c].filter(Boolean).map((v, i) => (i ? ` ${v < 0 ? '−' : '+'} ${Math.abs(v)}` : `${v}`)).join('')} = ${r}.` };
+    }],
+    ['Rational exponents', 'medium', 'Rational exponent: b^(m/n) = (ⁿ√b)^m. Take the nth root, then raise it to the mth power.', () => {
+      const r = int(2, 5), n = pick([2, 3, 4]), m = int(1, n + 2); if (m === n || gcd(m, n) !== 1) return null;
+      const base = r ** n, ans = r ** m; if (base > 700 || ans > 1500) return null;
+      return { prompt: `What is the value of ${base}^(${m}/${n})?`, answer: ans,
+        wrong: [[r, `${r} is the ${n === 2 ? 'square' : n === 3 ? 'cube' : 'fourth'} root of ${base}. Now raise it to the power ${m}.`], [(base * m) / n % 1 ? ans * r : (base * m) / n, `The exponent isn’t a multiplier: ${base}^(${m}/${n}) is not ${base} × ${m}/${n}.`], [r ** (m + 1), SLIP]],
+        hint: `Find the ${n === 2 ? 'square' : n === 3 ? 'cube' : 'fourth'} root of ${base} first.`, explanation: `${n === 2 ? '√' : n === 3 ? '∛' : '∜'}${base} = ${r}${m === 1 ? '' : `, and ${r}^${m} = ${ans}`}.` };
+    }],
+    ['Exponential percent change', 'medium', 'Growth factor: in a(1 + r)^t the amount grows by r × 100% per period; in a(1 − r)^t it shrinks by r × 100% per period.', () => {
+      const ctx = pick([['The value V, in dollars, of a used car t years after purchase', 'decay', 'V', 'year'], ['The number of members N of an online chess club t months after it opened', 'growth', 'N', 'month'], ['The population P of a town t years after 2020', 'growth', 'P', 'year'], ['The mass M, in milligrams, of a medicine remaining in a patient’s body t hours after a dose', 'decay', 'M', 'hour'], ['The number of downloads D of a podcast episode t weeks after release', 'growth', 'D', 'week'], ['The number of working light bulbs B in a large display t years after installation', 'decay', 'B', 'year']]);
+      const p = pick([2, 3, 4, 5, 6, 8, 12, 15, 20, 25, 30]), up = ctx[1] === 'growth', f = up ? (100 + p) / 100 : (100 - p) / 100, a = pick([120, 450, 800, 2500, 9000, 18000]);
+      const [, , v, per] = ctx;
+      return { prompt: `${ctx[0]} is modeled by ${v} = ${a}(${f})^t. Which statement best describes how ${v} changes?`, answer: `It ${up ? 'increases' : 'decreases'} by ${p}% each ${per}`,
+        wrong: [[`It ${up ? 'decreases' : 'increases'} by ${p}% each ${per}`, `A factor ${up ? 'greater' : 'less'} than 1 means the amount ${up ? 'grows' : 'shrinks'}.`], [`It ${up ? 'increases' : 'decreases'} by ${up ? 100 + p : 100 - p}% each ${per}`, `${f} is the factor that remains each ${per}. The change is ${up ? `${f} − 1` : `1 − ${f}`} = ${p / 100}, or ${p}%.`], [`It ${up ? 'increases' : 'decreases'} by ${a * p / 100} each ${per}`, 'Exponential change is a percent of the current amount, not a fixed number each period.']],
+        hint: `Compare ${f} with 1.`, explanation: `${f} = 1 ${up ? '+' : '−'} ${p / 100}, so each ${per} ${v} is multiplied by ${f}: a ${p}% ${up ? 'increase' : 'decrease'}.` };
+    }],
+    ['Exponential functions from values', 'advanced', 'Exponential function f(x) = a·bˣ: consecutive outputs have the same ratio b, so divide one value by the previous one to find b.', () => {
+      const a = int(2, 9), b = pick([2, 3, 4, 5]), k = int(3, 4), f = x => a * b ** x; if (f(k) > 9000) return null;
+      return { prompt: `For the exponential function f(x) = a·bˣ, f(1) = ${f(1)} and f(2) = ${f(2)}. What is the value of f(${k})?`, answer: f(k),
+        wrong: [[f(2) + (k - 2) * (f(2) - f(1)), `That continues the pattern by adding ${f(2) - f(1)} each time, which is linear. Exponential functions multiply by the same ratio.`], [f(2) * b * (k - 2) === f(k) ? f(k - 1) : f(2) * b * (k - 2), `Multiply by ${b} once for each step from 2 to ${k}: ${k - 2} times.`], [f(k - 1), `That’s f(${k - 1}). Multiply by ${b} once more.`]],
+        hint: `Find the ratio f(2) ÷ f(1).`, explanation: `b = ${f(2)} ÷ ${f(1)} = ${b} and a = ${f(1)} ÷ ${b} = ${a}, so f(${k}) = ${a}·${b}^${k} = ${f(k)}.` };
+    }],
+    ['Nonlinear systems', 'advanced', 'To solve a line-and-parabola system, set the two expressions for y equal and solve the quadratic.', () => {
+      const r = int(-6, 6), s = int(-6, 6), m = int(-4, 4), d = int(-9, 9); if (r === s) return null;
+      const b = m - (r + s), c = d + r * s, big = Math.max(r, s), small = Math.min(r, s);
+      return { prompt: `The graphs of y = ${poly([1, b, c])} and y = ${m ? lin(m, d) : d} intersect at two points. What is the greater of the two x-coordinates?`, answer: big,
+        wrong: [[small, 'That’s the smaller x-coordinate.'], [m * big + d, `That’s the y-coordinate of the intersection point at x = ${big}.`], [-big, SIGN]],
+        hint: 'Set the right-hand sides equal and bring everything to one side.', explanation: `${poly([1, b, c])} = ${m ? lin(m, d) : d} gives ${poly([1, -(r + s), r * s])} = 0, which factors as ${[r, s].map(v => (v ? `(x${term(-v)})` : 'x')).join('')} = 0. The x-coordinates are ${small} and ${big}.` };
+    }],
+    ['Polynomial operations', 'medium', 'Multiplying binomials: (ax + b)(cx + d) = acx² + (ad + bc)x + bd.', () => {
+      if (pick(['product', 'difference']) === 'product') {
+        const a = int(1, 5), b = int(-9, 9), c = int(2, 6), d = int(-9, 9); if (!b || !d || a * d + b * c === 0) return null;
+        const k = a * d + b * c;
+        return { prompt: `The expression (${factor(a, b)})(${factor(c, d)}) is equivalent to px² + kx + q. What is the value of k?`, answer: k,
+          wrong: [[b * d, `${b * d} is q, the product of the constants.`], [a * c, `${a * c} is p, the x² coefficient.`], [b + d, 'Multiply each constant by the other binomial’s x-coefficient before adding: ad + bc.']],
+          hint: 'Find the two x-terms when you multiply out and add them.', explanation: `The x-terms come from ${a} × ${paren(d)} = ${a * d} and ${paren(b)} × ${c} = ${b * c}, so k = ${a * d}${term(b * c)} = ${k}.` };
+      }
+      const [a, b, c, d, e, f] = [int(2, 9), int(-9, 9), int(-9, 9), int(1, 8), int(-9, 9), int(-9, 9)]; if (b === e || !e) return null;
+      return { prompt: `(${poly([a, b, c])}) − (${poly([d, e, f])}) is equivalent to px² + kx + q. What is the value of k?`, answer: b - e,
+        wrong: [[b + e, 'Subtracting a polynomial subtracts every term, so subtract the x-coefficients.'], [e - b, 'You subtracted in the wrong order: first minus second.'], [a - d, `${a - d} is p, the x² coefficient.`]],
+        hint: 'Distribute the minus sign to every term of the second polynomial.', explanation: `The x-terms are ${b}x − (${e}x) = ${b - e}x, so k = ${b - e}.` };
+    }],
+    ['Completing the square', 'advanced', 'Completing the square: x² + 2hx + c = (x + h)² + (c − h²).', () => {
+      const h = int(-9, 9), c = int(-20, 30); if (!h) return null;
+      const k = c - h * h;
+      return { prompt: `The expression ${poly([1, 2 * h, c])} can be written as (x${term(h)})² + k. What is the value of k?`, answer: k,
+        wrong: [[c + h * h, `(x${term(h)})² already includes +${h * h}, so subtract it: k = ${c} − ${h * h}.`], [c - 2 * h, `Subtract h² = ${h * h}, not 2h.`], [h * h, `${h * h} is h², the number added inside the square.`]],
+        hint: `Expand (x${term(h)})² and compare constants.`, explanation: `(x${term(h)})² = ${poly([1, 2 * h, h * h])}, so k = ${c} − ${h * h} = ${k}.` };
+    }],
+    ['Rational expressions', 'medium', 'Simplifying a rational expression: factor the numerator and cancel a factor it shares with the denominator.', () => {
+      const r = int(-9, 9), s = int(-9, 9); if (!r || !s || r === s || r === -s) return null;
+      return { prompt: `For x ≠ ${-r}, which expression is equivalent to (${poly([1, r + s, r * s])}) / (x${term(r)})?`, answer: `x${term(s)}`,
+        wrong: [[`x${term(r)}`, `That’s the denominator, which cancels.`], [`x${term(-s)}`, SIGN], [`x${term(r * s)}`, 'You can’t cancel terms that are added. Factor the numerator first.']],
+        hint: `Factor the numerator: find two numbers that multiply to ${r * s} and add to ${r + s}.`, explanation: `${poly([1, r + s, r * s])} = (x${term(r)})(x${term(s)}), and the (x${term(r)}) cancels, leaving x${term(s)}.` };
+    }],
+    ['Function transformations', 'medium', 'Shifts: f(x − p) moves a graph p units right, and adding q outside moves it q units up.', () => {
+      const h = int(-6, 6), k = int(-6, 6), p = int(-5, 5), q = int(-5, 5); if (!p || !q || p === q) return null;
+      return { prompt: `The graph of y = f(x) has its vertex at (${h}, ${k}). The function g is defined by g(x) = f(x${term(-p)})${term(q)}. What is the vertex of the graph of y = g(x)?`, answer: point(h + p, k + q),
+        wrong: [[point(h - p, k + q), `f(x${term(-p)}) shifts the graph ${Math.abs(p)} unit${Math.abs(p) === 1 ? '' : 's'} ${p > 0 ? 'right' : 'left'}, the opposite of what the sign inside suggests.`], [point(h + p, k - q), `Adding ${q} outside moves the graph ${q > 0 ? 'up' : 'down'}, so add ${q} to the y-coordinate.`], [point(h + q, k + p), 'The inside change moves x and the outside change moves y. You swapped them.']],
+        hint: 'Inside changes move the graph left or right (opposite sign); outside changes move it up or down.', explanation: `x moves by ${p} and y by ${q}: (${h} + ${paren(p)}, ${k} + ${paren(q)}) = ${point(h + p, k + q)}.` };
+    }],
+    ['Exponential equations', 'medium', 'Equal powers of the same base: if bᵐ = bⁿ, then m = n.', () => {
+      const base = pick([2, 2, 3, 3, 5]), e = int(2, base === 2 ? 9 : base === 3 ? 6 : 4), a = int(1, 3), x = int(-3, 6), c = e - a * x; if (!c && a === 1) return null;
+      const N = base ** e, wx = (N / base - c) / a;
+      return { prompt: `If ${base}^(${lin(a, c)}) = ${N}, what is the value of x?`, answer: x,
+        wrong: [[e, `${e} is the whole exponent ${lin(a, c)}. Solve ${lin(a, c)} = ${e} for x.`], [Number.isInteger(wx) && wx !== x ? wx : x + 2, `Rewrite ${N} as a power of ${base} instead of dividing it by ${base}.`], [-x, SIGN]],
+        hint: `Write ${N} as a power of ${base}.`, explanation: `${N} = ${base}^${e}, so ${lin(a, c)} = ${e} and x = ${x}.` };
+    }],
+    ['Quadratic models', 'advanced', 'Area problems: write width × length = area, move everything to one side and factor; a length can’t be negative.', () => {
+      const ctx = pick([['A rectangular garden', 'feet', 'square feet'], ['A rectangular poster', 'inches', 'square inches'], ['A rectangular patio', 'meters', 'square meters'], ['A rectangular solar panel', 'decimeters', 'square decimeters']]);
+      const w = int(3, 20), d = int(2, 12), A = w * (w + d);
+      return { prompt: `${ctx[0]} is ${d} ${ctx[1]} longer than it is wide, and its area is ${A} ${ctx[2]}. What is its width, in ${ctx[1]}?`, answer: w,
+        wrong: [[w + d, `That’s the length. The width is ${d} ${ctx[1]} less.`], [-(w + d), 'That’s the negative solution of the equation, which can’t be a width.'], [Math.round(A / d), `Area is width × length, not width × ${d}.`]],
+        hint: `Let the width be w. Then w(w + ${d}) = ${A}.`, explanation: `w² + ${d}w − ${A} = 0 factors as (w − ${w})(w + ${w + d}) = 0. The positive solution is w = ${w}.` };
+    }],
+    ['Evaluating nonlinear functions', 'foundation', 'Order of operations: square the input (including its sign) before multiplying by the coefficient.', () => {
+      const a = int(2, 5), b = int(-9, 9), c = int(-12, 12), k = int(-5, -1);
+      const v = a * k * k + b * k + c;
+      return { prompt: `If f(x) = ${poly([a, b, c])}, what is the value of f(${k})?`, answer: v,
+        wrong: [[(a * k) ** 2 + b * k + c, `Only x is squared, not ${a}x: compute ${a}(${paren(k)})², not (${a} × ${paren(k)})².`], [-a * k * k + b * k + c, `(${paren(k)})² is positive: ${k * k}.`], [a * k * k - b * k + c, `Sign slip on the middle term: ${b}(${paren(k)}) = ${b * k}.`]],
+        hint: `Substitute x = ${k}, using parentheses around −${-k}.`, explanation: `f(${k}) = ${a}(${k * k})${term(b * k)}${term(c)} = ${v}.` };
+    }]
+  ]
+};
+
+const SPR3 = {
+  algebra: T3.algebra.filter(([skill]) => !['Number of solutions', 'Interpreting linear models', 'Systems of inequalities', 'Solving for a variable in a formula'].includes(skill)),
+  advanced: T3.advanced.filter(([skill]) => !['Number of real solutions', 'Factoring quadratics', 'Exponential percent change', 'Rational expressions', 'Function transformations'].includes(skill))
+};
+const third = [
+  ...build('algebra', 'g3-alg', { templates: T3.algebra, total: 105, keys, keyOf }),
+  ...build('advanced', 'g3-adv', { templates: T3.advanced, total: 86, keys, keyOf }),
+  ...buildSpr('algebra', 'spr3-alg', 35, keys, SPR3.algebra),
+  ...buildSpr('advanced', 'spr3-adv', 28, keys, SPR3.advanced)
+];
+const final = [...all, ...third];
+assert.equal(final.length, 1000 - 166);
+assert.equal(new Set(final.map(q => q.id)).size, final.length);
+assert.equal(new Set(final.map(keyOf)).size, final.length);
+for (const q of third) {
+  assert.ok(q.rule && q.hint && q.explanation, q.id);
+  assert.ok(!/NaN|undefined|Infinity|\[object/.test(JSON.stringify(q)), q.id);
+  if (q.format === 'spr') {
+    assert.ok(sameExact(toExact(q.answer), q.exact), q.id);
+    assert.ok(q.traps.every(trap => !sameExact(toExact(trap.value), q.exact) && trap.why.length > 10), q.id);
+  } else {
+    assert.equal(new Set(q.options).size, 4, q.id);
+    q.mistakes.forEach((why, i) => assert.ok(i === q.answer ? why === null : typeof why === 'string' && why.length > 10, q.id));
+  }
+}
+
 const url = new URL('../app/questions-extra.js', import.meta.url);
-writeFileSync(url, `// Generated by tools/generate-questions.mjs. Do not edit by hand; edit the templates and re-run.\nwindow.ORBIT_EXTRA_QUESTIONS = ${JSON.stringify(all)};\n`);
-console.log(`Wrote ${all.length} questions (${extra.length} new: ${extra.length - 120} multiple choice, 120 grid-in) to ${url.pathname}`);
+writeFileSync(url, `// Generated by tools/generate-questions.mjs. Do not edit by hand; edit the templates and re-run.\nwindow.ORBIT_EXTRA_QUESTIONS = ${JSON.stringify(final)};\n`);
+console.log(`Wrote ${final.length} questions (${third.length} in the third pass: ${third.filter(q => q.format !== 'spr').length} multiple choice, ${third.filter(q => q.format === 'spr').length} grid-in) to ${url.pathname}`);
+

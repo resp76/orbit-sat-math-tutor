@@ -40,7 +40,7 @@ Learner data remains in browser local storage, not in this repository. Optional 
 - Smart practice prioritizes the learner’s weaker domains.
 - Hints precede explanations, and missed questions enter a retry journal.
 - Multiple learners can share a device. Each has a separate profile with an optional PIN. Progress, goals, and study history are stored only in local browser/app storage, per learner.
-- 746 questions: the originals in `app.js` plus 580 generated ones in `app/questions-extra.js`, 120 of them grid-in (`node tools/generate-questions.mjs` rebuilds them).
+- 1,000 questions: the originals in `app.js` plus 834 generated ones in `app/questions-extra.js`, 183 of them grid-in (`node tools/generate-questions.mjs` rebuilds them). Algebra 321, Advanced Math 322, Problem-Solving and Data Analysis 171, Geometry and Trigonometry 186.
 - Grid-in answers follow the digital SAT answer-box rules (fractions or decimals, 5 characters, repeating decimals fill the box).
 - Missed questions return on a spaced-review schedule of 1, 3, 7, and 21 days.
 - Generated questions explain why each wrong answer is tempting and name the rule behind the answer. 76 geometry questions include diagrams.

@@ -2,6 +2,14 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-04 — Question bank grows to 1,000
+
+- Added 254 generated questions (191 multiple choice, 63 grid-in) from 30 new templates in `tools/generate-questions.mjs`, all in Algebra and Advanced Math, the two domains the digital SAT weights most. The bank is now Algebra 321, Advanced Math 322, Problem-Solving and Data Analysis 171, Geometry and Trigonometry 186.
+- New skills include number of solutions, linear equations in two variables, interpreting linear models, perpendicular lines, systems of inequalities, solving formulas for a variable, discriminants, factoring, the remainder theorem, rational exponents, exponential percent change, line-and-parabola systems, completing the square, rational expressions and function shifts.
+- Every answer was re-solved by a separate script that reads only the question text (0 mismatches), and the new questions were compared with 632 official Question Bank items (see `docs/QUESTION_PROVENANCE.md`).
+- The earlier 580 generated questions are byte-for-byte unchanged, so saved progress and review history still match.
+- Service worker cache is now `orbit-tutor-v8-1000-questions`.
+
 ## 2026-12-04 — Originality check on the hand-written questions
 
 - Compared all 166 questions in `app.js` against 1,079 official SAT math questions from College Board's Question Bank. None was copied. Rewrote 4 questions and 2 templates (10 more items) whose setup was close to an official question; answers, difficulty and skills are unchanged. Details in `docs/QUESTION_PROVENANCE.md`.
