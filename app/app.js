@@ -3671,7 +3671,7 @@ const PASS_CACHE_KEY = 'orbitSatMathPass';
 // Full SAT covers Math and Reading & Writing; Math-only covers Math. Before the new Stripe links are in
 // config.js, the original $29 Season Pass link is offered as the Full SAT pass, which is what it now unlocks.
 const PASS_PLANS = {
-  full: { name: 'Full SAT', url: CONFIG.fullPassUrl || CONFIG.seasonPassUrl || '', price: CONFIG.fullPassUrl ? (CONFIG.fullPassPrice || 39) : 29, covers: 'Math and Reading & Writing' },
+  full: { name: 'Full SAT', url: CONFIG.fullPassUrl || '', price: CONFIG.fullPassPrice || 39, covers: 'Math and Reading & Writing' },
   math: { name: 'Math only', url: CONFIG.mathPassUrl || '', price: CONFIG.mathPassPrice || 29, covers: 'SAT Math' }
 };
 const PASS_END_TEXT = CONFIG.passEndText || 'June 5, 2027';

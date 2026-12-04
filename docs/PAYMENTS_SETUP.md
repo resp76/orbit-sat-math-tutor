@@ -9,7 +9,8 @@ How the paywall works and how it is set up. Live since 2026-12-03: `config.js` h
 - **Math Season Pass, $29 one time:** the same for Math. Reading & Writing stays at 10 free questions a day.
 - **Original $29 Season Pass** (sold before Math-only existed): treated as Full SAT. `passes-two-tiers.sql` marks every existing pass `full`.
 - No extension any more; passes run to the end of the spring SAT season instead of 3 months.
-- The paywall is on when `config.js` has `fullPassUrl`, `mathPassUrl` or the old `seasonPassUrl`, and accounts are on. While `fullPassUrl` is empty, the app offers the old `seasonPassUrl` as Full SAT at $29.
+- The paywall is on when `config.js` has `fullPassUrl` or `mathPassUrl`, and accounts are on.
+- Live links (2026-12-04): Full SAT https://buy.stripe.com/9B64gz6JRcrV0zRe853cc02 (`kind=full_sat`), Math https://buy.stripe.com/5kQ8wPc4bcrVeqHd413cc03 (`kind=math_only`, also the `MATH_PAYMENT_LINK` secret). The original $29 Season Pass link and the $15 extension link were deactivated in Stripe on 2026-12-04.
 
 ## Switching on the two passes (one time)
 
@@ -43,7 +44,7 @@ Use the test card `4242 4242 4242 4242`, any future date, any CVC. After paying 
 ## Live setup (2026-12-03)
 
 - Business verified in Stripe by the owner. Stripe Tax is on, with **tax included in the price**, so parents pay exactly $29 / $15.
-- Live links: Season Pass https://buy.stripe.com/9B614n7NVcrV1DV4xv3cc00, extension https://buy.stripe.com/dRmaEX1px1Nh5Ub5Bz3cc01. Both redirect to the GitHub Pages app with `?pass=thanks`. Change the redirect to `https://scoreleap.app/app/?pass=thanks` when the site moves.
+- Original live links (deactivated 2026-12-04): Season Pass https://buy.stripe.com/9B614n7NVcrV1DV4xv3cc00, extension https://buy.stripe.com/dRmaEX1px1Nh5Ub5Bz3cc01. Both redirected to the GitHub Pages app with `?pass=thanks`. Change the redirect to `https://scoreleap.app/app/?pass=thanks` when the site moves.
 - Live webhook destination `scoreleap-season-pass-live` → the same Edge Function. `STRIPE_WEBHOOK_SECRET` in Supabase holds the **live** signing secret, so test-mode webhooks now fail the signature check. Swap the secret back if you need to test again.
 
 ## Going live (checklist)
