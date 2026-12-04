@@ -70,7 +70,7 @@ All 300 passages were compared with the same 789 official College Board Question
 
 ## Answer keys
 
-Every question has one key and an explanation that says why the key is right and why the other choices fail. Each was re-read against its passage after writing. Six drafts had a second defensible answer (four punctuation items, one word item, one transition) and were rewritten, and about a dozen factual details or attributions were corrected or removed. Unlike the drill bank, these were not yet solved blind by a separate reviewer; that is a good next step before the Product Hunt launch.
+Every question has one key and an explanation that says why the key is right and why the other choices fail. Each was re-read against its passage after writing. Six drafts had a second defensible answer (four punctuation items, one word item, one transition) and were rewritten, and about a dozen factual details or attributions were corrected or removed. A separate reviewer then solved all 300 blind: every key held, no question had two defensible answers, and three small wording or date fixes followed (no key changed).
 
 In the source every key is written as choice A; the build script shuffles choice order with a fixed seed so each letter is the key 75 times.
 
