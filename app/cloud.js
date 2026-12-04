@@ -75,9 +75,10 @@ const Cloud = (() => {
   // The account's Season Pass end date (ISO string) or null. Returns undefined when it couldn't be checked.
   async function pass() {
     if (!session) return null;
-    const { data, error } = await client.from('passes').select('pass_until').maybeSingle();
+    // select('*') so this keeps working before supabase/passes-two-tiers.sql adds the scope column.
+    const { data, error } = await client.from('passes').select('*').maybeSingle();
     if (error) { console.warn('Scoreleap could not check the Season Pass.', error); return undefined; }
-    return data?.pass_until || null;
+    return data?.pass_until ? { until: data.pass_until, scope: data.scope === 'math' ? 'math' : 'full' } : null;
   }
 
   async function pull() {

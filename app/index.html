@@ -62,7 +62,7 @@
     <main id="main-content" tabindex="-1">
       <div class="subject-switch" role="group" aria-label="Subject">
         <button type="button" data-subject="math" aria-pressed="true" class="active">Math</button>
-        <button type="button" data-subject="rw" aria-pressed="false">Reading &amp; Writing</button>
+        <button type="button" data-subject="rw" aria-pressed="false">Reading &amp; Writing <span class="new-badge">New</span></button>
       </div>
       <section class="view active" id="view-home" aria-labelledby="home-title">
         <div class="welcome-row">
@@ -234,21 +234,30 @@
     <div class="panel-heading"><h2 id="pass-title">Season Pass</h2><button class="close-button" type="button" data-close-pass aria-label="Close">×</button></div>
     <p class="pass-reason" id="pass-reason"></p>
     <div id="pass-offer">
-      <p class="pass-price"><strong>$29</strong> one time · 3 months · no subscription</p>
+      <p class="pass-term">Pay once · good through <span id="pass-end">June 5, 2027</span> · no subscription</p>
+      <div class="pass-plans">
+        <section class="pass-plan featured" id="pass-plan-full">
+          <h3>Full SAT</h3><p class="pass-plan-price" id="pass-price-full">$39</p><p class="pass-plan-covers">Math and Reading &amp; Writing</p>
+          <button class="primary-button full" type="button" id="pass-buy-full">Choose Full SAT</button>
+        </section>
+        <section class="pass-plan" id="pass-plan-math">
+          <h3>Math only</h3><p class="pass-plan-price" id="pass-price-math">$29</p><p class="pass-plan-covers">SAT Math</p>
+          <button class="secondary-button full" type="button" id="pass-buy-math">Choose Math only</button>
+        </section>
+      </div>
       <ul class="pass-features">
-        <li>Unlimited Math and Reading &amp; Writing practice, aimed at the topics the diagnostic found weakest</li>
-        <li>Timed practice modules and full math sections, scored like the real test</li>
+        <li>Unlimited practice, aimed at the topics the diagnostic found weakest</li>
+        <li>Timed Math modules and full sections, scored like the real test</li>
         <li>Mistake review that brings back missed questions until they stick</li>
-        <li>Covers every learner on your account, on any device</li>
+        <li>Covers every learner on your account, on any device, through the March, May and June SATs</li>
       </ul>
-      <p class="pass-note">Free accounts keep the diagnostic, progress tracking and <span id="pass-free-limit">10</span> practice questions a day.</p>
+      <p class="pass-note">Free accounts keep the diagnostics, progress tracking and <span id="pass-free-limit">10</span> practice questions a day.</p>
       <p class="pass-note">Not happy? Full refund within 14 days. <a href="../terms.html#refunds" target="_blank" rel="noopener">Terms</a> · <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a></p>
       <p class="account-status" id="pass-signin-note" hidden>First, sign in with the email you want the pass on. Then come back here to pay.</p>
-      <button class="primary-button full" type="button" id="pass-buy">Get the Season Pass · $29</button>
     </div>
     <div id="pass-active" hidden>
-      <p>Your Season Pass is active until <strong id="pass-until"></strong>. Everything in Scoreleap is unlocked for every learner on this account.</p>
-      <button class="primary-button full" type="button" id="pass-extend">Add 3 more months · $15</button>
+      <p>Your <strong id="pass-active-name">Full SAT</strong> pass is active until <strong id="pass-until"></strong>. <span id="pass-active-covers"></span></p>
+      <button class="primary-button full" type="button" id="pass-upgrade" hidden>Add Reading &amp; Writing</button>
     </div>
     <button class="text-button full" type="button" id="pass-refresh">Already paid? Check again</button>
   </dialog>

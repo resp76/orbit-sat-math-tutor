@@ -2593,7 +2593,7 @@ function practicePool() {
 
 function chooseQuestion(preferredId = null) {
   clearInterval(timerInterval);
-  if (!canPractice()) { renderPracticeLocked(); openPass('daily'); return; }
+  if (!canPractice()) { renderPracticeLocked(); openPass(passActive() && isRw() ? 'rw' : 'daily'); return; }
   let pool = practicePool();
   const level = document.querySelector('#difficulty-select')?.value || 'all';
   if (level !== 'all') {
@@ -3017,8 +3017,8 @@ function handleClick(event) {
   if (event.target.closest('[data-open-account]')) return openAccount();
   if (event.target.closest('[data-open-pass]')) return openPass();
   if (event.target.closest('[data-close-pass]')) { document.querySelector('#pass-dialog').close(); return; }
-  if (event.target.closest('#pass-buy')) return buyPass(CONFIG.seasonPassUrl);
-  if (event.target.closest('#pass-extend')) return buyPass(CONFIG.extendPassUrl);
+  if (event.target.closest('#pass-buy-full') || event.target.closest('#pass-upgrade')) return buyPass('full');
+  if (event.target.closest('#pass-buy-math')) return buyPass('math');
   if (event.target.closest('#pass-refresh')) return refreshPass(true);
   if (event.target.closest('[data-close-account]')) {
     if (!Cloud.signedIn()) localStorage.removeItem(PENDING_PURCHASE_KEY);
@@ -3667,7 +3667,16 @@ async function verifyAccountCode() {
 const CONFIG = window.ORBIT_CONFIG || {};
 const FREE_DAILY_QUESTIONS = 10;
 const PASS_CACHE_KEY = 'orbitSatMathPass';
-const paywallOn = Boolean(Cloud.enabled && CONFIG.seasonPassUrl);
+// Two one-time passes, both good to the end of the spring SAT season (see docs/PAYMENTS_SETUP.md).
+// Full SAT covers Math and Reading & Writing; Math-only covers Math. Before the new Stripe links are in
+// config.js, the original $29 Season Pass link is offered as the Full SAT pass, which is what it now unlocks.
+const PASS_PLANS = {
+  full: { name: 'Full SAT', url: CONFIG.fullPassUrl || CONFIG.seasonPassUrl || '', price: CONFIG.fullPassUrl ? (CONFIG.fullPassPrice || 39) : 29, covers: 'Math and Reading & Writing' },
+  math: { name: 'Math only', url: CONFIG.mathPassUrl || '', price: CONFIG.mathPassPrice || 29, covers: 'SAT Math' }
+};
+const PASS_END_TEXT = CONFIG.passEndText || 'June 5, 2027';
+const LAST_PLAN_KEY = 'scoreleapLastPlan';
+const paywallOn = Boolean(Cloud.enabled && (PASS_PLANS.full.url || PASS_PLANS.math.url));
 
 function cachedPass() {
   try { return JSON.parse(localStorage.getItem(PASS_CACHE_KEY)) || {}; } catch { return {}; }
@@ -3684,44 +3693,72 @@ function passActive() {
   return Boolean(until && until > new Date());
 }
 
+// 'full' or 'math'. Passes bought before Math-only existed are Full SAT.
+function passScope() {
+  return cachedPass().scope === 'math' ? 'math' : 'full';
+}
+
+// Whether the current subject is unlimited for this account.
+function subjectUnlocked() {
+  if (!paywallOn) return true;
+  return passActive() && (!isRw() || passScope() === 'full');
+}
+
 function practiceAnsweredToday() {
   const today = todayKey();
-  return state.attempts.filter(attempt => attempt.source !== 'test' && attempt.date?.slice(0, 10) === today).length;
+  // With a Math-only pass, Math practice is unlimited, so only Reading & Writing counts toward the free limit.
+  const counts = attempt => !passActive() || inSubject(attempt);
+  return state.attempts.filter(attempt => attempt.source !== 'test' && attempt.date?.slice(0, 10) === today && counts(attempt)).length;
 }
 
 function canPractice() {
-  return passActive() || practiceAnsweredToday() < FREE_DAILY_QUESTIONS;
+  return subjectUnlocked() || practiceAnsweredToday() < FREE_DAILY_QUESTIONS;
 }
 
 async function refreshPass(userAsked = false) {
   if (!paywallOn || !Cloud.signedIn()) { renderPass(); return; }
-  const until = await Cloud.pass().catch(() => undefined);
-  if (until !== undefined) localStorage.setItem(PASS_CACHE_KEY, JSON.stringify({ userId: Cloud.userId(), until }));
+  const pass = await Cloud.pass().catch(() => undefined);
+  if (pass !== undefined) localStorage.setItem(PASS_CACHE_KEY, JSON.stringify({ userId: Cloud.userId(), until: pass?.until || null, scope: pass?.scope || null }));
   renderPass();
-  if (userAsked) showToast(passActive() ? 'Your Season Pass is active.' : until === undefined ? 'Couldn’t check right now. Try again when you’re online.' : 'No Season Pass on this account yet. Payments can take a minute to arrive.');
+  if (userAsked) showToast(passActive() ? `Your ${PASS_PLANS[passScope()].name} pass is active.` : pass === undefined ? 'Couldn’t check right now. Try again when you’re online.' : 'No Season Pass on this account yet. Payments can take a minute to arrive.');
 }
 
 function renderPass() {
   document.querySelectorAll('[data-open-pass]').forEach(button => { button.hidden = !paywallOn; });
   if (!paywallOn) return;
   const active = passActive();
+  const scope = passScope();
   const until = passUntil();
   const untilText = until ? until.toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+  const canUpgrade = active && scope === 'math' && Boolean(PASS_PLANS.full.url);
   document.querySelector('#pass-offer').hidden = active;
   document.querySelector('#pass-active').hidden = !active;
   document.querySelector('#pass-until').textContent = untilText;
-  document.querySelector('#pass-extend').hidden = !CONFIG.extendPassUrl;
+  document.querySelector('#pass-active-name').textContent = PASS_PLANS[scope].name;
+  document.querySelector('#pass-active-covers').textContent = scope === 'math'
+    ? 'Math is unlocked for every learner on this account. Reading & Writing stays at the free daily limit.'
+    : 'Math and Reading & Writing are unlocked for every learner on this account.';
+  document.querySelector('#pass-upgrade').hidden = !canUpgrade;
+  document.querySelector('#pass-upgrade').textContent = `Add Reading & Writing · Full SAT $${PASS_PLANS.full.price}`;
+  document.querySelector('#pass-end').textContent = PASS_END_TEXT;
+  ['full', 'math'].forEach(id => {
+    const plan = PASS_PLANS[id];
+    document.querySelector(`#pass-plan-${id}`).hidden = !plan.url;
+    document.querySelector(`#pass-price-${id}`).textContent = `$${plan.price}`;
+    document.querySelector(`#pass-buy-${id}`).textContent = `Choose ${plan.name}`;
+  });
   document.querySelector('#pass-free-limit').textContent = FREE_DAILY_QUESTIONS;
   document.querySelector('#pass-signin-note').hidden = Cloud.signedIn();
-  document.querySelector('#pass-refresh').hidden = !Cloud.signedIn() || active;
-  document.querySelector('#profile-pass-button').textContent = active ? `Season Pass · active until ${untilText}` : 'Get the Season Pass';
+  document.querySelector('#pass-refresh').hidden = !Cloud.signedIn() || (active && !canUpgrade);
+  document.querySelector('#profile-pass-button').textContent = active ? `${PASS_PLANS[scope].name} pass · active until ${untilText}` : 'Get a Season Pass';
   const status = document.querySelector('#account-pass-status');
   status.hidden = !Cloud.signedIn();
-  status.textContent = active ? `Season Pass active until ${untilText}.` : 'Free plan.';
+  status.textContent = active ? `${PASS_PLANS[scope].name} pass active until ${untilText}.` : 'Free plan.';
 }
 
 const PASS_REASONS = {
   daily: `That’s today’s ${FREE_DAILY_QUESTIONS} free questions. Come back tomorrow for more, or unlock unlimited practice now.`,
+  rw: `Your Math-only pass doesn’t include Reading & Writing, and today’s ${FREE_DAILY_QUESTIONS} free questions are used. The Full SAT pass unlocks both subjects.`,
   test: 'Timed practice modules and full sections come with the Season Pass.',
   thanks: 'Thanks! We’re confirming your payment. This usually takes a few seconds.'
 };
@@ -3743,21 +3780,27 @@ function takePendingPurchase() {
   let pending = null;
   try { pending = JSON.parse(localStorage.getItem(PENDING_PURCHASE_KEY)); } catch {}
   localStorage.removeItem(PENDING_PURCHASE_KEY);
-  return pending && Date.now() - pending.at < 30 * 60 * 1000 ? pending.link : null;
+  return pending && Date.now() - pending.at < 30 * 60 * 1000 && PASS_PLANS[pending.plan] ? pending.plan : null;
 }
 
 async function continuePendingPurchase() {
-  const link = takePendingPurchase();
-  if (!link) return;
-  if (passActive() && link !== CONFIG.extendPassUrl) { openPass(); showToast('This account already has an active Season Pass.'); return; }
+  const plan = takePendingPurchase();
+  if (!plan) return;
+  if (planCovered(plan)) { openPass(); showToast(`This account already has an active ${PASS_PLANS[passScope()].name} pass.`); return; }
   showToast('Signed in. Taking you to checkout…');
-  setTimeout(() => buyPass(link), 800);
+  setTimeout(() => buyPass(plan), 800);
 }
 
-function buyPass(link) {
+// True when the account's active pass already includes everything the plan would add.
+function planCovered(plan) {
+  return passActive() && (plan === 'math' || passScope() === 'full');
+}
+
+function buyPass(plan) {
+  const link = PASS_PLANS[plan]?.url;
   if (!link) return;
   if (!Cloud.signedIn()) {
-    localStorage.setItem(PENDING_PURCHASE_KEY, JSON.stringify({ link, at: Date.now() }));
+    localStorage.setItem(PENDING_PURCHASE_KEY, JSON.stringify({ plan, at: Date.now() }));
     document.querySelector('#pass-dialog').close();
     openAccount();
     return;
@@ -3766,6 +3809,7 @@ function buyPass(link) {
   const url = new URL(link);
   url.searchParams.set('client_reference_id', Cloud.userId());
   if (Cloud.email()) url.searchParams.set('prefilled_email', Cloud.email());
+  localStorage.setItem(LAST_PLAN_KEY, plan);
   location.href = url.toString();
 }
 
@@ -3775,7 +3819,7 @@ function renderPracticeLocked() {
     <div class="practice-locked">
       <h2 class="question-prompt">You’ve done today’s ${FREE_DAILY_QUESTIONS} free questions.</h2>
       <p>Nice work. Your review list and progress are still open, and ${FREE_DAILY_QUESTIONS} more questions unlock tomorrow.</p>
-      <button class="primary-button" type="button" data-open-pass>Unlock unlimited practice</button>
+      <button class="primary-button" type="button" data-open-pass>${passActive() && isRw() ? 'Add Reading & Writing' : 'Unlock unlimited practice'}</button>
     </div>`;
 }
 
@@ -3785,12 +3829,14 @@ async function welcomeBackFromCheckout() {
   if (params.get('pass') !== 'thanks') return;
   history.replaceState(null, '', location.pathname + location.hash);
   openPass('thanks');
-  for (let tries = 0; tries < 8 && !passActive(); tries++) {
+  const plan = localStorage.getItem(LAST_PLAN_KEY) || 'math';
+  localStorage.removeItem(LAST_PLAN_KEY);
+  for (let tries = 0; tries < 8 && !planCovered(plan); tries++) {
     await new Promise(resolve => setTimeout(resolve, tries ? 3000 : 1000));
     await refreshPass();
   }
-  document.querySelector('#pass-reason').textContent = passActive()
-    ? 'You’re all set. Everything is unlocked.'
+  document.querySelector('#pass-reason').textContent = planCovered(plan)
+    ? `You’re all set. ${PASS_PLANS[passScope()].covers} ${passScope() === 'full' ? 'are' : 'is'} unlocked.`
     : 'Payment received by Stripe, but your pass hasn’t shown up yet. Tap “Already paid? Check again” in a minute. Your receipt email has the details if you need help.';
 }
 

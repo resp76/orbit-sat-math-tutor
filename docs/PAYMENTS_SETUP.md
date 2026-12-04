@@ -2,23 +2,33 @@
 
 How the paywall works and how it is set up. Live since 2026-12-03: `config.js` holds the **live** payment links. The test-mode products, links and webhook (`scoreleap-season-pass`) still exist for testing.
 
-## What's free and what's paid
+## What's free and what's paid (from 2026-12-04)
 
-- **Free (signed in or not):** the diagnostic, progress tracking, the review list, and 10 practice questions a day (`FREE_DAILY_QUESTIONS` in `app.js`).
-- **Season Pass, $29 one time:** 3 months of unlimited practice and timed practice modules and full sections, for every learner on the account.
-- **Extension, $15:** adds 3 more months. Shown only to accounts with an active pass.
-- The paywall is on only when `config.js` has `seasonPassUrl` and accounts are on. Clear `seasonPassUrl` to make everything free again.
+- **Free (signed in or not):** both diagnostics, progress tracking, the review list, and 10 practice questions a day (`FREE_DAILY_QUESTIONS` in `app.js`).
+- **Full SAT Season Pass, $39 one time:** unlimited Math and Reading & Writing practice and timed Math modules and sections, for every learner on the account, through June 5, 2027.
+- **Math Season Pass, $29 one time:** the same for Math. Reading & Writing stays at 10 free questions a day.
+- **Original $29 Season Pass** (sold before Math-only existed): treated as Full SAT. `passes-two-tiers.sql` marks every existing pass `full`.
+- No extension any more; passes run to the end of the spring SAT season instead of 3 months.
+- The paywall is on when `config.js` has `fullPassUrl`, `mathPassUrl` or the old `seasonPassUrl`, and accounts are on. While `fullPassUrl` is empty, the app offers the old `seasonPassUrl` as Full SAT at $29.
+
+## Switching on the two passes (one time)
+
+1. Supabase → SQL Editor: run `supabase/passes-two-tiers.sql`.
+2. Redeploy the `stripe-webhook` Edge Function from `supabase/functions/stripe-webhook/index.ts` (Verify JWT off, as before). Optional secret `PASS_UNTIL` (ISO time) changes the season end; the default is June 5, 2027, 11:59 PM ET.
+3. Stripe (live): create two products with one-time prices, tax included: "Scoreleap Full SAT Season Pass" $39 and "Scoreleap Math Season Pass" $29. Make a Payment Link for each, with metadata `kind` = `full_sat` and `math_only`, and "after payment" redirecting to `https://scoreleap.app/app/?pass=thanks`. Optionally add the Math link's id (`plink_…`) as the `MATH_PAYMENT_LINK` secret in Supabase.
+4. Put the two links in `config.js` as `fullPassUrl` and `mathPassUrl`.
+5. Deactivate the old $15 extension link in Stripe. Keep the old $29 link active until the new links are live; after that it can be deactivated too.
 
 ## How a purchase flows
 
 1. The parent taps **Get the Season Pass**. If not signed in, the app asks them to sign in first so the pass lands on their account.
 2. The app opens the Stripe Payment Link with `client_reference_id=<account id>` and `prefilled_email=<their email>`.
 3. After paying, Stripe sends them back to the app with `?pass=thanks`; the app shows "confirming your payment" and checks the pass a few times.
-4. At the same moment Stripe calls the webhook `stripe-webhook` (Supabase Edge Function). It checks Stripe's signature and calls `grant_pass`, which adds 3 months (from today, or from the current end date if the pass is still active). Each Stripe checkout is recorded in `payments`, so a retried webhook never adds time twice.
+4. At the same moment Stripe calls the webhook `stripe-webhook` (Supabase Edge Function). It checks Stripe's signature and calls `grant_season`, which unlocks the pass (Full SAT or Math-only) through the season end date. A Full SAT purchase upgrades a Math-only pass. Each Stripe checkout is recorded in `payments`, so a retried webhook never adds time twice.
 5. The app reads `passes.pass_until` for the signed-in account (row-level security: own row only) and caches it on the device, so a paid account keeps working offline.
 
 If someone pays through a bare link with no account id, the webhook logs it (Edge Functions → stripe-webhook → Logs) and Stripe keeps the payment; grant the pass by hand in SQL:
-`select grant_pass('manual-<date>', '<account uuid>', 'season_pass', 2900, 'usd', 3);`
+`select grant_season('manual-<date>', '<account uuid>', 'full_sat', 3900, 'usd', '2027-06-06T03:59:59Z', 'full');` (use `'math_only', 2900, …, 'math'` for Math-only)
 
 ## What's set up (2026-12-03)
 
