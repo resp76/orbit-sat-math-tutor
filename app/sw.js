@@ -1,5 +1,5 @@
-const CACHE = 'orbit-tutor-v8-1400-questions';
-const ASSETS = ['./', './index.html', './styles.css', './config.js', './cloud.js', './questions-extra.js', './app.js', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'orbit-tutor-v9-rw-timed';
+const ASSETS = ['./', './index.html', './styles.css', './config.js', './cloud.js', './questions-extra.js', './questions-rw.js', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

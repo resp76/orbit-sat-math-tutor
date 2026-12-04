@@ -34,4 +34,4 @@ After the fixes, no answer-choice opening of four words is used only for keys in
 - Easier than the real test. The median passage is 32 words (the SAT's are mostly 60–150) and most items come from repeating patterns. Good for skill drills; not a score predictor.
 - Difficulty labels are by item family (scene drills foundation, trials medium, archive and competing-explanation items advanced), not calibrated with students.
 - Grammar items within a family reuse the same four choices.
-- No timed Reading and Writing modules yet.
+- Timed Reading and Writing modules (added 2026-12-04) draw from this bank, so they are labeled practice tests with no predicted score until longer, harder passages are added.

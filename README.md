@@ -44,7 +44,7 @@ Learner data remains in browser local storage, not in this repository. Optional 
 - Grid-in answers follow the digital SAT answer-box rules (fractions or decimals, 5 characters, repeating decimals fill the box).
 - Missed questions return on a spaced-review schedule of 1, 3, 7, and 21 days.
 - Generated questions explain why each wrong answer is tempting and name the rule behind the answer. 76 geometry questions include diagrams.
-- Timed practice: a single 22-question module in 35 minutes, or the full 44-question section, where Module 2 adapts to Module 1. Both are weighted like the real test and auto-scored at 0:00.
+- Timed practice: a single Math module (22 questions, 35 minutes) or the full 44-question Math section, where Module 2 adapts to Module 1. Reading & Writing has the same with 27-question, 32-minute modules (54 questions for the section), grouped by question type in SAT order. All are weighted like the real test and auto-scored at 0:00. Reading & Writing tests are labeled practice tests with no predicted score, since most passages are shorter than the SAT's.
 - See `CHANGELOG.md` for the full change history.
 - Practice accuracy and the learner's reported score are not official SAT score predictions.
 - Official scored checkpoints should be completed in College Board Bluebook.
