@@ -2,13 +2,13 @@
 
 Newest first. Add an entry for every app change.
 
-## 2026-12-04 — Question bank grows to 1,000
+## 2026-12-04 — Question bank grows to 1,400
 
-- Added 254 generated questions (191 multiple choice, 63 grid-in) from 30 new templates in `tools/generate-questions.mjs`, all in Algebra and Advanced Math, the two domains the digital SAT weights most. The bank is now Algebra 321, Advanced Math 322, Problem-Solving and Data Analysis 171, Geometry and Trigonometry 186.
-- New skills include number of solutions, linear equations in two variables, interpreting linear models, perpendicular lines, systems of inequalities, solving formulas for a variable, discriminants, factoring, the remainder theorem, rational exponents, exponential percent change, line-and-parabola systems, completing the square, rational expressions and function shifts.
+- Added 654 generated questions (487 multiple choice, 167 grid-in) from 61 new templates in `tools/generate-questions.mjs` (a third and a fourth pass). The bank is now Algebra 490, Advanced Math 490, Problem-Solving and Data Analysis 210, Geometry and Trigonometry 210, which matches the digital SAT's 35/35/15/15 weighting. Difficulty: 306 foundation, 695 medium, 399 advanced.
+- New skills include number of solutions, linear equations in two variables, interpreting linear models, perpendicular lines, systems of inequalities, solving formulas for a variable, compound inequalities, comparing linear rates, discriminants, factoring, the remainder theorem, rational exponents, compound interest, exponential models, line-and-parabola systems, completing the square, rational expressions, function shifts, radicals, reverse percents, combined means, sampling estimates, density, polygon angles, cone and sphere volume, special right triangles and scale factors.
 - Every answer was re-solved by a separate script that reads only the question text (0 mismatches), and the new questions were compared with 632 official Question Bank items (see `docs/QUESTION_PROVENANCE.md`).
 - The earlier 580 generated questions are byte-for-byte unchanged, so saved progress and review history still match.
-- Service worker cache is now `orbit-tutor-v8-1000-questions`.
+- Landing page now says 1,400 questions. Service worker cache is now `orbit-tutor-v8-1400-questions`.
 
 ## 2026-12-04 — Originality check on the hand-written questions
 

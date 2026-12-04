@@ -628,7 +628,15 @@ const T3 = {
         ['Simple interest is I = Prt. Which equation gives r in terms of I, P and t?', 'r = I/(Pt)', [['r = IPt', 'Divide by P and t; don’t multiply.'], ['r = Pt/I', 'Upside down: r = I ÷ (Pt).'], ['r = I − Pt', 'P and t multiply r, so undo them by dividing.']]],
         ['A line is given by y = mx + b. Which equation gives x in terms of y, m and b?', 'x = (y − b)/m', [['x = y/m − b', 'Subtract b before dividing by m.'], ['x = (y + b)/m', 'Sign slip: subtract b from both sides.'], ['x = m(y − b)', 'Divide by m; don’t multiply.']]],
         ['The volume of a box is V = LWH. Which equation gives H in terms of V, L and W?', 'H = V/(LW)', [['H = VLW', 'Divide by L and W; don’t multiply.'], ['H = LW/V', 'Upside down: H = V ÷ (LW).'], ['H = V − LW', 'L and W multiply H, so undo them by dividing.']]],
-        ['The average of two numbers is A = (p + q)/2. Which equation gives q in terms of A and p?', 'q = 2A − p', [['q = A − p', 'Multiply both sides by 2 before subtracting p.'], ['q = 2A + p', 'Sign slip: subtract p from both sides.'], ['q = 2(A − p)', 'Multiply A by 2 first, then subtract p: 2A − p.']]]
+        ['The average of two numbers is A = (p + q)/2. Which equation gives q in terms of A and p?', 'q = 2A − p', [['q = A − p', 'Multiply both sides by 2 before subtracting p.'], ['q = 2A + p', 'Sign slip: subtract p from both sides.'], ['q = 2(A − p)', 'Multiply A by 2 first, then subtract p: 2A − p.']]],
+        ['A runner’s average speed is s = d/t. Which equation gives t in terms of d and s?', 't = d/s', [['t = ds', 'Multiply both sides by t, then divide by s.'], ['t = s/d', 'Upside down: st = d, so t = d/s.'], ['t = d − s', 'Undo division with multiplication and division, not subtraction.']]],
+        ['A circle’s circumference is C = 2πr. Which equation gives r in terms of C?', 'r = C/(2π)', [['r = 2πC', 'Divide by 2π; don’t multiply.'], ['r = C − 2π', '2π multiplies r, so undo it by dividing.'], ['r = 2C/π', 'Both the 2 and the π are divided out: r = C ÷ (2π).']]],
+        ['A shop’s profit is P = R − C, where R is revenue and C is cost. Which equation gives C in terms of P and R?', 'C = R − P', [['C = P − R', 'Add C to both sides and subtract P: C = R − P.'], ['C = R + P', 'Sign slip: C = R − P.'], ['C = P/R', 'The relationship is subtraction, not division.']]],
+        ['A server’s weekly pay is E = 15h + 40, where h is hours worked. Which equation gives h in terms of E?', 'h = (E − 40)/15', [['h = E/15 − 40', 'Subtract 40 before dividing by 15.'], ['h = (E + 40)/15', 'Sign slip: subtract 40 from both sides.'], ['h = 15(E − 40)', 'Divide by 15; don’t multiply.']]],
+        ['The area of a trapezoid is A = ((a + b)/2)h. Which equation gives h in terms of A, a and b?', 'h = 2A/(a + b)', [['h = A/(2(a + b))', 'Undo dividing by 2 by multiplying A by 2.'], ['h = 2A − a − b', '(a + b) multiplies h, so divide by it.'], ['h = A(a + b)/2', 'Divide by (a + b)/2; don’t multiply.']]],
+        ['Density is D = m/V, where m is mass and V is volume. Which equation gives V in terms of m and D?', 'V = m/D', [['V = mD', 'Multiply both sides by V, then divide by D.'], ['V = D/m', 'Upside down: DV = m, so V = m/D.'], ['V = m − D', 'Undo division with multiplication and division, not subtraction.']]],
+        ['The volume of a cylinder is V = πr²h. Which equation gives h in terms of V and r?', 'h = V/(πr²)', [['h = Vπr²', 'Divide by πr²; don’t multiply.'], ['h = πr²/V', 'Upside down: h = V ÷ (πr²).'], ['h = V − πr²', 'πr² multiplies h, so undo it by dividing.']]],
+        ['A team’s score is T = 6n + 4s, where n and s count two kinds of goals. Which equation gives s in terms of T and n?', 's = (T − 6n)/4', [['s = T/4 − 6n', 'Subtract 6n before dividing by 4.'], ['s = (T + 6n)/4', 'Sign slip: subtract 6n from both sides.'], ['s = 4(T − 6n)', 'Divide by 4; don’t multiply.']]]
       ]);
       return { prompt: f[0], answer: f[1], wrong: f[2], hint: 'Undo the operations around the variable in reverse order.', explanation: `Isolating the variable gives ${f[1]}.` };
     }],
@@ -669,7 +677,7 @@ const T3 = {
       const D = b * b - 4 * a * c; if ((kind === 'two' && D <= 0) || (kind === 'none' && D >= 0) || !b) return null;
       const labels = { two: 'Exactly two', one: 'Exactly one', none: 'No real solutions', many: 'Infinitely many' };
       const why = { two: 'Two solutions needs b² − 4ac > 0.', one: 'One solution needs b² − 4ac = 0 exactly.', none: 'No real solutions needs b² − 4ac < 0.', many: 'A quadratic equation can’t have infinitely many solutions.' };
-      return { prompt: `How many distinct real solutions does ${poly([a, b, c])} = 0 have?`, answer: labels[kind],
+      return { prompt: `How many real numbers x satisfy ${poly([a, b, c])} = 0?`, answer: labels[kind],
         wrong: Object.keys(labels).filter(k => k !== kind).map(k => [labels[k], `${why[k]} Here b² − 4ac = ${D}.`]),
         hint: 'Compute the discriminant b² − 4ac.', explanation: `b² − 4ac = ${paren(b)}² − 4(${a})(${paren(c)}) = ${D}, which is ${D > 0 ? 'positive, so there are two real solutions' : D === 0 ? 'zero, so there is exactly one real solution' : 'negative, so there are no real solutions'}.` };
     }],
@@ -790,11 +798,289 @@ const third = [
   ...buildSpr('algebra', 'spr3-alg', 35, keys, SPR3.algebra),
   ...buildSpr('advanced', 'spr3-adv', 28, keys, SPR3.advanced)
 ];
-const final = [...all, ...third];
-assert.equal(final.length, 1000 - 166);
+
+// ---------- Fourth pass (2026-12-04): grow the bank to 1,400 ----------
+// 400 more questions so the whole bank matches the digital SAT's weights (about 35% / 35% / 15% / 15%).
+// Algebra and Advanced Math draw on both the third- and fourth-pass templates. Written from scratch for Scoreleap.
+const sqrtForm = (out, inn) => (inn === 1 ? `${out}` : `${out === 1 ? '' : out}√${inn}`);
+const T4 = {
+  algebra: [
+    ['Infinitely many solutions', 'advanced', 'An equation has infinitely many solutions when both sides simplify to the same expression: same x-coefficient and same constant.', () => {
+      const a = int(2, 9), k = int(-8, 9), c = int(-12, 12); if (!k) return null;
+      const d = a * k + c;
+      return { prompt: `The equation ${a}(x + k)${term(c)} = ${lin(a, d)} is true for every value of x. What is the value of the constant k?`, answer: k,
+        wrong: [[d, `${d} is the constant on the right. The left side’s constant is ${a}k${term(c)}, which must equal it.`], [d - c, `That’s ${a}k. Divide by ${a}.`], [-k, SIGN]],
+        hint: `Distribute, then make the constants on both sides equal.`, explanation: `${a}x + ${a}k${term(c)} = ${lin(a, d)} for every x when ${a}k${term(c)} = ${d}, so ${a}k = ${d - c} and k = ${k}.` };
+    }],
+    ['Writing linear functions', 'medium', 'A cost with a one-time charge and a per-unit rate is linear: C = rate × units + one-time charge.', () => {
+      const ctx = pick([['A dog walker charges', 'to sign up a new client plus', 'per walk', 'w', 'walks'], ['A climbing gym charges', 'for gear rental plus', 'per hour of climbing', 'h', 'hours'], ['A tutoring center charges', 'for an assessment plus', 'per session', 's', 'sessions'], ['A boat dock charges', 'to launch a boat plus', 'per day of mooring', 'd', 'days']]);
+      const f = pick([25, 30, 40, 45, 60, 75, 80]), r = pick([12, 15, 18, 22, 35, 40, 55]), v = ctx[3]; if (f === r) return null;
+      return { prompt: `${ctx[0]} $${f} ${ctx[1]} $${r} ${ctx[2]}. Which function gives the total charge C, in dollars, for ${v} ${ctx[4]}?`, answer: `C(${v}) = ${r}${v} + ${f}`,
+        wrong: [[`C(${v}) = ${f}${v} + ${r}`, `The one-time $${f} is charged once; the $${r} is what multiplies the number of ${ctx[4]}.`], [`C(${v}) = ${f + r}${v}`, `Only the $${r} repeats for each of the ${ctx[4]}. The $${f} is added once.`], [`C(${v}) = ${r}(${v} + ${f})`, `That charges $${r} × ${f} = $${r * f} up front instead of $${f}.`]],
+        hint: 'Which amount repeats for each unit, and which is paid once?', explanation: `Each of the ${ctx[4]} adds $${r}, and $${f} is paid once, so C(${v}) = ${r}${v} + ${f}.` };
+    }],
+    ['Equation of a line through two points', 'medium', 'Through two points: find the slope, then substitute one point into y = mx + b to find b.', () => {
+      const m = pick([-4, -3, -2, 2, 3, 4, 5]), b = int(-9, 9), x1 = int(-4, 3), x2 = x1 + int(1, 4); if (!b || b === m || b === -m) return null;
+      const P = x => `(${x}, ${m * x + b})`;
+      return { prompt: `Which equation defines the line that passes through ${P(x1)} and ${P(x2)}?`, answer: `y = ${lin(m, b)}`,
+        wrong: [[`y = ${lin(m, -b)}`, 'Sign slip on the intercept: b = y − mx.'], [`y = ${lin(b, m)}`, 'You swapped the slope and the intercept.'], [`y = ${lin(-m, b + 2 * m * x1)}`, 'Right size slope, wrong sign. Subtract the coordinates in the same order.']],
+        hint: 'Find the slope, then substitute one point.', explanation: `Slope = ${m * (x2 - x1)} ÷ ${x2 - x1} = ${m}. Then ${m * x1 + b} = ${m}(${x1}) + b gives b = ${b}.` };
+    }],
+    ['Systems with infinitely many solutions', 'advanced', 'A linear system has infinitely many solutions when one equation is a constant multiple of the other.', () => {
+      const a = int(2, 7), b = int(2, 7), c = int(2, 15), n = int(2, 5); if (gcd(gcd(a, b), c) !== 1) return null;
+      return { prompt: `In the system ${a}x + ${b}y = ${c} and ${n * a}x + ky = ${n * c}, k is a constant. For what value of k does the system have infinitely many solutions?`, answer: n * b,
+        wrong: [[b, `With k = ${b}, the second equation isn’t ${n} times the first, so the lines aren’t the same.`], [n * a, `${n * a} is the second x-coefficient. k must be ${b} scaled by ${n}.`], [n * c, `${n * c} is the constant. Scale the y-coefficient instead.`]],
+        hint: `The second equation must be the first one multiplied by ${n}.`, explanation: `${n * a} = ${n} × ${a} and ${n * c} = ${n} × ${c}, so k = ${n} × ${b} = ${n * b}. The equations then describe the same line.` };
+    }],
+    ['Vertical and horizontal lines', 'foundation', 'A vertical line has equation x = c (every point shares x); a horizontal line has equation y = c.', () => {
+      const x = int(-8, 8), y1 = int(-8, 8), y2 = int(-8, 8), vert = pick([true, false]); if (y1 === y2 || x === y1 || x === y2 || !x || !y1) return null;
+      const [p, q] = vert ? [`(${x}, ${y1})`, `(${x}, ${y2})`] : [`(${y1}, ${x})`, `(${y2}, ${x})`];
+      return { prompt: `Which equation defines the line through ${p} and ${q}?`, answer: vert ? `x = ${x}` : `y = ${x}`,
+        wrong: [[vert ? `y = ${x}` : `x = ${x}`, `Both points share the ${vert ? 'x' : 'y'}-coordinate ${x}, so the line is ${vert ? 'vertical: x' : 'horizontal: y'} = ${x}.`], [vert ? `y = ${y1}` : `x = ${y1}`, `That only fits the first point.`], [`y = ${x}x`, 'That line passes through the origin with slope ' + x + ', not through these points.']],
+        hint: 'Which coordinate do the two points share?', explanation: `Both points have ${vert ? 'x' : 'y'} = ${x}, so the line is ${vert ? 'vertical' : 'horizontal'}: ${vert ? 'x' : 'y'} = ${x}.` };
+    }],
+    ['Inequalities with negative coefficients', 'medium', 'Multiplying or dividing an inequality by a negative number reverses the inequality sign.', () => {
+      const a = int(2, 7), x = int(-9, 6), b = int(-15, 20), c = -a * x + b, strict = pick([true, false]);
+      const ans = strict ? x - 1 : x;
+      return { prompt: `What is the greatest integer x that satisfies −${a}x${term(b)} ${strict ? '>' : '≥'} ${c}?`, answer: ans,
+        wrong: [[-x, `Sign slip: −${a}x ${strict ? '>' : '≥'} ${c - b} gives x ${strict ? '<' : '≤'} ${x}.`], [strict ? x : x + 1, strict ? `x = ${x} makes both sides equal, and the inequality is strict.` : `Dividing by −${a} reverses the sign: x ≤ ${x}, so ${x + 1} is too big.`], [ans - 1, `It works, but ${ans} is greater and also works.`]],
+        hint: `Isolate x and flip the sign when you divide by −${a}.`, explanation: `−${a}x ${strict ? '>' : '≥'} ${c - b}, and dividing by −${a} flips the sign: x ${strict ? '<' : '≤'} ${x}. The greatest integer is ${ans}.` };
+    }],
+    ['Compound inequalities', 'advanced', 'A compound inequality a < expression < b is solved by doing the same operation to all three parts.', () => {
+      const m = pick([2, 3, 4]), lo = int(-6, 4), hi = lo + int(3, 9), b = int(-9, 9);
+      const L = m * lo + b, H = m * hi + b, count = hi - lo - 1;
+      return { prompt: `How many integers x satisfy ${L} < ${lin(m, b)} < ${H}?`, answer: count,
+        wrong: [[count + 2, `The inequalities are strict, so x = ${lo} and x = ${hi} don’t count.`], [count + 1, `Count the integers strictly between ${lo} and ${hi}: ${hi} − ${lo} − 1.`], [H - L - 1, `That counts integer values of ${lin(m, b)}, not of x.`]],
+        hint: `Subtract ${b} from all three parts, then divide by ${m}.`, explanation: `${lo} < x < ${hi}, so x can be ${lo + 1} through ${hi - 1}: ${count} integers.` };
+    }],
+    ['Comparing linear rates', 'medium', 'Two linear costs are equal where their equations are equal: set them equal and solve.', () => {
+      const ctx = pick([['Car-share plan A costs', 'plan B costs', 'per hour of driving', 'hours'], ['Print shop A charges', 'print shop B charges', 'per page', 'pages'], ['Bowling alley A charges', 'bowling alley B charges', 'per game', 'games']]);
+      const n = int(4, 25), r1 = int(2, 9), r2 = r1 + int(1, 6), f2 = int(5, 40), f1 = f2 + (r2 - r1) * n;
+      return { prompt: `${ctx[0]} $${f1} plus $${r1} ${ctx[2]}, and ${ctx[1]} $${f2} plus $${r2} ${ctx[2]}. For how many ${ctx[3]} do the two cost the same?`, answer: n,
+        wrong: [[Math.round((f1 + f2) / (r2 - r1)), 'Subtract the fixed charges; don’t add them.'], [f1 - f2, `${f1 - f2} is the difference in fixed charges. Divide it by the difference in rates, ${r2 - r1}.`], [n + 1, SLIP]],
+        hint: `Set ${f1} + ${r1}n = ${f2} + ${r2}n.`, explanation: `${f1 - f2} = ${r2 - r1}n, so n = ${n}.` };
+    }],
+    ['Expressions from equations', 'medium', 'Shortcut: if the expression asked for is a multiple of one side of the equation, scale the equation instead of solving for x.', () => {
+      const a = int(2, 9), b = int(-12, 12), c = int(-20, 40), k = pick([2, 3, 4, -2, -3]), d = int(-9, 9); if (!b || (c - b) % a === 0) return null;
+      const ans = k * c + d;
+      return { prompt: `If ${lin(a, b)} = ${c}, what is the value of ${lin(k * a, k * b + d)}?`, answer: ans,
+        wrong: [[k * c, `${lin(k * a, k * b + d)} is ${k}(${lin(a, b)})${term(d)}. You left off the${term(d)}.`], [c + d, `Multiply the whole equation by ${k} first.`], [k * (c + d), `Only ${lin(a, b)} is multiplied by ${k}; the${term(d)} is added after.`]],
+        hint: `Write ${lin(k * a, k * b + d)} in terms of ${lin(a, b)}.`, explanation: `${lin(k * a, k * b + d)} = ${k}(${lin(a, b)})${term(d)} = ${k}(${c})${term(d)} = ${ans}.` };
+    }],
+    ['Intersection of two lines', 'medium', 'Two lines intersect where their y-values are equal: set the expressions equal, solve for x, then find y.', () => {
+      const x = int(-6, 6), y = int(-8, 8), m1 = int(-4, 4), m2 = int(-4, 4); if (m1 === m2 || !m1 || !m2) return null;
+      const b1 = y - m1 * x, b2 = y - m2 * x;
+      return { prompt: `At what point do the lines y = ${lin(m1, b1)} and y = ${lin(m2, b2)} intersect?`, answer: point(x, y),
+        wrong: [[point(y, x), 'You swapped the coordinates.'], [point(-x, m1 * -x + b1), 'Sign slip when solving for x.'], [point(x, b1), `${b1} is the first line’s y-intercept, not the y-value at x = ${x}.`]],
+        hint: `Set ${lin(m1, b1)} = ${lin(m2, b2)}.`, explanation: `${m1 - m2}x = ${b2 - b1}, so x = ${x}. Then y = ${m1}(${x})${term(b1)} = ${y}.` };
+    }],
+    ['Points on a line', 'medium', 'Points lie on one line when every pair gives the same slope.', () => {
+      const m = pick([-3, -2, 2, 3, 4]), b = int(-8, 8), x1 = int(-3, 2), x2 = x1 + int(1, 3), k = x2 + int(2, 7);
+      return { prompt: `The points (${x1}, ${m * x1 + b}), (${x2}, ${m * x2 + b}) and (k, ${m * k + b}) lie on the same line. What is the value of k?`, answer: k,
+        wrong: [[m * k + b, `${m * k + b} is the y-coordinate of the third point.`], [Math.round((m * k + b) / m), 'You divided by the slope without accounting for the intercept.'], [k + 1, SLIP]],
+        hint: 'Find the slope from the first two points, then use it with the third.', explanation: `Slope = ${m}. The line is y = ${lin(m, b)}, so ${m * k + b} = ${lin(m, b).replace('x', 'k')} and k = ${k}.` };
+    }],
+    ['Evaluating linear functions', 'foundation', 'Function notation: substitute the input for x everywhere, then simplify.', () => {
+      const p = int(1, 5), q = pick([2, 3, 4, 5]), c = int(-10, 10), k = q * int(-4, 6); if (gcd(p, q) !== 1 || !k) return null;
+      const v = (p * k) / q + c;
+      return { prompt: `If f(x) = (${p}/${q})x${term(c)}, what is the value of f(${k})?`, answer: v,
+        wrong: [[(p * k) / q, `You left off the${term(c)}.`], [p * k + c, `Multiply by ${p}/${q}, not ${p}.`], [(q * k) / p % 1 ? v + 2 : (q * k) / p + c, `Upside down: multiply by ${p}/${q}, not ${q}/${p}.`]],
+        hint: `Replace x with ${k}.`, explanation: `f(${k}) = (${p}/${q})(${k})${term(c)} = ${(p * k) / q}${term(c)} = ${v}.` };
+    }]
+  ],
+  advanced: [
+    ['Compound interest', 'medium', 'Compound growth: P(1 + r)^t, where r is the rate per period as a decimal. Each period grows from the new amount.', () => {
+      const P = pick([500, 1000, 2000, 2500, 4000, 5000]), r = pick([10, 20, 5]), t = r === 5 ? 2 : pick([2, 3]);
+      const v = Math.round(P * ((100 + r) / 100) ** t * 100) / 100; if (!Number.isInteger(v)) return null;
+      return { prompt: `A savings bond worth $${P} earns ${r}% interest, compounded once a year. If no money is added or removed, what is its value, in dollars, after ${t} years?`, answer: v,
+        wrong: [[P + (P * r * t) / 100, `That adds ${r}% of the original $${P} each year (simple interest). Compounding adds ${r}% of the new amount.`], [Math.round(P * (1 + r / 100)), 'That’s the value after only 1 year.'], [Math.round((P * r * t) / 100), `That’s only the interest earned (simple interest), not the bond’s value.`]],
+        hint: `Multiply by ${(100 + r) / 100} once for each year.`, explanation: `${P} × ${(100 + r) / 100}^${t} = ${v}.` };
+    }],
+    ['Writing exponential models', 'medium', 'Exponential model: start × (1 + r)^t for growth of r per period, start × (1 − r)^t for decay.', () => {
+      const ctx = pick([['A town has', 'residents, and its population', 'year'], ['A museum’s membership list has', 'members, and the number of members', 'year'], ['A newly planted wetland has', 'frogs, and the frog count', 'season'], ['A battery-powered sensor starts with', 'units of charge, and its charge', 'day']]);
+      const a = pick([200, 300, 450, 600, 800, 1200]), p = pick([3, 4, 6, 8, 12, 15]), up = !ctx[0].includes('sensor') && pick([true, true, false]);
+      const f = up ? (100 + p) / 100 : (100 - p) / 100;
+      return { prompt: `${ctx[0]} ${a} ${ctx[1]} ${up ? 'increases' : 'decreases'} by ${p}% each ${ctx[2]}. Which function gives the amount t ${ctx[2]}s later?`, answer: `f(t) = ${a}(${f})^t`,
+        wrong: [[`f(t) = ${a}(${p / 100})^t`, `${p / 100} would keep only ${p}% each ${ctx[2]}. The factor is 1 ${up ? '+' : '−'} ${p / 100}.`], [`f(t) = ${a}(${up ? (100 - p) / 100 : (100 + p) / 100})^t`, `That factor ${up ? 'shrinks' : 'grows'} the amount. ${up ? 'Growth' : 'Decay'} needs a factor ${up ? 'above' : 'below'} 1.`], [`f(t) = ${a} ${up ? '+' : '−'} ${a * p / 100}t`, `That changes by the same amount each ${ctx[2]}, which is linear, not a percent of the current amount.`]],
+        hint: `A ${p}% ${up ? 'increase' : 'decrease'} multiplies by 1 ${up ? '+' : '−'} ${p / 100}.`, explanation: `Each ${ctx[2]} the amount is multiplied by ${f}, so f(t) = ${a}(${f})^t.` };
+    }],
+    ['Exponent rules', 'medium', 'Exponent rules: xᵃ·xᵇ = xᵃ⁺ᵇ, (xᵃ)ᵇ = xᵃᵇ, and xᵃ ÷ xᵇ = xᵃ⁻ᵇ.', () => {
+      const a = int(2, 5), b = int(2, 4), c = int(1, 9), d = int(1, 12), k = a * b + c - d; if (k === 0) return null;
+      return { prompt: `For x > 0, (x^${a})^${b} · x^${c} ÷ x^${d} = x^k. What is the value of k?`, answer: k,
+        wrong: [[a + b + c - d, `A power of a power multiplies the exponents: (x^${a})^${b} = x^${a * b}.`], [a * b * c - d, `Multiplying powers with the same base adds the exponents: x^${a * b} · x^${c} = x^${a * b + c}.`], [a * b + c + d, 'Dividing subtracts exponents.']],
+        hint: 'Apply the rules one step at a time.', explanation: `(x^${a})^${b} = x^${a * b}; times x^${c} gives x^${a * b + c}; divided by x^${d} gives x^${k}.` };
+    }],
+    ['Simplifying radicals', 'medium', 'Simplifying √n: write n as (perfect square) × (leftover) and take the square root of the perfect square.', () => {
+      const o = int(2, 9), i = pick([2, 3, 5, 6, 7, 10]), n = o * o * i;
+      return { prompt: `Which expression is equivalent to √${n}?`, answer: sqrtForm(o, i),
+        wrong: [[sqrtForm(i, o), 'You swapped the number outside and the number inside the root.'], [sqrtForm(o * o, i), `Take the square root of ${o * o}: it comes out as ${o}, not ${o * o}.`], [sqrtForm(o, i * 2), `Check by squaring: (${sqrtForm(o, i * 2)})² = ${o * o * i * 2}, not ${n}.`]],
+        hint: `Find the largest perfect square that divides ${n}.`, explanation: `${n} = ${o * o} × ${i}, so √${n} = √${o * o} × √${i} = ${sqrtForm(o, i)}.` };
+    }],
+    ['Zeros of polynomials', 'foundation', 'Zero-product property: a product is zero when any factor is zero, so each factor gives one zero.', () => {
+      const a = int(1, 9), b = int(1, 9), c = pick([2, 4, 6, 8, 10, 3, 9]), u = pick([2, 3]); if (c % u || a === b) return null;
+      const sum = a - b + c / u;
+      return { prompt: `What is the sum of the zeros of p(x) = (x − ${a})(x + ${b})(${u}x − ${c})?`, answer: sum,
+        wrong: [[a + b + c, `The zeros are ${a}, −${b} and ${c}/${u}, not the numbers as written.`], [a - b + c, `${u}x − ${c} = 0 gives x = ${c / u}, not ${c}.`], [-a + b - c / u, SIGN]],
+        hint: 'Set each factor equal to 0.', explanation: `The zeros are ${a}, −${b} and ${c / u}; their sum is ${sum}.` };
+    }],
+    ['Quadratic from vertex and a point', 'advanced', 'Vertex form y = a(x − h)² + k: substitute a known point to find a.', () => {
+      const h = int(-5, 5), k = int(-9, 9), a = pick([-3, -2, -1, 1, 2, 3, 4]), x0 = h + pick([-3, -2, -1, 1, 2, 3]), y0 = a * (x0 - h) ** 2 + k;
+      return { prompt: `A parabola has vertex (${h}, ${k}) and passes through (${x0}, ${y0}). Its equation is y = a(x${term(-h)})²${term(k)}. What is the value of a?`, answer: a,
+        wrong: [[y0 - k, `${y0 - k} is a(x${term(-h)})². Divide by (${x0}${term(-h)})² = ${(x0 - h) ** 2}.`], [(y0 - k) / (x0 - h) % 1 ? -a : (y0 - k) / (x0 - h), `Divide by the square of ${x0 - h}, not by ${x0 - h}.`], [-a, SIGN]],
+        hint: `Substitute x = ${x0} and y = ${y0}.`, explanation: `${y0} = a(${x0 - h})²${term(k)}, so ${coef((x0 - h) ** 2, 'a')} = ${y0 - k} and a = ${a}.` };
+    }],
+    ['Rational functions', 'medium', 'Evaluate a rational function by substituting, simplifying the denominator first.', () => {
+      const a = int(-6, 6), q = pick([1, 2, 3, 4, 6]), k = q * int(1, 6) * pick([1, -1]), c = int(-9, 9), x = a + q;
+      const v = k / q + c;
+      return { prompt: `If f(x) = ${k < 0 ? '−' : ''}${Math.abs(k)} / (x${term(-a)})${term(c)}, what is the value of f(${x})?`, answer: v,
+        wrong: [[k / q, `You left off the${term(c)}.`], [k / (x + a) % 1 || x + a === 0 ? v + 1 : k / (x + a) + c, 'Sign slip in the denominator.'], [k * q + c, `Divide ${k} by ${q}; don’t multiply.`]],
+        hint: `First find ${x}${term(-a)}.`, explanation: `f(${x}) = ${k} / ${q}${term(c)} = ${k / q}${term(c)} = ${v}.` };
+    }],
+    ['Square-root method', 'foundation', 'If (x − h)² = s with s > 0, then x − h = √s or x − h = −√s.', () => {
+      const h = int(-9, 9), s = int(2, 12);
+      return { prompt: `What is the greater solution of (x${term(-h)})² = ${s * s}?`, answer: h + s,
+        wrong: [[h - s, 'That’s the smaller solution.'], [s, `${s} is x${term(-h)}. Solve for x.`], [s * s + h, `Take the square root of ${s * s} first.`]],
+        hint: 'Take the square root of both sides, remembering ±.', explanation: `x${term(-h)} = ±${s}, so x = ${h + s} or x = ${h - s}. The greater is ${h + s}.` };
+    }],
+    ['Distance between x-intercepts', 'medium', 'The x-intercepts of a quadratic are its zeros; factor to find them.', () => {
+      const r = int(-9, 9), s = int(-9, 9); if (r >= s) return null;
+      return { prompt: `The graph of y = ${poly([1, -(r + s), r * s])} crosses the x-axis at two points. What is the distance between them?`, answer: s - r,
+        wrong: [[r + s, `${r + s} is the sum of the x-intercepts, not the distance.`], [Math.abs(r * s) === s - r ? s - r + 2 : Math.abs(r * s), `${Math.abs(r * s)} comes from the constant term (the product of the intercepts).`], [s - r + 1, SLIP]],
+        hint: 'Factor to find both x-intercepts.', explanation: `${poly([1, -(r + s), r * s])} = ${[r, s].map(v => (v ? `(x${term(-v)})` : 'x')).join('')}, so the intercepts are x = ${r} and x = ${s}. Their distance is ${s - r}.` };
+    }],
+    ['Factoring special products', 'medium', 'Difference of squares: a² − b² = (a − b)(a + b).', () => {
+      const p = int(1, 9), q = int(1, 9); if (p === q || gcd(p, q) !== 1) return null;
+      const A = `${p === 1 ? '' : p}x`, B = `${q === 1 ? '' : q}y`;
+      return { prompt: `Which expression is equivalent to ${p * p === 1 ? '' : p * p}x² − ${q * q === 1 ? '' : q * q}y²?`, answer: `(${A} − ${B})(${A} + ${B})`,
+        wrong: [[`(${A} − ${B})²`, `(${A} − ${B})² has a middle term, −${2 * p * q}xy.`], [`(${A} + ${B})²`, `(${A} + ${B})² has a middle term, +${2 * p * q}xy, and a plus between the squares.`], [`(${p * p}x − ${q * q}y)(x + y)`, `Multiplying out gives ${p * p}x² ${p * p - q * q < 0 ? '−' : '+'} ${Math.abs(p * p - q * q)}xy − ${q * q}y², which has an xy-term.`]],
+        hint: `Write each term as a square: (${A})² and (${B})².`, explanation: `${p * p === 1 ? '' : p * p}x² − ${q * q === 1 ? '' : q * q}y² = (${A})² − (${B})² = (${A} − ${B})(${A} + ${B}).` };
+    }],
+    ['Equations with a variable in the denominator', 'advanced', 'Clear the denominator by multiplying by x (x ≠ 0), solve the quadratic, and check each solution.', () => {
+      const r = int(1, 9), t = int(1, 12); if (r === t) return null;
+      return { prompt: `What is the greater solution of x + ${r * t}/x = ${r + t}?`, answer: Math.max(r, t),
+        wrong: [[Math.min(r, t), 'That’s the smaller solution.'], [r + t, `Multiplying by x gives x² + ${r * t} = ${r + t}x, not x = ${r + t}.`], [r * t, `${r * t} is the product of the solutions.`]],
+        hint: 'Multiply every term by x.', explanation: `x² − ${r + t}x + ${r * t} = 0 factors as (x − ${r})(x − ${t}) = 0, so x = ${r} or ${t}. The greater is ${Math.max(r, t)}.` };
+    }],
+    ['Parabolas and horizontal lines', 'medium', 'y = a(x − h)² + k with a > 0 has minimum k, so the line y = c meets it twice if c > k, once if c = k and never if c < k.', () => {
+      const h = int(-6, 6), k = int(-8, 8), kind = pick(['two', 'one', 'none']), c = kind === 'one' ? k : kind === 'two' ? k + int(1, 9) : k - int(1, 9);
+      const labels = { two: 'Two', one: 'One', none: 'Zero', many: 'Infinitely many' };
+      const why = { two: `Two needs the line above the vertex: c > ${k}.`, one: `One needs the line to touch the vertex exactly: c = ${k}.`, none: `Zero needs the line below the vertex: c < ${k}.`, many: 'A line and a parabola can’t share infinitely many points.' };
+      return { prompt: `How many points do the graphs of y = ${vertexForm(h, k)} and y = ${c} have in common?`, answer: labels[kind],
+        wrong: Object.keys(labels).filter(x => x !== kind).map(x => [labels[x], why[x]]),
+        hint: 'Find the vertex and compare its y-value with the line.', explanation: `The parabola opens up with its lowest point at y = ${k}. The line y = ${c} is ${c > k ? 'above it, so it crosses twice' : c === k ? 'at the vertex, so it touches once' : 'below it, so they never meet'}.` };
+    }]
+  ],
+  data: [
+    ['Original amount before a percent change', 'medium', 'Reverse a percent change by dividing by the multiplier: original = new ÷ (1 ± p/100).', () => {
+      const p = pick([10, 20, 25, 40, 50, 15, 30]), off = pick([true, false]), o = int(2, 30) * 20, n = off ? o * (100 - p) / 100 : o * (100 + p) / 100; if (!Number.isInteger(n)) return null;
+      const ctx = off ? `After a ${p}% discount, a pair of headphones costs $${n}. What was the price before the discount?` : `After a ${p}% increase, a concert venue’s capacity is ${n} seats. What was its capacity before the increase?`;
+      return { prompt: ctx, answer: o,
+        wrong: [[off ? n * (100 + p) / 100 : n * (100 - p) / 100, `The ${p}% is a percent of the original amount, not of ${n}.`], [off ? n + p : n - p, `${p}% isn’t ${p} ${off ? 'dollars' : 'seats'}.`], [Math.round(n * p / 100), `That’s ${p}% of ${n}.`]],
+        hint: `${n} is ${off ? 100 - p : 100 + p}% of the original.`, explanation: `${n} ÷ ${(off ? 100 - p : 100 + p) / 100} = ${o}.` };
+    }],
+    ['Combined mean', 'advanced', 'Combined mean = (sum of all values) ÷ (total count). Weight each group’s mean by its size.', () => {
+      const n1 = int(5, 30), n2 = int(5, 30), m1 = int(60, 95), m2 = int(60, 95), tot = n1 * m1 + n2 * m2; if (tot % (n1 + n2) || n1 === n2 || m1 === m2) return null;
+      return { prompt: `One class of ${n1} students had a mean test score of ${m1}, and another class of ${n2} students had a mean score of ${m2}. What is the mean score of all ${n1 + n2} students?`, answer: tot / (n1 + n2),
+        wrong: [[(m1 + m2) / 2 % 1 ? Math.round((m1 + m2) / 2) : (m1 + m2) / 2, 'Averaging the two means ignores that the classes are different sizes.'], [tot, `${tot} is the total of all the scores. Divide by ${n1 + n2}.`], [tot / (n1 + n2) + 1, SLIP]],
+        hint: 'Find each class’s total score first.', explanation: `${n1}(${m1}) + ${n2}(${m2}) = ${tot}, and ${tot} ÷ ${n1 + n2} = ${tot / (n1 + n2)}.` };
+    }],
+    ['Mean after adding a value', 'medium', 'A new value changes the total; recompute the mean as new total ÷ new count.', () => {
+      const n = int(4, 12), m = int(10, 90), v = int(5, 150), nm = (n * m + v) / (n + 1); if (!Number.isInteger(nm) || nm === m) return null;
+      return { prompt: `A data set of ${n} numbers has a mean of ${m}. When the number ${v} is added, what is the mean of the ${n + 1} numbers?`, answer: nm,
+        wrong: [[(m + v) / 2 % 1 ? nm + 2 : (m + v) / 2, `That averages ${m} and ${v} as if each counted once.`], [(n * m + v) / n % 1 ? nm - 2 : (n * m + v) / n, `Divide by the new count, ${n + 1}.`], [n * m + v, 'That’s the new total. Divide by the count.']],
+        hint: `The original total is ${n} × ${m}.`, explanation: `${n * m} + ${v} = ${n * m + v}, and ${n * m + v} ÷ ${n + 1} = ${nm}.` };
+    }],
+    ['Percent increase', 'foundation', 'Percent change = (new − original) ÷ original × 100.', () => {
+      const o = pick([20, 40, 50, 80, 120, 150, 200, 250, 400]), p = pick([5, 10, 15, 20, 25, 30, 40, 60, 75]), n = o * (100 + p) / 100; if (!Number.isInteger(n)) return null;
+      return { prompt: `The number of volunteers at a food bank rose from ${o} to ${n}. By what percent did it increase?`, answer: p,
+        wrong: [[n - o, `${n - o} is the increase in volunteers. Divide by the original ${o}.`], [Math.round((n - o) / n * 1000) / 10, `Divide by the original amount, ${o}, not the new one.`], [100 + p, `${100 + p}% is the new amount as a percent of the old.`]],
+        hint: `Find the increase, then divide by ${o}.`, explanation: `(${n} − ${o}) ÷ ${o} = ${(n - o) / o}, which is ${p}%.` };
+    }],
+    ['Density', 'medium', 'Density = mass ÷ volume, so mass = density × volume.', () => {
+      const d = pick([2, 3, 4, 5, 6, 8]) / pick([1, 2]), s = int(2, 6), V = s ** 3, m = d * V; if (!Number.isInteger(m)) return null;
+      return { prompt: `A cube of modeling clay has edges ${s} centimeters long and a density of ${d} grams per cubic centimeter. What is its mass, in grams?`, answer: m,
+        wrong: [[d * s, `Use the volume, ${s}³ = ${V} cm³, not the edge length.`], [d * s * s, `${s}² is a face’s area. The volume is ${s}³.`], [V / d % 1 ? m + d : V / d, 'Multiply density by volume; don’t divide.']],
+        hint: 'Find the volume first.', explanation: `V = ${s}³ = ${V} cm³, so mass = ${d} × ${V} = ${m} grams.` };
+    }],
+    ['Estimating from a sample', 'medium', 'A random sample’s proportion estimates the population’s: population count ≈ (sample fraction) × population size.', () => {
+      const N = pick([1200, 2400, 3000, 4800, 6000, 9000]), s = pick([60, 80, 100, 120, 150, 200]), k = int(5, s - 5), est = N * k / s; if (!Number.isInteger(est)) return null;
+      return { prompt: `A school district has ${N} students. In a random sample of ${s} of them, ${k} said they walk to school. Based on the sample, about how many students in the district walk to school?`, answer: est,
+        wrong: [[k, `${k} is the count in the sample. Scale it up to all ${N} students.`], [N - est, 'That’s the estimate for students who don’t walk.'], [Math.round(N * k / 100), `${k} out of ${s} is ${k / s * 100}%, not ${k}%.`]],
+        hint: `Find ${k}/${s} of ${N}.`, explanation: `${k}/${s} × ${N} = ${est}.` };
+    }]
+  ],
+  geometry: [
+    ['Polygon angles', 'medium', 'The interior angles of an n-sided polygon add to (n − 2) × 180°; in a regular polygon each angle is that sum ÷ n.', () => {
+      const n = pick([5, 6, 8, 9, 10, 12, 15, 18, 20]), each = pick([true, false]), S = (n - 2) * 180;
+      return { prompt: each ? `What is the measure, in degrees, of each interior angle of a regular polygon with ${n} sides?` : `What is the sum, in degrees, of the interior angles of a polygon with ${n} sides?`, answer: each ? S / n : S,
+        wrong: each ? [[360 / n, `${360 / n}° is each exterior angle.`], [S, `${S}° is the sum of all ${n} angles.`], [180, 'Each interior angle of a polygon is less than 180°.']] : [[n * 180, 'Use n − 2, not n.'], [(n - 1) * 180, 'Use n − 2, not n − 1.'], [360, '360° is the sum of the exterior angles.']],
+        hint: 'Interior angle sum = (n − 2) × 180°.', explanation: each ? `(${n} − 2) × 180 = ${S}, and ${S} ÷ ${n} = ${S / n}.` : `(${n} − 2) × 180 = ${S}.` };
+    }],
+    ['Distance and midpoint', 'foundation', 'Distance = √((x₂ − x₁)² + (y₂ − y₁)²); midpoint = (average of the x’s, average of the y’s).', () => {
+      const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]]), x1 = int(-6, 6), y1 = int(-6, 6), sx = pick([1, -1]), sy = pick([1, -1]);
+      const x2 = x1 + sx * a, y2 = y1 + sy * b;
+      return { prompt: `What is the distance between (${x1}, ${y1}) and (${x2}, ${y2})?`, answer: c,
+        wrong: [[a + b, 'Distance isn’t the sum of the horizontal and vertical changes. Use the Pythagorean theorem.'], [c * c, `${c * c} is the distance squared.`], [c + 1, SLIP]],
+        hint: 'Find the horizontal and vertical changes, then use the Pythagorean theorem.', explanation: `Changes: ${a} and ${b}. √(${a * a} + ${b * b}) = √${c * c} = ${c}.` };
+    }],
+    ['Cone and sphere volume', 'medium', 'Cone: V = (1/3)πr²h. Sphere: V = (4/3)πr³.', () => {
+      if (pick(['cone', 'sphere']) === 'cone') {
+        const r = int(2, 9), h = 3 * int(1, 6), v = r * r * h / 3;
+        return { prompt: `A cone has radius ${r} and height ${h}. What is its volume?`, answer: pi(v),
+          wrong: [[pi(r * r * h), 'That’s a cylinder’s volume. A cone is one-third of it.'], [pi(r * h / 3), `Square the radius: r² = ${r * r}.`], [pi(4 * v), `Use the radius, ${r}, not the diameter, ${2 * r}.`]],
+          hint: 'V = (1/3)πr²h.', explanation: `(1/3)π(${r}²)(${h}) = ${pi(v)}.` };
+      }
+      const r = 3 * int(1, 3);
+      const v = 4 * r ** 3 / 3;
+      return { prompt: `A sphere has radius ${r}. What is its volume?`, answer: pi(v),
+        wrong: [[pi(4 * r * r), `${pi(4 * r * r)} is the surface area, 4πr².`], [pi(r ** 3), 'You left out the 4/3.'], [pi(4 * r * r * r), 'Multiply by 4/3, not 4.']],
+        hint: 'V = (4/3)πr³.', explanation: `(4/3)π(${r}³) = (4/3)π(${r ** 3}) = ${pi(v)}.` };
+    }],
+    ['Circle center from general form', 'advanced', 'Completing the square: x² + Dx + y² + Ey + F = 0 has center (−D/2, −E/2).', () => {
+      const h = int(-8, 8), k = int(-8, 8), r = int(2, 9); if (!h || !k || h === k) return null;
+      return { prompt: `The equation x² + y²${term(-2 * h)}x${term(-2 * k)}y${term(h * h + k * k - r * r)} = 0 defines a circle. What is its center?`, answer: point(h, k),
+        wrong: [[point(-h, -k), 'Sign slip: (x − h)² expands to x² − 2hx + h², so the center is (−D/2, −E/2).'], [point(-2 * h, -2 * k), 'Halve the coefficients of x and y.'], [point(k, h), 'You swapped the coordinates.']],
+        hint: 'Halve each linear coefficient and change its sign.', explanation: `(x${term(-h)})² + (y${term(-k)})² = ${r * r}, so the center is ${point(h, k)}.` };
+    }],
+    ['Special right triangles', 'medium', 'In a 45°-45°-90° triangle the hypotenuse is leg × √2; in a 30°-60°-90° triangle the sides are s, s√3 and 2s.', () => {
+      const s = int(2, 12), kind = pick(['45', '30-long', '30-hyp']);
+      if (kind === '45') return { prompt: `An isosceles right triangle has legs of length ${s}. What is the length of its hypotenuse?`, answer: `${s}√2`,
+        wrong: [[`${2 * s}`, 'The hypotenuse isn’t the sum of the legs.'], [`${s}√3`, '√3 belongs to the 30°-60°-90° triangle.'], [`${2 * s * s}`, `${2 * s * s} is the hypotenuse squared.`]], hint: 'Use the Pythagorean theorem or the 45°-45°-90° pattern.', explanation: `√(${s}² + ${s}²) = √${2 * s * s} = ${s}√2.` };
+      if (kind === '30-long') return { prompt: `In a 30°-60°-90° triangle, the side opposite the 30° angle has length ${s}. What is the length of the side opposite the 60° angle?`, answer: `${s}√3`,
+        wrong: [[`${2 * s}`, `${2 * s} is the hypotenuse.`], [`${s}√2`, '√2 belongs to the 45°-45°-90° triangle.'], [`${3 * s}`, 'The longer leg is s√3, not 3s.']], hint: 'Sides are in the ratio 1 : √3 : 2.', explanation: `The sides are ${s}, ${s}√3 and ${2 * s}.` };
+      return { prompt: `In a 30°-60°-90° triangle, the hypotenuse has length ${2 * s}. What is the length of the side opposite the 60° angle?`, answer: `${s}√3`,
+        wrong: [[`${s}`, `${s} is the side opposite 30°.`], [`${2 * s}√3`, 'Halve the hypotenuse first, then multiply by √3.'], [`${s}√2`, '√2 belongs to the 45°-45°-90° triangle.']], hint: 'The short leg is half the hypotenuse.', explanation: `Short leg = ${s}, so the side opposite 60° is ${s}√3.` };
+    }],
+    ['Scale factor and area', 'advanced', 'If lengths are multiplied by k, areas are multiplied by k² and volumes by k³.', () => {
+      const k = pick([2, 3, 4, 5]), A = int(3, 40), vol = pick([true, false]);
+      const sh = vol ? pick(['a rectangular box', 'a cylindrical can']) : pick(['a triangular garden bed', 'a hexagonal tile', 'a rectangular mural']);
+      return { prompt: `${sh[0].toUpperCase() + sh.slice(1)} has ${vol ? 'a volume' : 'an area'} of ${A} ${vol ? 'cubic' : 'square'} inches. A similar ${sh.split(' ').slice(1).join(' ')} has every length ${k} times as long. What is its ${vol ? 'volume' : 'area'}, in ${vol ? 'cubic' : 'square'} inches?`, answer: A * k ** (vol ? 3 : 2),
+        wrong: [[A * k, `${vol ? 'Volume' : 'Area'} doesn’t scale by k itself; it scales by k${vol ? '³' : '²'}.`], [A * k ** (vol ? 2 : 3), `${vol ? 'Volume' : 'Area'} has ${vol ? 'three' : 'two'} dimensions, so use k${vol ? '³' : '²'}.`], [A * 2 * k, `Multiply by k${vol ? '³' : '²'} = ${k ** (vol ? 3 : 2)}.`]],
+        hint: `${vol ? 'Volume' : 'Area'} scales by k${vol ? '³' : '²'}.`, explanation: `${A} × ${k}${vol ? '³' : '²'} = ${A} × ${k ** (vol ? 3 : 2)} = ${A * k ** (vol ? 3 : 2)}.` };
+    }]
+  ]
+};
+
+const numericOnly = ts => ts.filter(([skill]) => !['Number of solutions', 'Interpreting linear models', 'Systems of inequalities', 'Solving for a variable in a formula', 'Writing linear functions', 'Equation of a line through two points', 'Vertical and horizontal lines', 'Intersection of two lines',
+  'Number of real solutions', 'Factoring quadratics', 'Exponential percent change', 'Rational expressions', 'Function transformations', 'Writing exponential models', 'Simplifying radicals', 'Factoring special products', 'Parabolas and horizontal lines',
+  'Cone and sphere volume', 'Circle center from general form', 'Special right triangles'].includes(skill));
+const P4 = { algebra: [...T3.algebra, ...T4.algebra], advanced: [...T3.advanced, ...T4.advanced], data: T4.data, geometry: T4.geometry };
+const fourth = [
+  ...build('algebra', 'g4-alg', { templates: P4.algebra, total: 125, keys, keyOf }),
+  ...build('advanced', 'g4-adv', { templates: P4.advanced, total: 124, keys, keyOf }),
+  ...build('data', 'g4-data', { templates: P4.data, total: 29, keys, keyOf }),
+  ...build('geometry', 'g4-geo', { templates: P4.geometry, total: 18, keys, keyOf }),
+  ...buildSpr('algebra', 'spr4-alg', 44, keys, numericOnly(P4.algebra)),
+  ...buildSpr('advanced', 'spr4-adv', 44, keys, numericOnly(P4.advanced)),
+  ...buildSpr('data', 'spr4-data', 10, keys, numericOnly(P4.data)),
+  ...buildSpr('geometry', 'spr4-geo', 6, keys, numericOnly(P4.geometry))
+];
+
+const final = [...all, ...third, ...fourth];
+assert.equal(final.length, 1400 - 166);
 assert.equal(new Set(final.map(q => q.id)).size, final.length);
 assert.equal(new Set(final.map(keyOf)).size, final.length);
-for (const q of third) {
+for (const q of [...third, ...fourth]) {
   assert.ok(q.rule && q.hint && q.explanation, q.id);
   assert.ok(!/NaN|undefined|Infinity|\[object/.test(JSON.stringify(q)), q.id);
   if (q.format === 'spr') {
@@ -808,5 +1094,5 @@ for (const q of third) {
 
 const url = new URL('../app/questions-extra.js', import.meta.url);
 writeFileSync(url, `// Generated by tools/generate-questions.mjs. Do not edit by hand; edit the templates and re-run.\nwindow.ORBIT_EXTRA_QUESTIONS = ${JSON.stringify(final)};\n`);
-console.log(`Wrote ${final.length} questions (${third.length} in the third pass: ${third.filter(q => q.format !== 'spr').length} multiple choice, ${third.filter(q => q.format === 'spr').length} grid-in) to ${url.pathname}`);
+console.log(`Wrote ${final.length} questions (third pass ${third.length}, fourth pass ${fourth.length}: ${fourth.filter(q => q.format !== 'spr').length} multiple choice, ${fourth.filter(q => q.format === 'spr').length} grid-in) to ${url.pathname}`);
 
