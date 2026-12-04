@@ -46,3 +46,8 @@ The anon key is designed to be public. Row-level security in `schema.sql` is wha
 
 - Free projects pause after a week with no activity. Opening the dashboard wakes them; once students use the app daily it stays awake. The $25/month Pro plan never pauses.
 - To see who signed up: **Authentication → Users**. To see synced learners: **Table Editor → learners**.
+
+## Site URL and limits (2026-12-03)
+
+- Authentication → URL Configuration: Site URL is `https://scoreleap.app/app/`; redirect URLs allow `https://scoreleap.app/**`, the old GitHub Pages address and `http://localhost:4173/**`.
+- Authentication → Rate Limits: emails per hour raised from 30 to 100. Resend's free plan allows 100 emails a day, so move to a paid Resend plan before heavy marketing.
