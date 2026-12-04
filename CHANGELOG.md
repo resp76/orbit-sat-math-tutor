@@ -2,6 +2,13 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-04 — Reading & Writing section
+
+- New Math / Reading & Writing switch at the top of the app. Reading & Writing has its own 16-question diagnostic, smart practice by domain, mistake review, spaced review and progress, and remembers the learner's choice.
+- 1,400 original Reading & Writing questions in `app/questions-rw.js`, built by `tools/build-rw-questions.mjs` from `tools/reading-writing/questions.json`. Passages show tables, paired texts (Text 1/Text 2), student notes and fill-in blanks.
+- 530 questions had giveaway wrong answers rewritten before release; review and originality check in `docs/READING_WRITING_PROVENANCE.md`.
+- Timed modules stay Math-only for now. The free tier's 10 questions a day are shared across both subjects; the Season Pass covers both.
+
 ## 2026-12-04 — Originality check on the hand-written questions
 
 - Compared all 166 questions in `app.js` against 1,079 official SAT math questions from College Board's Question Bank. None was copied. Rewrote 4 questions and 2 templates (10 more items) whose setup was close to an official question; answers, difficulty and skills are unchanged. Details in `docs/QUESTION_PROVENANCE.md`.
