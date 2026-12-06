@@ -1,4 +1,4 @@
-const CACHE = 'orbit-tutor-v9-rw-timed';
+const CACHE = 'orbit-tutor-v10-qa-fixes';
 const ASSETS = ['./', './index.html', './styles.css', './config.js', './cloud.js', './questions-extra.js', './questions-rw.js', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {

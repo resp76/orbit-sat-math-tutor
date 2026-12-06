@@ -66,7 +66,7 @@ p { margin: 0; }
 .report-card { background: var(--bg); border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 2px rgba(18, 18, 18, .06); }
 .report-card + .report-card { margin-top: 12px; }
 .report-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.report-row { display: grid; grid-template-columns: 1fr 2fr 40px; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; font-weight: 600; }
+.report-row { display: grid; grid-template-columns: minmax(0, 1.5fr) 1.5fr 40px; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; font-weight: 600; }
 .report-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 .bar { height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; }
 .bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
@@ -123,6 +123,7 @@ section { scroll-margin-top: 72px; }
 .plan li { padding-left: 28px; position: relative; }
 .plan li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 14px; height: 8px; border-left: 2.5px solid var(--green); border-bottom: 2.5px solid var(--green); transform: rotate(-45deg); }
 .plan .button { margin-top: auto; }
+.plan-note { margin-top: 10px; color: var(--muted); font-size: 14px; text-align: center; }
 .pricing-note { margin-top: 20px; color: var(--muted); max-width: 48em; }
 @media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
 

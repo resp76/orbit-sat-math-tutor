@@ -2236,7 +2236,12 @@ let subject = 'math';
 let DOMAINS = MATH_DOMAINS;
 let QUESTION_BANK = MATH_BANK;
 const isRw = () => subject === 'rw';
-const diagnosticIds = () => QUESTION_BANK.filter(question => question.diagnostic).map(question => question.id);
+// Math diagnostic: 10 questions (3 Algebra, 3 Advanced Math, 2 Problem-Solving & Data, 2 Geometry & Trigonometry),
+// two of them grid-in so a new student meets the answer box on day one (QA SL-03). R&W uses its diagnostic flags.
+const MATH_DIAGNOSTIC = ['alg-01', 'alg-02', 'adv-01', 'adv-02', 'data-01', 'spr-data-018', 'geo-01', 'geo-02', 'spr-alg-007', 'adv-06'];
+const diagnosticIds = () => (isRw()
+  ? QUESTION_BANK.filter(question => question.diagnostic).map(question => question.id)
+  : MATH_DIAGNOSTIC.filter(id => questionById(id)));
 const inSubject = item => subjectOfDomain(item.domain) === subject;
 const subjectAttempts = () => state.attempts.filter(inSubject);
 // Math keeps its diagnostic in state.diagnostic (saved progress predates subjects); R&W uses state.rwDiagnostic.
@@ -2400,10 +2405,14 @@ function todayKey(date = new Date()) {
   return date.toISOString().slice(0, 10);
 }
 
+const roundMinutes = minutes => Math.round(Number(minutes || 0) * 10) / 10;
+// One decimal at most: 13.299999999999995 shows as 13.3, 12 as 12 (QA SL-04).
+const formatMinutes = minutes => roundMinutes(minutes).toLocaleString(undefined, { maximumFractionDigits: 1 });
+
 function recordStudy(minutes = 2) {
   const key = todayKey();
-  state.studyDays[key] = (state.studyDays[key] || 0) + minutes;
-  state.sessionMinutes += minutes;
+  state.studyDays[key] = roundMinutes((state.studyDays[key] || 0) + minutes);
+  state.sessionMinutes = roundMinutes(state.sessionMinutes + minutes);
 }
 
 function domainStats(domain) {
@@ -2424,8 +2433,10 @@ function overallStats() {
   return { total, correct: practiceCorrect + diagnosticCorrect, accuracy: total ? Math.round((practiceCorrect + diagnosticCorrect) / total * 100) : 0 };
 }
 
+// The learner's own latest SAT/PSAT Math score, or null if they haven't entered one (QA SL-09).
+const validScore = value => (Number.isFinite(value) && value >= 200 && value <= 800 ? value : null);
 function estimatedScore() {
-  return state.profile?.startingScore || 540;
+  return validScore(state.profile?.startingScore);
 }
 
 function daysUntilTest() {
@@ -2476,30 +2487,32 @@ function routeTo(route) {
 
 function renderHome() {
   applySubject();
-  const profile = state.profile || { name: 'Student', startingScore: 540, targetScore: 680 };
-  const estimate = estimatedScore();
-  const pointsToGo = Math.max(0, profile.targetScore - estimate);
-  const progress = profile.targetScore === profile.startingScore ? 100 : clamp((estimate - profile.startingScore) / (profile.targetScore - profile.startingScore) * 100, 0, 100);
+  const profile = state.profile || { name: 'Student', startingScore: null, targetScore: null };
+  const start = validScore(profile.startingScore), goal = validScore(profile.targetScore);
   const days = daysUntilTest();
   const weakest = Object.keys(DOMAINS).sort((a, b) => domainStats(a).accuracy - domainStats(b).accuracy)[0];
   const hasData = diagnosticState().completed || subjectAttempts().length;
+  const setText = (selector, text) => { document.querySelector(selector).textContent = text; };
 
-  document.querySelector('#profile-initial').textContent = profile.name.slice(0, 1).toUpperCase();
-  document.querySelector('#home-title').textContent = `Let’s build your next ${Math.max(0, profile.targetScore - profile.startingScore)} points, ${profile.name}.`;
-  document.querySelector('#home-lede').textContent = days === null ? 'Short, focused practice based on what you need most.' : days === 0 ? 'Test day is here. Keep today light and trust your preparation.' : `${days} day${days === 1 ? '' : 's'} until test day. Small focused sessions add up.`;
-  document.querySelector('#goal-current').textContent = profile.startingScore;
-  document.querySelector('#goal-target').textContent = profile.targetScore;
-  document.querySelector('#estimated-score').textContent = estimate;
-  document.querySelector('#points-to-go').textContent = pointsToGo ? `${pointsToGo} points to go` : 'Goal range reached';
-  document.querySelector('#score-message').textContent = 'Your reported test score. Practice accuracy is tracked separately; use Bluebook to measure score growth.';
-  document.querySelector('#trend-badge').textContent = estimate > profile.startingScore ? `+${estimate - profile.startingScore} estimated` : 'Baseline';
+  setText('#profile-initial', profile.name.slice(0, 1).toUpperCase());
+  setText('#home-title', start && goal && goal > start ? `Let’s build your next ${goal - start} points, ${profile.name}.` : `Let’s find your starting point, ${profile.name}.`);
+  setText('#home-lede', days === null ? 'Short, focused practice based on what you need most.' : days === 0 ? 'Test day is here. Keep today light and trust your preparation.' : `${days} day${days === 1 ? '' : 's'} until test day. Small focused sessions add up.`);
+  document.querySelector('.goal-chip').hidden = !(start || goal);
+  setText('#goal-current', start ?? '—');
+  setText('#goal-target', goal ?? '—');
+  setText('#score-title', start ? 'Your latest SAT Math score' : 'Your SAT Math score');
+  setText('#score-unit', start ? 'you entered' : 'not entered');
+  setText('#estimated-score', start ?? '—');
+  setText('#points-to-go', start && goal ? (goal > start ? `${goal - start} points to your goal` : 'Goal reached') : goal ? `Goal: ${goal}` : 'No score entered yet');
+  setText('#score-message', start
+    ? 'The score you entered from a real or official practice test. Practice accuracy is tracked separately; use Bluebook to measure score growth.'
+    : 'Add your latest SAT, PSAT or Bluebook Math score in settings when you have one. The diagnostic places your study path; it doesn’t estimate a score.');
+  setText('#trend-badge', start ? 'Entered by you' : 'No score yet');
+  const progress = start && goal && goal <= start ? 100 : 0;
   document.querySelector('#score-track-fill').style.width = `${progress}%`;
   document.querySelector('#score-ring').style.setProperty('--score-angle', `${Math.max(18, progress * 3.6)}deg`);
-  document.querySelector('#track-start').textContent = `${profile.startingScore} start`;
-  document.querySelector('#track-goal').textContent = `${profile.targetScore} goal`;
-  document.querySelector('#score-title').textContent = 'Your reported score';
-  document.querySelector('#score-unit').textContent = 'reported';
-  document.querySelector('.goal-chip').hidden = false;
+  setText('#track-start', start ? `${start} latest` : 'Latest: not entered');
+  setText('#track-goal', goal ? `${goal} goal` : 'Goal: not set');
   if (isRw()) {
     const stats = overallStats();
     document.querySelector('#home-title').textContent = `Let’s sharpen your reading and writing, ${profile.name}.`;
@@ -2553,7 +2566,7 @@ function renderWeek() {
   }).join('');
   const streak = activeStreak();
   document.querySelector('#streak-count').textContent = streak ? `${streak}-day study streak` : 'Start your streak';
-  document.querySelector('#weekly-minutes').textContent = weekMinutes;
+  document.querySelector('#weekly-minutes').textContent = formatMinutes(weekMinutes);
 }
 
 function practicePool() {
@@ -2580,19 +2593,22 @@ function practicePool() {
   // SAT-length Reading & Writing questions are kept for timed tests, so they stay new there. They come back
   // in practice only through review and the mistake journal.
   if (mode !== 'due' && mode !== 'mistakes') pool = pool.filter(question => !question.satLength);
-  if (mode === 'adaptive' && domain === 'all') {
-    const domains = Object.keys(DOMAINS).sort((a, b) => {
-      const aStats = domainStats(a);
-      const bStats = domainStats(b);
-      const aScore = aStats.total ? aStats.accuracy : 45;
-      const bScore = bStats.total ? bStats.accuracy : 45;
-      return aScore - bScore;
-    });
-    const priority = domains.slice(0, 2);
-    pool = pool.filter(question => priority.includes(question.domain));
-  }
   return pool;
 }
+
+// Smart mix draws from all four domains, weighted toward weaker ones (QA SL-08). A domain at 50% accuracy comes
+// up about twice as often as one at 100%; an untried domain counts as 55%.
+function pickSmartDomain(candidates) {
+  const domains = [...new Set(candidates.map(question => question.domain))];
+  if (domains.length < 2) return candidates;
+  const weights = domains.map(domain => { const stats = domainStats(domain); return 120 - (stats.total ? stats.accuracy : 55); });
+  let roll = Math.random() * weights.reduce((sum, w) => sum + w, 0);
+  const chosen = domains.find((domain, i) => (roll -= weights[i]) < 0) || domains[domains.length - 1];
+  return candidates.filter(question => question.domain === chosen);
+}
+
+// Today's practice in this subject (not timed tests), oldest first.
+const practiceToday = () => state.attempts.filter(attempt => attempt.source !== 'test' && attempt.date?.slice(0, 10) === todayKey() && inSubject(attempt));
 
 function chooseQuestion(preferredId = null) {
   clearInterval(timerInterval);
@@ -2611,6 +2627,20 @@ function chooseQuestion(preferredId = null) {
   let candidates = fresh.length ? fresh : pool.filter(question => question.id !== state.lastQuestionId);
   const lastFamily = questionById(state.lastQuestionId)?.family;
   if (lastFamily) { const other = candidates.filter(question => question.family !== lastFamily); if (other.length) candidates = other; }
+  const mode = document.querySelector('input[name="practice-mode"]:checked')?.value || 'adaptive';
+  if (!preferredId && (mode === 'adaptive' || mode === 'mixed')) {
+    const today = practiceToday();
+    if (mode === 'adaptive' && document.querySelector('#domain-select').value === 'all') candidates = pickSmartDomain(candidates);
+    // Don't repeat a skill template already practiced today while other skills are available (QA SL-07).
+    const skillsToday = new Set(today.map(attempt => attempt.skill));
+    const newSkills = candidates.filter(question => !skillsToday.has(question.skill));
+    if (newSkills.length) candidates = newSkills;
+    // Math: a grid-in at least every fourth question, like the SAT's share of answer-box questions (QA SL-03).
+    if (!isRw() && !today.slice(-3).some(attempt => isSpr(questionById(attempt.questionId)))) {
+      const gridIns = candidates.filter(isSpr);
+      if (gridIns.length) candidates = gridIns;
+    }
+  }
   currentQuestion = preferredId ? questionById(preferredId) : (candidates.length ? candidates : pool)[Math.floor(Math.random() * (candidates.length || pool.length))];
   selectedAnswer = null;
   questionAnswered = false;
@@ -2668,7 +2698,7 @@ function selectAnswer(index) {
 
 function showHint() {
   if (!currentQuestion || questionAnswered) return;
-  document.querySelector('#question-support').innerHTML = `<div class="hint-box"><strong>Tutor hint</strong>${escapeHtml(currentQuestion.hint)}</div>`;
+  document.querySelector('#question-support').innerHTML = `<div class="hint-box"><strong>Tutor hint:</strong> ${escapeHtml(currentQuestion.hint)}</div>`;
   document.querySelector('#show-hint').disabled = true;
 }
 
@@ -2696,7 +2726,7 @@ function submitAnswer() {
     if (index === currentQuestion.answer) option.classList.add('correct');
     if (index === selectedAnswer && !correct) option.classList.add('incorrect');
   });
-  document.querySelector('#question-support').innerHTML = `<div class="feedback-box ${correct ? 'correct' : 'incorrect'}"><strong>${correct ? 'Correct — check your reasoning below.' : 'Let’s work through it.'}</strong><p>Answer: ${escapeHtml(spr ? currentQuestion.answer : currentQuestion.options[currentQuestion.answer])}</p>${why ? `<p class="mistake-note"><b>About your answer, ${escapeHtml(spr ? response : currentQuestion.options[response])}:</b> ${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(currentQuestion.explanation)}</p>${currentQuestion.rule ? `<p><b>Rule:</b> ${escapeHtml(currentQuestion.rule)}</p>` : ''}<p><b>Remember:</b> ${escapeHtml(currentQuestion.hint)}</p><label for="reflection">What will you remember next time?</label><textarea id="reflection" rows="2" maxlength="300" placeholder="${isRw() ? 'Example: check whether both sides of a semicolon are complete sentences.' : 'Example: subtract the fixed fee before dividing.'}"></textarea><button class="secondary-button" type="button" id="save-reflection">Save my note</button></div>`;
+  document.querySelector('#question-support').innerHTML = `<div class="feedback-box ${correct ? 'correct' : 'incorrect'}"><strong>${correct ? 'Correct — check your reasoning below.' : 'Let’s work through it.'}</strong><p>Answer: ${escapeHtml(spr ? currentQuestion.answer : currentQuestion.options[currentQuestion.answer])}</p>${why ? `<p class="mistake-note"><b>About your answer, ${escapeHtml(spr ? response : currentQuestion.options[response])}:</b> ${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(currentQuestion.explanation)}</p>${currentQuestion.rule ? `<p><b>Rule:</b> ${escapeHtml(currentQuestion.rule)}</p>` : `<p><b>Remember:</b> ${escapeHtml(currentQuestion.hint)}</p>`}<label for="reflection">What will you remember next time?</label><textarea id="reflection" rows="2" maxlength="300" placeholder="${isRw() ? 'Example: check whether both sides of a semicolon are complete sentences.' : 'Example: subtract the fixed fee before dividing.'}"></textarea><button class="secondary-button" type="button" id="save-reflection">Save my note</button></div>`;
   const actions = document.querySelector('.question-actions');
   actions.innerHTML = `<button class="secondary-button" type="button" id="similar-question">Try a similar question</button><button class="primary-button" type="button" id="next-question">Next question →</button>`;
   const today = state.attempts.filter(a => a.source !== 'test' && a.date.slice(0, 10) === todayKey()).length;
@@ -2713,7 +2743,7 @@ const RESOURCES = {
     { name: 'Paul’s Online Math Notes: Algebra', url: 'https://tutorial.math.lamar.edu/Classes/Alg/Alg.aspx', use: 'Worked examples for equations, inequalities, lines, and systems.' }
   ],
   advanced: [
-    { name: 'Paul’s Online Math Notes: Algebra', url: 'https://tutorial.math.lamar.edu/Classes/Alg/Alg.aspx', use: 'Quadratics, exponents, radicals, rational equations, and functions.' }
+    { name: 'Khan Academy: Algebra 2 (Advanced Math topics)', url: 'https://www.khanacademy.org/math/algebra2', use: 'Quadratics, polynomials, exponential growth, radicals, rational equations, and functions.' }
   ],
   data: [
     { name: 'Khan Academy Statistics & Probability', url: 'https://www.khanacademy.org/math/statistics-probability', use: 'Lessons on mean, median, spread, and probability.' },
@@ -2780,10 +2810,50 @@ function similarQuestion() {
   chooseQuestion(pool[Math.floor(Math.random() * pool.length)].id);
 }
 
+// Every answered question in time order: diagnostic answers (dated when the diagnostic was finished) plus practice
+// and timed-test attempts. Diagnostic misses enter review and spaced repetition like any other miss (QA SL-02).
+function answerHistory() {
+  const diagnostics = [state.diagnostic, state.rwDiagnostic].flatMap(diagnostic => (diagnostic?.completed && diagnostic.completedAt
+    ? diagnostic.answers.map(answer => ({ ...answer, date: diagnostic.completedAt, source: 'diagnostic' }))
+    : []));
+  return [...diagnostics, ...state.attempts]
+    .map((attempt, order) => ({ attempt, order, time: Date.parse(attempt.date) || 0 }))
+    .sort((a, b) => a.time - b.time || a.order - b.order)
+    .map(item => item.attempt);
+}
+
 function outstandingMistakes() {
   const status = new Map();
-  state.attempts.forEach(attempt => status.set(attempt.questionId, attempt));
+  answerHistory().forEach(attempt => status.set(attempt.questionId, attempt));
   return [...status.values()].filter(attempt => !attempt.correct && inSubject(attempt)).reverse();
+}
+
+// Questions that were missed at some point and answered correctly later. A first-try correct answer is not a
+// recovery (QA SL-01).
+function recoveredQuestions() {
+  const missed = new Set(), recovered = new Set();
+  for (const attempt of answerHistory()) {
+    if (!inSubject(attempt)) continue;
+    if (!attempt.correct) { missed.add(attempt.questionId); recovered.delete(attempt.questionId); }
+    else if (missed.has(attempt.questionId)) recovered.add(attempt.questionId);
+  }
+  return recovered;
+}
+
+// The domain whose accuracy has improved most, comparing the first half of its answers with the second half.
+// Needs at least 8 answers in the domain across two or more days; otherwise null (QA SL-05).
+function bestGrowthDomain() {
+  let best = null;
+  const history = answerHistory();
+  for (const domain of Object.keys(DOMAINS)) {
+    const answers = history.filter(attempt => attempt.domain === domain);
+    if (answers.length < 8 || new Set(answers.map(attempt => String(attempt.date).slice(0, 10))).size < 2) continue;
+    const half = Math.floor(answers.length / 2);
+    const rate = list => list.filter(attempt => attempt.correct).length / list.length;
+    const growth = rate(answers.slice(half)) - rate(answers.slice(0, half));
+    if (growth >= 0.1 && (!best || growth > best.growth)) best = { domain, growth };
+  }
+  return best?.domain || null;
 }
 
 function renderReview() {
@@ -2791,16 +2861,21 @@ function renderReview() {
   const mistakes = outstandingMistakes();
   const schedule = reviewSchedule(), plans = new Map(schedule.map(item => [item.questionId, item])), due = schedule.filter(item => item.due <= Date.now());
   document.querySelector('#review-due-panel').innerHTML = !schedule.length ? '' : `<div><span class="eyebrow">Spaced review</span><h2>${due.length ? `${due.length} question${due.length === 1 ? '' : 's'} due today` : `Nothing due today. Next review ${shortDate(nextReviewDate())}.`}</h2><p>Missed questions come back after 1, then 3, 7, and 21 days. Get a question right at each review and it counts as mastered.</p></div>${due.length ? '<button class="primary-button" type="button" data-review-due>Start spaced review</button>' : ''}`;
-  const resolved = new Set(subjectAttempts().filter(attempt => attempt.correct).map(attempt => attempt.questionId));
-  const fastestOpportunity = Object.keys(DOMAINS).sort((a, b) => domainStats(a).accuracy - domainStats(b).accuracy)[0];
+  const resolved = recoveredQuestions();
+  const growth = bestGrowthDomain();
+  const started = Object.keys(DOMAINS).filter(domain => domainStats(domain).total);
+  const focus = started.sort((a, b) => domainStats(a).accuracy - domainStats(b).accuracy)[0];
+  const areaCard = growth
+    ? `<article class="summary-card"><strong>${DOMAINS[growth].name}</strong><small>Best growth area</small></article>`
+    : `<article class="summary-card"><strong>${focus ? DOMAINS[focus].name : '—'}</strong><small>${focus ? 'Current focus (lowest accuracy so far)' : 'Current focus: take the diagnostic'}</small></article>`;
   document.querySelector('#review-summary').innerHTML = `
     <article class="summary-card"><strong>${mistakes.length}</strong><small>Ready to retry</small></article>
     <article class="summary-card"><strong>${due.length}</strong><small>Due for review today</small></article>
     <article class="summary-card"><strong>${resolved.size}</strong><small>Questions recovered</small></article>
-    <article class="summary-card"><strong>${DOMAINS[fastestOpportunity].name}</strong><small>Best growth area</small></article>`;
+    ${areaCard}`;
   const container = document.querySelector('#mistake-list');
   if (!mistakes.length) {
-    container.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">✓</span><h2>Your review queue is clear</h2><p>Missed practice questions will appear here with the concept and explanation.</p><button class="primary-button" type="button" data-route="practice">Start practice</button></div>`;
+    container.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">✓</span><h2>Your review queue is clear</h2><p>Missed diagnostic and practice questions will appear here with the concept and explanation.</p><button class="primary-button" type="button" data-route="practice">Start practice</button></div>`;
     return;
   }
   container.innerHTML = mistakes.map(attempt => {
@@ -2819,10 +2894,10 @@ function renderProgress() {
   const averageSeconds = attempts.length ? Math.round(attempts.reduce((sum, attempt) => sum + (attempt.seconds || 0), 0) / attempts.length) : 0;
   const totalMinutes = Object.values(state.studyDays).reduce((sum, minutes) => sum + Number(minutes || 0), 0);
   document.querySelector('#metrics-grid').innerHTML = `
-    <article class="metric-card"><strong>${isRw() ? attempts.length : estimatedScore()}</strong><small>${isRw() ? 'Questions answered' : 'Reported score'}</small></article>
+    <article class="metric-card"><strong>${isRw() ? attempts.length : estimatedScore() ?? '—'}</strong><small>${isRw() ? 'Questions answered' : estimatedScore() ? 'Latest Math score (you entered)' : 'Math score not entered'}</small></article>
     <article class="metric-card"><strong>${stats.accuracy}%</strong><small>Overall accuracy</small></article>
     <article class="metric-card"><strong>${averageSeconds || '—'}${averageSeconds ? 's' : ''}</strong><small>Average pace</small></article>
-    <article class="metric-card"><strong>${totalMinutes}</strong><small>Minutes practiced</small></article>`;
+    <article class="metric-card"><strong>${formatMinutes(totalMinutes)}</strong><small>Minutes practiced</small></article>`;
   document.querySelector('#domain-progress-list').innerHTML = Object.entries(DOMAINS).map(([id, domain]) => {
     const stats = domainStats(id);
     return `<div class="domain-progress-row"><strong>${domain.name}</strong><div class="progress-bar"><i style="width:${stats.accuracy}%"></i></div><span>${stats.total ? `${stats.accuracy}%` : 'Not started'}</span></div>`;
@@ -2858,8 +2933,11 @@ function renderDiagnostic() {
   const question = questionById(diagnosticQuestions[diagnosticIndex]);
   container.innerHTML = `<div class="diagnostic-header"><span class="diagnostic-count">Question ${diagnosticIndex + 1} of ${diagnosticQuestions.length}</span><div class="diagnostic-progress"><i style="width:${(diagnosticIndex / diagnosticQuestions.length) * 100}%"></i></div><button class="close-button" type="button" id="close-diagnostic" aria-label="Close diagnostic">×</button></div>
     <span class="eyebrow">${DOMAINS[question.domain].name}</span>${passageHtml(question.passage)}<h2 class="question-prompt${question.passage ? ' with-passage' : ''}" id="diagnostic-title">${escapeHtml(question.prompt)}</h2>
-    <div class="options" role="radiogroup" aria-label="Diagnostic answer choices">${question.options.map((option, index) => `<button class="option" type="button" role="radio" aria-checked="false" data-diagnostic-answer="${index}"><span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${escapeHtml(option)}</span></button>`).join('')}</div>
-    <div class="question-actions"><span class="question-meta">Choose your best answer</span><button class="primary-button" type="button" id="diagnostic-next" disabled>${diagnosticIndex === diagnosticQuestions.length - 1 ? 'See my plan' : 'Next question'} →</button></div>`;
+    ${question.figure ? figureHtml(question.figure) : ''}
+    ${isSpr(question)
+      ? `<div class="spr-box"><label for="diagnostic-spr-input">Your answer <small>Grid-in</small></label><input id="diagnostic-spr-input" class="spr-input" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="6"><p class="spr-preview" id="spr-preview"></p><p class="spr-rules">${SPR_RULES}</p></div>`
+      : `<div class="options" role="radiogroup" aria-label="Diagnostic answer choices">${question.options.map((option, index) => `<button class="option" type="button" role="radio" aria-checked="false" data-diagnostic-answer="${index}"><span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${escapeHtml(option)}</span></button>`).join('')}</div>`}
+    <div class="question-actions"><span class="question-meta">${isSpr(question) ? 'Grid-in: type your answer' : 'Choose your best answer'}</span><button class="primary-button" type="button" id="diagnostic-next" disabled>${diagnosticIndex === diagnosticQuestions.length - 1 ? 'See my plan' : 'Next question'} →</button></div>`;
 }
 
 function selectDiagnosticAnswer(index) {
@@ -2874,9 +2952,14 @@ function selectDiagnosticAnswer(index) {
 function advanceDiagnostic() {
   const nextButton = document.querySelector('#diagnostic-next');
   if (!nextButton || nextButton.disabled || nextButton.dataset.answer === undefined) return;
-  const selected = Number(nextButton.dataset.answer);
   const question = questionById(diagnosticQuestions[diagnosticIndex]);
-  diagnosticAnswers.push({ questionId: question.id, domain: question.domain, correct: selected === question.answer, selected });
+  let selected = Number(nextButton.dataset.answer);
+  if (isSpr(question)) {
+    selected = nextButton.dataset.answer;
+    const parsed = parseSpr(selected);
+    if (parsed.error) { document.querySelector('#spr-preview').textContent = parsed.error; return; }
+  }
+  diagnosticAnswers.push({ questionId: question.id, domain: question.domain, correct: responseCorrect(question, selected), selected });
   diagnosticIndex += 1;
   renderDiagnostic();
 }
@@ -2885,7 +2968,7 @@ function finishDiagnostic() {
   state[isRw() ? 'rwDiagnostic' : 'diagnostic'] = { completed: true, answers: diagnosticAnswers, completedAt: new Date().toISOString() };
   recordStudy(12);
   saveState();
-  const correct = diagnosticAnswers.filter(answer => answer.correct).length;
+  const correct = diagnosticAnswers.filter(answer => answer.correct).length, misses = diagnosticAnswers.length - correct;
   const weakest = Object.keys(DOMAINS).sort((a, b) => {
     const rate = domain => {
       const items = diagnosticAnswers.filter(answer => answer.domain === domain);
@@ -2893,19 +2976,19 @@ function finishDiagnostic() {
     };
     return rate(a) - rate(b);
   })[0];
-  document.querySelector('#diagnostic-content').innerHTML = `<div class="diagnostic-results"><span class="eyebrow">Plan calibrated</span><h1 id="diagnostic-title">Your starting path is ready.</h1><div class="diagnostic-score"><strong>${correct}/${diagnosticQuestions.length}</strong><small>diagnostic</small></div><p>Start with <strong>${DOMAINS[weakest].name}</strong>, then build breadth across all four domains.</p><div class="result-domains">${Object.entries(DOMAINS).map(([id, domain]) => {
+  document.querySelector('#diagnostic-content').innerHTML = `<div class="diagnostic-results"><span class="eyebrow">Plan calibrated</span><h1 id="diagnostic-title">Your starting path is ready.</h1><div class="diagnostic-score"><strong>${correct}/${diagnosticQuestions.length}</strong><small>diagnostic</small></div><p>Start with <strong>${DOMAINS[weakest].name}</strong>, then build breadth across all four domains.${misses ? ` The ${misses === 1 ? 'question' : `${misses} questions`} you missed ${misses === 1 ? 'is' : 'are'} in Review, and ${misses === 1 ? 'it comes' : 'they come'} back for spaced review tomorrow.` : ''}</p><div class="result-domains">${Object.entries(DOMAINS).map(([id, domain]) => {
     const items = diagnosticAnswers.filter(answer => answer.domain === id);
     const count = items.filter(answer => answer.correct).length;
     return `<div class="result-domain"><strong>${domain.name}</strong><small>${count} of ${items.length} correct</small></div>`;
-  }).join('')}</div><button class="primary-button" type="button" id="finish-diagnostic">Start my first focused drill</button></div>`;
+  }).join('')}</div><p class="diagnostic-note"><b>Placement only, not a score estimate.</b> ${diagnosticQuestions.length} questions are enough to choose where to start, not to predict an SAT score. For a score, take an official Bluebook practice test${isRw() ? '' : ' and add it in settings'}.</p><button class="primary-button" type="button" id="finish-diagnostic">Start my first practice session</button></div>`;
 }
 
 async function completeOnboarding() {
   const name = document.querySelector('#learner-name').value.trim();
   const pin = document.querySelector('#learner-pin').value;
-  const startingScore = Number(document.querySelector('#starting-score').value);
-  const targetScore = Number(document.querySelector('#target-score').value);
-  if (!name || startingScore < 200 || startingScore > 800 || targetScore < 200 || targetScore > 800) return false;
+  const startingScore = scoreInput('#starting-score'), targetScore = scoreInput('#target-score');
+  if (!name || startingScore === undefined || targetScore === undefined) { showToast('Math scores are optional, but must be from 200 to 800.'); return false; }
+  if (pin && !validPin(pin)) { showToast('PIN must be 4 to 8 digits.'); return false; }
   if (!currentUserId) {
     const id = crypto.randomUUID();
     users.push({ id, name, pinHash: pin ? await hashPin(id, pin) : null });
@@ -2918,30 +3001,38 @@ async function completeOnboarding() {
   populateSettings();
   renderHome();
   showToast(`Welcome to Scoreleap, ${name}.`);
+  offerChosenPlan();
   return true;
 }
+
+// Score boxes may be left empty (null). A number outside 200–800 is invalid (undefined).
+function scoreInput(selector) {
+  const raw = document.querySelector(selector).value.trim();
+  if (!raw) return null;
+  return validScore(Number(raw)) ?? undefined;
+}
+const validPin = pin => /^\d{4,8}$/.test(pin);
 
 function populateSettings() {
   if (!state.profile) return;
   document.querySelector('#learner-name-setting').value = state.profile.name;
   document.querySelector('#test-date-setting').value = state.profile.testDate || '';
-  document.querySelector('#start-score-setting').value = state.profile.startingScore;
-  document.querySelector('#goal-score-setting').value = state.profile.targetScore;
+  document.querySelector('#start-score-setting').value = validScore(state.profile.startingScore) ?? '';
+  document.querySelector('#goal-score-setting').value = validScore(state.profile.targetScore) ?? '';
 }
 
 async function saveSettings() {
   const name = document.querySelector('#learner-name-setting').value.trim();
-  const startingScore = Number(document.querySelector('#start-score-setting').value);
-  const targetScore = Number(document.querySelector('#goal-score-setting').value);
-  if (!name || startingScore < 200 || startingScore > 800 || targetScore < 200 || targetScore > 800) {
-    showToast('Enter a name and Math scores from 200 to 800.');
+  const startingScore = scoreInput('#start-score-setting'), targetScore = scoreInput('#goal-score-setting');
+  if (!name || startingScore === undefined || targetScore === undefined) {
+    showToast('Enter a name. Math scores are optional, from 200 to 800.');
     return;
   }
+  const pin = document.querySelector('#pin-setting').value;
+  if (pin && !validPin(pin)) { showToast('PIN must be 4 to 8 digits.'); return; }
   state.profile = { name, startingScore, targetScore, testDate: document.querySelector('#test-date-setting').value };
   saveState();
   const user = users.find(item => item.id === currentUserId);
-  const pin = document.querySelector('#pin-setting').value;
-  if (pin && !/^\d{4,8}$/.test(pin)) { showToast('PIN must be 4 to 8 digits.'); return; }
   user.name = name;
   if (pin) user.pinHash = await hashPin(user.id, pin);
   saveUsers();
@@ -2971,7 +3062,9 @@ function handleClick(event) {
 
   if (event.target.closest('[data-next-onboarding]')) {
     const name = document.querySelector('#learner-name');
-    if (!name.reportValidity() || !document.querySelector('#learner-pin').reportValidity()) return;
+    const pinInput = document.querySelector('#learner-pin');
+    pinInput.setCustomValidity(pinInput.value && !validPin(pinInput.value) ? 'Use 4 to 8 digits, or leave the PIN blank.' : '');
+    if (!name.reportValidity() || !pinInput.reportValidity()) return;
     document.querySelector('[data-onboarding-step="1"]').classList.remove('active');
     document.querySelector('[data-onboarding-step="2"]').classList.add('active');
     return;
@@ -3041,8 +3134,9 @@ function handleClick(event) {
   if (event.target.closest('#diagnostic-next')) return advanceDiagnostic();
   if (event.target.closest('#finish-diagnostic')) {
     document.querySelector('#diagnostic-dialog').close();
-    const weakest = Object.keys(DOMAINS).sort((a, b) => domainStats(a).accuracy - domainStats(b).accuracy)[0];
-    document.querySelector('#domain-select').value = weakest;
+    // Smart mix across all four domains, weighted toward the weakest (QA SL-08).
+    document.querySelector('input[name="practice-mode"][value="adaptive"]').checked = true;
+    document.querySelector('#domain-select').value = 'all';
     routeTo('practice');
     chooseQuestion();
     return;
@@ -3151,7 +3245,7 @@ const addDays = (time, days) => { const day = new Date(startOfDay(time)); day.se
 // its due day moves it further out, and another miss starts the ladder again.
 function reviewSchedule() {
   const items = new Map();
-  for (const attempt of state.attempts) {
+  for (const attempt of answerHistory()) {
     const time = Date.parse(attempt.date);
     const item = items.get(attempt.questionId);
     if (!attempt.correct) items.set(attempt.questionId, { questionId: attempt.questionId, step: 0, due: addDays(time, REVIEW_INTERVALS[0]) });
@@ -3269,7 +3363,7 @@ function figureHtml(fig) {
     label = `Graph of y = f(x), an upward-opening parabola on a grid from x = ${xmin} to ${xmax} and y = ${ymin} to ${ymax}. Its lowest point is at (${h}, ${k}) and it crosses the y-axis at (0, ${h * h + k}).`;
   } else if (fig.type === 'scatter') {
     viewH = 250;
-    const left = 44, right = 290, top = 10, bottom = 206, xmax = 11;
+    const left = 44, right = 290, top = 10, bottom = 206, xmax = Math.max(11, (fig.xMax || 0) + 1);
     const yTop = Math.ceil(Math.max(...fig.points.map(p => p[1]), fig.m * xmax + fig.b) / 10) * 10, yStep = yTop / 5;
     const sx = x => left + x / xmax * (right - left), sy = y => bottom - y / yTop * (bottom - top);
     for (let y = 0; y <= yTop; y += yStep) body += `<line class="${y ? 'fig-grid' : 'fig-axis'}" x1="${left}" y1="${sy(y)}" x2="${right}" y2="${sy(y)}"/><text class="fig-tick" x="${left - 5}" y="${sy(y) + 3.5}" text-anchor="end">${y}</text>`;
@@ -3552,6 +3646,7 @@ function enterApp() {
   routeTo(location.hash.slice(1) || 'home');
   resumeTestTimer();
   showToast(`Welcome back, ${state.profile?.name || 'learner'}.`);
+  offerChosenPlan();
 }
 
 function chooseLearner(id) {
@@ -3796,7 +3891,28 @@ function renderPass() {
   status.textContent = active ? `${PASS_PLANS[scope].name} pass active until ${untilText}.` : 'Free plan.';
 }
 
+// The landing page's Season Pass buttons link to app/?plan=full or ?plan=math (QA SL-12). Once a learner profile
+// exists, open the Season Pass screen so a parent who is ready to pay lands on checkout, not on practice.
+const WANT_PLAN_KEY = 'scoreleapWantPlan';
+(() => {
+  const params = new URLSearchParams(location.search), plan = params.get('plan');
+  if (!plan) return;
+  if (PASS_PLANS[plan]) sessionStorage.setItem(WANT_PLAN_KEY, plan);
+  params.delete('plan');
+  history.replaceState(null, '', location.pathname + (params.toString() ? `?${params}` : '') + location.hash);
+})();
+
+function offerChosenPlan() {
+  const plan = sessionStorage.getItem(WANT_PLAN_KEY);
+  if (!plan || !currentUserId || !state.profile) return;
+  sessionStorage.removeItem(WANT_PLAN_KEY);
+  if (!paywallOn) return;
+  openPass(planCovered(plan) ? '' : plan === 'math' ? 'chosenMath' : 'chosenFull');
+}
+
 const PASS_REASONS = {
+  chosenFull: 'You picked the Full SAT Season Pass. Choose it below to pay. If you aren’t signed in yet, you’ll sign in first so the pass is saved to your account.',
+  chosenMath: 'You picked the Math Season Pass. Choose it below to pay. If you aren’t signed in yet, you’ll sign in first so the pass is saved to your account.',
   daily: `That’s today’s ${FREE_DAILY_QUESTIONS} free questions. Come back tomorrow for more, or unlock unlimited practice now.`,
   rw: `Your Math-only pass doesn’t include Reading & Writing, and today’s ${FREE_DAILY_QUESTIONS} free questions are used. The Full SAT pass unlocks both subjects.`,
   test: 'Timed practice modules and full sections come with the Season Pass.',
@@ -3900,6 +4016,16 @@ function init() {
     if (number >= 1 && number <= 4) selectAnswer(number - 1);
   });
   document.addEventListener('input', event => {
+    if (['learner-pin', 'pin-setting', 'pin-input'].includes(event.target.id)) {
+      event.target.value = event.target.value.replace(/\D/g, '').slice(0, 8);
+      event.target.setCustomValidity('');
+    }
+    if (event.target.id === 'diagnostic-spr-input') {
+      const value = event.target.value.trim(), next = document.querySelector('#diagnostic-next');
+      next.disabled = !value;
+      if (value) next.dataset.answer = value; else delete next.dataset.answer;
+      document.querySelector('#spr-preview').innerHTML = sprPreview(value);
+    }
     if (event.target.id === 'spr-input') {
       document.querySelector('#check-answer').disabled = !event.target.value.trim();
       document.querySelector('#spr-preview').innerHTML = sprPreview(event.target.value);
@@ -3914,6 +4040,7 @@ function init() {
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Enter' && event.target.id === 'spr-input') { event.preventDefault(); submitAnswer(); }
+    if (event.key === 'Enter' && event.target.id === 'diagnostic-spr-input') { event.preventDefault(); advanceDiagnostic(); }
   });
   document.querySelector('#pin-form').addEventListener('submit', event => {
     event.preventDefault();
@@ -3950,6 +4077,7 @@ function init() {
   resumeTestTimer();
   if (!currentUserId && users.length) openLogin();
   else if (!state.profile) document.querySelector('#onboarding-dialog').showModal();
+  else offerChosenPlan();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 

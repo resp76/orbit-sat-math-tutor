@@ -302,6 +302,9 @@ dialog[open] { animation: enter .3s cubic-bezier(.2, .7, .2, 1) both; }
 .onboarding input { padding: 15px 16px; background: var(--paper); font-size: var(--t-lead); }
 .score-inputs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 12px; }
 .score-inputs input { font-size: 28px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.onboarding-note { margin: 0 0 14px; color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+.score-inputs input::placeholder { color: var(--muted); font-weight: 500; opacity: .6; }
+.score-inputs small { color: var(--muted); font-weight: 500; }
 .score-inputs > span { padding-bottom: 16px; color: var(--ink); font-size: 26px; }
 .onboarding-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
 
@@ -521,3 +524,7 @@ dialog[open] { animation: enter .3s cubic-bezier(.2, .7, .2, 1) both; }
 .brand, .hint-button, summary { min-height: 44px; }
 summary { display: flex; align-items: center; }
 .close-button { width: 44px; height: 44px; }
+
+/* Diagnostic results: placement-only note (QA SL-14). */
+.diagnostic-note { margin: 18px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface); color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+.diagnostic-note b { color: var(--ink); }
