@@ -2,6 +2,28 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-06 — Fixes from the December 5 QA report (SL-01 to SL-20)
+
+- Review: "Questions recovered" now counts only questions that were missed and later answered correctly, not first-try correct answers (SL-01).
+- Diagnostic misses (Math and Reading & Writing) now go into Review and the 1/3/7/21-day spaced review, like practice misses. Learners who already took a diagnostic see its misses there too (SL-02).
+- Grid-ins: the Math diagnostic now has two grid-in questions (a fraction and a whole number), with the same answer-box rules as practice. Smart mix and Mixed review include a grid-in at least every fourth Math question (SL-03).
+- Minutes are rounded to one decimal on Progress and the weekly view (SL-04).
+- "Best growth area" appears only once a domain shows real improvement (8+ answers over 2+ days, 10+ points better in the second half). Until then the card shows "Current focus" (SL-05).
+- Wrong-answer notes for near misses now match the skill. Mean questions talk about adding and dividing, geometry about formulas, and so on, instead of one generic "substitute it back" line. Generated in `tools/generate-questions.mjs` after all passes, so no question's numbers or ID changed (SL-06).
+- A practice session avoids repeating a skill already practiced that day while other skills are available (SL-07).
+- Smart mix draws from all four domains, weighted toward weaker ones. After the diagnostic, the first session starts on All domains. The focus picker says it limits practice to one area (SL-08).
+- Onboarding score fields start empty and optional. Home and Progress say "not entered" instead of showing 540 as a "reported" score; an entered score is labeled "you entered" (SL-09).
+- The PIN must be 4 to 8 digits at onboarding and in settings; non-digits are dropped as you type (SL-10).
+- Landing page: the free plan says 10 questions take about 10 to 15 minutes and what happens after the limit (SL-11). The Season Pass buttons open the in-app pass screen for the plan the parent picked (`app/?plan=full` or `?plan=math`) after a free profile is set up (SL-12). The comparison table shows both prices, $39 full SAT or $29 Math only; the report asked for the retired $15 extension, which is not coming back (SL-13).
+- Diagnostic results say the check is for placement only, not a score estimate, and that misses are in Review (SL-14).
+- The pass screen says "The free plan includes…" instead of "Free accounts keep…" (SL-15).
+- Scatterplots whose question asks about an x-value past 10 extend the x-axis to include it (SL-16).
+- The Advanced Math resource is now Khan Academy Algebra 2 instead of a second "Algebra" link (SL-17).
+- The landing page uses the app's domain names: Algebra, Advanced Math, Problem-Solving & Data, Geometry & Trigonometry (SL-18).
+- New branded `404.html` with a link home (SL-19).
+- "Tutor hint:" has its colon and space. The feedback no longer repeats the hint as "Remember" when the rule is shown, and the scatterplot, margin-of-error and unit-conversion hints nudge instead of giving the method away (SL-20).
+- Service worker cache is now `orbit-tutor-v10-qa-fixes`.
+
 ## 2026-12-04 — Timed Reading & Writing practice tests
 
 - Practice → Timed practice now works in Reading & Writing: one 27-question module in 32 minutes, or the full 54-question section in two modules, like the digital SAT. Module 2 is harder with 18 or more right in Module 1 (Scoreleap's cutoff), easier otherwise.

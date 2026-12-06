@@ -45,11 +45,11 @@
       <label for="test-date-setting">SAT date</label>
       <input id="test-date-setting" type="date">
       <div class="setting-grid">
-        <label>Starting score<input id="start-score-setting" type="number" min="200" max="800" step="10"></label>
-        <label>Goal score<input id="goal-score-setting" type="number" min="200" max="800" step="10"></label>
+        <label>Latest Math score<input id="start-score-setting" placeholder="Optional" type="number" min="200" max="800" step="10"></label>
+        <label>Goal Math score<input id="goal-score-setting" placeholder="Optional" type="number" min="200" max="800" step="10"></label>
       </div>
       <label for="pin-setting">New PIN <small>Optional, 4–8 digits. Leave blank to keep the current one.</small></label>
-      <input id="pin-setting" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" autocomplete="new-password">
+      <input id="pin-setting" type="password" inputmode="numeric" pattern="\d{4,8}" minlength="4" maxlength="8" autocomplete="new-password">
       <button class="primary-button full" type="button" id="save-settings">Save changes</button>
       <button class="text-button full" type="button" id="switch-learner">Switch learner</button>
       <button class="text-button full" type="button" data-open-account hidden>Account and sync</button>
@@ -67,10 +67,10 @@
       <section class="view active" id="view-home" aria-labelledby="home-title">
         <div class="welcome-row">
           <div>
-            <h1 id="home-title">Let’s build your next 140 points.</h1>
+            <h1 id="home-title">Let’s find your starting point.</h1>
             <p class="page-lede" id="home-lede">Short, focused practice based on what you need most.</p>
           </div>
-          <div class="goal-chip" aria-label="SAT Math score goal"><span id="goal-current">540</span><i aria-hidden="true">→</i><strong id="goal-target">680</strong></div>
+          <div class="goal-chip" aria-label="SAT Math score goal"><span id="goal-current">—</span><i aria-hidden="true">→</i><strong id="goal-target">—</strong></div>
         </div>
         <button class="review-due-chip" id="review-due-chip" type="button" data-review-due hidden></button>
 
@@ -83,13 +83,13 @@
           </section>
 
           <section class="score-card" aria-labelledby="score-title">
-            <div class="card-heading"><h2 id="score-title">Your reported score</h2><span class="trend-badge" id="trend-badge">Baseline</span></div>
+            <div class="card-heading"><h2 id="score-title">Your SAT Math score</h2><span class="trend-badge" id="trend-badge">Baseline</span></div>
             <div class="score-visual">
-              <div class="score-ring" id="score-ring"><span id="estimated-score">540</span><small id="score-unit">reported</small></div>
-              <div class="score-copy"><strong id="points-to-go">140 points to go</strong><p id="score-message">Complete the diagnostic to calibrate your plan.</p></div>
+              <div class="score-ring" id="score-ring"><span id="estimated-score">—</span><small id="score-unit">not entered</small></div>
+              <div class="score-copy"><strong id="points-to-go">No score entered yet</strong><p id="score-message">Complete the diagnostic to calibrate your plan.</p></div>
             </div>
             <div class="score-track" aria-hidden="true"><i id="score-track-fill"></i></div>
-            <div class="track-labels"><span id="track-start">540 start</span><span id="track-goal">680 goal</span></div>
+            <div class="track-labels"><span id="track-start">Latest: not entered</span><span id="track-goal">Goal: not set</span></div>
           </section>
         </div>
 
@@ -115,12 +115,12 @@
           <aside class="practice-controls" aria-label="Practice settings">
             <h2>Build a session</h2>
             <fieldset><legend>Question mix</legend>
-              <label class="radio-card"><input type="radio" name="practice-mode" value="adaptive" checked><span><strong>Smart mix</strong><small>Targets weaker skills</small></span></label>
+              <label class="radio-card"><input type="radio" name="practice-mode" value="adaptive" checked><span><strong>Smart mix</strong><small>All domains, weighted to weaker skills</small></span></label>
               <label class="radio-card"><input type="radio" name="practice-mode" value="mixed"><span><strong>Mixed review</strong><small>All four domains</small></span></label>
               <label class="radio-card"><input type="radio" name="practice-mode" value="mistakes"><span><strong>Retry mistakes</strong><small>Questions you missed</small></span></label>
               <label class="radio-card"><input type="radio" name="practice-mode" value="due"><span><strong>Spaced review</strong><small>Missed questions due today</small></span></label>
             </fieldset>
-            <label for="domain-select">Focus domain</label>
+            <label for="domain-select">Focus domain <small>Pick one to practice only that area</small></label>
             <select id="domain-select"><option value="all">All domains</option><option value="algebra">Algebra</option><option value="advanced">Advanced Math</option><option value="data">Problem-Solving & Data</option><option value="geometry">Geometry & Trigonometry</option></select>
             <label for="difficulty-select">Difficulty</label>
             <select id="difficulty-select"><option value="all">All levels</option><option value="foundation">Build foundations</option><option value="medium">Build confidence</option><option value="advanced">Challenge yourself</option></select>
@@ -177,13 +177,14 @@
         <label for="learner-name">What should we call you?</label>
         <input id="learner-name" name="learnerName" maxlength="24" placeholder="First name" autocomplete="given-name" required>
         <label for="learner-pin">PIN <small>Optional, 4–8 digits, keeps other learners on this device out of your profile</small></label>
-        <input id="learner-pin" name="learnerPin" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" autocomplete="new-password">
+        <input id="learner-pin" name="learnerPin" type="password" inputmode="numeric" pattern="\d{4,8}" minlength="4" maxlength="8" autocomplete="new-password">
         <button class="primary-button full" type="button" data-next-onboarding>Continue</button>
         <button class="text-button full" type="button" data-open-account hidden>Already have an account? Sign in</button>
       </div>
       <div class="onboarding-step" data-onboarding-step="2">
         <h1>What are we working toward?</h1>
-        <div class="score-inputs"><label>Latest Math score<input id="starting-score" name="startingScore" type="number" value="540" min="200" max="800" step="10" required></label><span aria-hidden="true">→</span><label>Goal Math score<input id="target-score" name="targetScore" type="number" value="680" min="200" max="800" step="10" required></label></div>
+        <p class="onboarding-note">Both scores are optional. Leave them blank if you haven’t taken the SAT or PSAT yet; you can add them later in settings.</p>
+        <div class="score-inputs"><label>Latest Math score <small>Optional</small><input id="starting-score" name="startingScore" type="number" placeholder="e.g. 540" min="200" max="800" step="10" inputmode="numeric"></label><span aria-hidden="true">→</span><label>Goal Math score <small>Optional</small><input id="target-score" name="targetScore" type="number" placeholder="e.g. 680" min="200" max="800" step="10" inputmode="numeric"></label></div>
         <label for="test-date">When is the test? <small>Optional</small></label>
         <input id="test-date" name="testDate" type="date">
         <div class="onboarding-actions"><button class="text-button" type="button" data-prev-onboarding>Back</button><button class="primary-button" type="submit">Build my study plan</button></div>
@@ -251,7 +252,7 @@
         <li>Mistake review that brings back missed questions until they stick</li>
         <li>Covers every learner on your account, on any device, through the March, May and June SATs</li>
       </ul>
-      <p class="pass-note">Free accounts keep the diagnostics, progress tracking and <span id="pass-free-limit">10</span> practice questions a day.</p>
+      <p class="pass-note">The free plan includes the diagnostics, progress tracking, mistake review and <span id="pass-free-limit">10</span> practice questions a day.</p>
       <p class="pass-note">Not happy? Full refund within 14 days. <a href="../terms.html#refunds" target="_blank" rel="noopener">Terms</a> · <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a></p>
       <p class="account-status" id="pass-signin-note" hidden>First, sign in with the email you want the pass on. Then come back here to pay.</p>
     </div>

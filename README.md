@@ -35,9 +35,9 @@ Learner data remains in browser local storage, not in this repository. Optional 
 
 ## Product behavior
 
-- Learner onboarding defaults to a 540 starting score and 680 target.
-- The diagnostic uses ten original questions spanning all four SAT Math domains.
-- Smart practice prioritizes the learner’s weaker domains.
+- Onboarding score fields start empty (both optional). The app only shows a Math score the learner entered, and never estimates one.
+- The diagnostic uses ten original questions spanning all four SAT Math domains, two of them grid-in. It places the study path and is not a score estimate. Its misses go straight into Review and spaced review.
+- Smart mix draws from all four domains, weighted toward the weaker ones, avoids repeating a skill within a day, and includes a grid-in at least every fourth Math question.
 - Hints precede explanations, and missed questions enter a retry journal.
 - Multiple learners can share a device. Each has a separate profile with an optional PIN. Progress, goals, and study history are stored only in local browser/app storage, per learner.
 - 1,400 questions: the originals in `app.js` plus 1,234 generated ones in `app/questions-extra.js`, 287 of them grid-in (`node tools/generate-questions.mjs` rebuilds them). Algebra 490, Advanced Math 490, Problem-Solving and Data Analysis 210, Geometry and Trigonometry 210, the digital SAT's 35/35/15/15 split.

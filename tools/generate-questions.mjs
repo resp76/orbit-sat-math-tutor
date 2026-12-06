@@ -217,7 +217,7 @@ const T = {
       const v = int(2, 30) * 3;
       return { prompt: `A cyclist rides at ${v} kilometers per hour. What is this speed in meters per minute?`, answer: (v * 1000) / 60,
         wrong: [[v * 60, 'An hour is 60 minutes, so per-minute speed is smaller: divide by 60. Kilometers also need converting to meters.'], [v * 100, 'Check both conversions: × 1,000 for kilometers to meters, then ÷ 60 for hours to minutes.'], [v * 1000, 'That’s meters per hour. Divide by 60 to get meters per minute.']],
-        hint: '1 km = 1,000 m and 1 hour = 60 minutes.', explanation: `${v} × 1,000 ÷ 60 = ${(v * 1000) / 60} meters per minute.` };
+        hint: 'Convert one unit at a time: kilometers to meters, then hours to minutes.', explanation: `${v} × 1,000 ÷ 60 = ${(v * 1000) / 60} meters per minute.` };
     }]
   ],
   geometry: [
@@ -403,12 +403,12 @@ const T2 = {
         const X = int(11, 15), p = m * X + b;
         return { prompt: `${intro} Based on the line, what is the predicted ${ctx.ys} when x = ${X}?`, answer: p,
           wrong: [[m * X, `You forgot the intercept: add ${b}.`], [X + b, `Multiply ${X} by the slope, ${m}, before adding ${b}.`], [m * (X + b), 'Multiply x by the slope first, then add the intercept.']],
-          hint: `Substitute x = ${X} into y = ${m}x + ${b}.`, explanation: `y = ${m}(${X}) + ${b} = ${p}.`, figure };
+          hint: 'Use the equation of the line of best fit, even past the last plotted point.', explanation: `y = ${m}(${X}) + ${b} = ${p}.`, figure: { ...figure, xMax: X } };
       }
       const [x0, y0] = pick(points), pred = m * x0 + b, res = y0 - pred; if (res === 0) return null;
       return { prompt: `${intro} For the data point at x = ${x0}, the actual value is ${y0}. What is the residual for this point?`, answer: res,
         wrong: [[-res, 'Residual = actual − predicted. You subtracted in the other order.'], [pred, `${pred} is the predicted value, not the residual.`], [y0, `${y0} is the actual value, not the residual.`]],
-        hint: `Find the predicted value at x = ${x0}, then subtract it from the actual value.`, explanation: `Predicted = ${m}(${x0}) + ${b} = ${pred}. Residual = ${y0} − ${pred} = ${res}.`, figure };
+        hint: 'Start with what the line predicts at that x-value.', explanation: `Predicted = ${m}(${x0}) + ${b} = ${pred}. Residual = ${y0} − ${pred} = ${res}.`, figure };
     }],
     ['Margin of error', 'medium', 'Margin of error: a sample estimate p with margin of error e means plausible values for the whole population run from p − e to p + e.', () => {
       const n = pick([200, 400, 500, 800, 1000, 1200]), p = int(35, 75), e = pick([2, 3, 4, 5, 6]), max = pick([true, false]);
@@ -416,7 +416,7 @@ const T2 = {
       const answer = max ? p + e : p - e;
       return { prompt: `A random sample of ${n} adults in a town found that ${p}% ${ctx}, with a margin of error of ${e} percentage points. Based on this, what is the ${max ? 'largest' : 'smallest'} plausible percent of all adults in the town who ${ctx}?`, answer,
         wrong: [[p, `${p}% is the sample estimate. The margin of error extends it ${e} points each way.`], [max ? p - e : p + e, `That’s the ${max ? 'smallest' : 'largest'} plausible value.`], [max ? p + 2 * e : p - 2 * e, `The margin of error is applied once: ${p} ${max ? '+' : '−'} ${e}.`]],
-        hint: 'The plausible range is estimate ± margin of error.', explanation: `${p} ${max ? '+' : '−'} ${e} = ${answer}, so the plausible range is ${p - e}% to ${p + e}%.` };
+        hint: 'How far from the sample estimate could the true percent be?', explanation: `${p} ${max ? '+' : '−'} ${e} = ${answer}, so the plausible range is ${p - e}% to ${p + e}%.` };
     }]
   ]
 };
@@ -1091,6 +1091,31 @@ for (const q of [...third, ...fourth]) {
     q.mistakes.forEach((why, i) => assert.ok(i === q.answer ? why === null : typeof why === 'string' && why.length > 10, q.id));
   }
 }
+
+// QA SL-06 (2026-12-05): "substitute it back" doesn't fit every skill. Swap the generic near-miss note for one that
+// matches the skill. This runs after generation and uses no rand(), so every question keeps its numbers and ID.
+function slipFor(q) {
+  const s = q.skill;
+  if (/combined mean/i.test(s)) return 'Close, but not quite. Find each group’s total (mean × count), add the totals, then divide by the combined count.';
+  if (/missing value from a mean/i.test(s)) return 'Close, but not quite. Multiply the mean by the number of scores to get the total needed, then subtract the scores you know.';
+  if (/mean/i.test(s)) return 'Close, but not the mean. Add all the values again, then divide by how many values there are.';
+  if (/median/i.test(s)) return 'Close, but not quite. Put the values in order first, then take the middle one.';
+  if (/pythagorean|right triangle|distance/i.test(s)) return 'Close, but not quite. Recheck the squares in a² + b² = c², and take the square root only at the end.';
+  if (/circ|arc|sector/i.test(s)) return 'Close, but not quite. Check that you used the radius, not the diameter, and the right formula (2πr for length, πr² for area).';
+  if (/similar|scale/i.test(s)) return 'Close, but not quite. Match up the corresponding sides, then recheck the scale factor.';
+  if (/angle/i.test(s)) return 'Close, but not quite. Recheck the angle facts: a triangle’s angles add to 180°, and a straight line is 180°.';
+  if (/slope|points on a line/i.test(s)) return 'Close, but not quite. Recompute change in y ÷ change in x, subtracting in the same order on top and bottom.';
+  if (/exponent|exponential/i.test(s)) return 'Close, but not quite. Recheck the exponent step: count the periods, and apply one exponent rule at a time.';
+  if (/ratio|rate|percent|density|unit/i.test(s)) return 'Close, but not quite. Redo the calculation one step at a time, and keep track of the units.';
+  if (/context|model/i.test(s)) return 'Close, but not quite. Plug your answer back into the situation and check whether the total comes out right.';
+  if (q.domain === 'algebra' || q.domain === 'advanced') return 'Close, but it doesn’t check out. Substitute it back into the original equation to find the arithmetic slip.';
+  return 'Close, but not quite. Redo the calculation one step at a time to find the slip.';
+}
+for (const q of final) {
+  if (q.mistakes) q.mistakes = q.mistakes.map(why => (why === SLIP ? slipFor(q) : why));
+  if (q.traps) q.traps.forEach(trap => { if (trap.why === SLIP) trap.why = slipFor(q); });
+}
+assert.ok(!JSON.stringify(final).includes(SLIP));
 
 const url = new URL('../app/questions-extra.js', import.meta.url);
 writeFileSync(url, `// Generated by tools/generate-questions.mjs. Do not edit by hand; edit the templates and re-run.\nwindow.ORBIT_EXTRA_QUESTIONS = ${JSON.stringify(final)};\n`);
