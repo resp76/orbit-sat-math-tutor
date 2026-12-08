@@ -1,4 +1,4 @@
-// Stripe → Supabase: when a Season Pass checkout is paid, unlock that account's pass until the end of the season.
+// Stripe → Supabase: when a Season Pass checkout is paid (or is $0 thanks to a promo code), unlock that account's pass until the end of the season.
 // Two passes: Full SAT ($39, Math + Reading & Writing) and Math-only ($29). The Payment Link's metadata says which:
 // kind = "full_sat" or "math_only". A paid checkout without that metadata (the original $29 Season Pass link)
 // unlocks Full SAT, so early buyers get Reading & Writing free. Needs supabase/passes-two-tiers.sql.
@@ -58,7 +58,11 @@ Deno.serve(async request => {
     return new Response('Ignored', { status: 200 });
   }
   const session = event.data.object;
-  if (session.payment_status !== 'paid') return new Response('Not paid yet', { status: 200 });
+  // A 100%-off promotion code (e.g. a tester code) makes a $0 checkout, which Stripe marks
+  // "no_payment_required" instead of "paid". Both unlock the pass.
+  if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') {
+    return new Response('Not paid yet', { status: 200 });
+  }
   const account = session.client_reference_id;
   if (!account || !UUID.test(account)) {
     // Paid without an account id (e.g. someone opened the bare payment link). Stripe keeps the record;

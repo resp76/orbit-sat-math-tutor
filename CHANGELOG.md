@@ -2,6 +2,11 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-08 — Promo codes at checkout (free testers)
+
+- The Stripe webhook now unlocks the pass for $0 checkouts (`payment_status = no_payment_required`), so a 100%-off promotion code like a tester code grants the pass the same way a paid checkout does.
+- `docs/PAYMENTS_SETUP.md` has a "Promo codes" section: how to create a limited tester code and turn on "Allow promotion codes" on the Payment Links.
+
 ## 2026-12-06 — Fixes from the December 5 QA report (SL-01 to SL-20)
 
 - Review: "Questions recovered" now counts only questions that were missed and later answered correctly, not first-try correct answers (SL-01).
