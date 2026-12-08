@@ -20,6 +20,18 @@ How the paywall works and how it is set up. Live since 2026-12-03: `config.js` h
 4. Put the two links in `config.js` as `fullPassUrl` and `mathPassUrl`.
 5. Deactivate the old $15 extension link in Stripe. Keep the old $29 link active until the new links are live; after that it can be deactivated too.
 
+## Promo codes (free testers and launch promos)
+
+Both Payment Links have **Allow promotion codes** turned on, so Stripe Checkout shows an "Add promotion code" box. A 100%-off code gives a $0 checkout: Stripe still sends `checkout.session.completed`, with `payment_status = no_payment_required` and `amount_total = 0`, and the webhook unlocks the pass the same way as a paid one (the $0 shows up in `payments`). Testers still need to sign in first and start checkout from the app, so the pass lands on their account.
+
+Setting up a tester code (Stripe dashboard, live mode):
+
+1. Product catalog → Coupons → **Create coupon**: 100% off, duration **Once**. Optionally limit it to the Full SAT product.
+2. On the coupon, **Add promotion code**: code e.g. `BETATEST`, tick **Limit the number of times this code can be redeemed** (e.g. 10) and **Add an expiration date**.
+3. Payment Links → open the Full SAT link (and the Math link, if wanted) → Edit → under Options tick **Allow promotion codes** → Update.
+
+To stop a code early, archive the promotion code in Stripe. Launch promos (e.g. 25% off for Product Hunt) work the same way with a smaller coupon.
+
 ## How a purchase flows
 
 1. The parent taps **Get the Season Pass**. If not signed in, the app asks them to sign in first so the pass lands on their account.
