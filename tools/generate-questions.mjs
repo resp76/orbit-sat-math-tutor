@@ -393,7 +393,7 @@ const T2 = {
     ['Scatterplots and lines of best fit', 'medium', 'Line of best fit: the predicted value is the line’s y-value at a given x, and residual = actual − predicted.', () => {
       const ctx = pick([
         { x: 'Hours studied', y: 'Quiz score', xs: 'hours studied', ys: 'quiz score' },
-        { x: 'Temperature (°F)', y: 'Drinks sold', xs: 'temperature', ys: 'drinks sold' },
+        { x: 'Hours of sunshine', y: 'Drinks sold', xs: 'hours of sunshine', ys: 'drinks sold' },
         { x: 'Weeks of training', y: 'Push-ups', xs: 'weeks of training', ys: 'push-ups' }
       ]);
       const m = pick([2, 3, 4, 5]), b = int(5, 30), points = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(x => [x, m * x + b + int(-4, 4)]);

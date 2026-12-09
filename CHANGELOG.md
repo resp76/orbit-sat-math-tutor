@@ -2,6 +2,19 @@
 
 Newest first. Add an entry for every app change.
 
+## 2026-12-09 — Fixes from the December 7 QA retest (SL-06, SL-20 to SL-27)
+
+- Every missed question now says what the student answered ("You chose B, 800π" or "You entered 4"), in the practice feedback and on every Review card, including diagnostic misses and grid-ins. The tailored note about the mistake still follows when there is one (SL-06).
+- If the student opened the hint, the feedback no longer repeats it as "Remember" (SL-20).
+- Grid-in boxes (practice, diagnostic, timed tests) hold at most 5 characters, or 6 when the first is a minus sign (SL-21).
+- Diagnostic results name every domain tied for the lowest result instead of picking one silently (SL-22).
+- "1 question practiced today" is singular (SL-23).
+- Study history labels misses "Missed" instead of "Review" (SL-24).
+- The onboarding heading is "Let’s find your starting point." instead of a hardcoded 680 goal (SL-25).
+- The drinks-sold scatterplot now uses "Hours of sunshine" (0–10) instead of "Temperature (°F)". Only that label text changed; no question's numbers or ID moved (SL-26).
+- SL-27 checked, no change: the "review N of 4" counter advances after each correct spaced review on or after its due day (`reviewSchedule()` in app.js).
+- Service worker cache is now `orbit-tutor-v11-qa-retest`.
+
 ## 2026-12-08 — Promo codes at checkout (free testers)
 
 - The Stripe webhook now unlocks the pass for $0 checkouts (`payment_status = no_payment_required`), so a 100%-off promotion code like a tester code grants the pass the same way a paid checkout does.
