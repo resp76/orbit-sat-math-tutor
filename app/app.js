@@ -2379,6 +2379,7 @@ let currentUserId = initialUserId();
 let state = loadState();
 let currentQuestion = null;
 let selectedAnswer = null;
+let hintShown = false;
 let questionAnswered = false;
 let questionStartedAt = 0;
 let timerInterval = null;
@@ -2643,6 +2644,7 @@ function chooseQuestion(preferredId = null) {
   }
   currentQuestion = preferredId ? questionById(preferredId) : (candidates.length ? candidates : pool)[Math.floor(Math.random() * (candidates.length || pool.length))];
   selectedAnswer = null;
+  hintShown = false;
   questionAnswered = false;
   questionStartedAt = Date.now();
   state.lastQuestionId = currentQuestion.id;
@@ -2700,6 +2702,7 @@ function showHint() {
   if (!currentQuestion || questionAnswered) return;
   document.querySelector('#question-support').innerHTML = `<div class="hint-box"><strong>Tutor hint:</strong> ${escapeHtml(currentQuestion.hint)}</div>`;
   document.querySelector('#show-hint').disabled = true;
+  hintShown = true;
 }
 
 function submitAnswer() {
@@ -2726,11 +2729,11 @@ function submitAnswer() {
     if (index === currentQuestion.answer) option.classList.add('correct');
     if (index === selectedAnswer && !correct) option.classList.add('incorrect');
   });
-  document.querySelector('#question-support').innerHTML = `<div class="feedback-box ${correct ? 'correct' : 'incorrect'}"><strong>${correct ? 'Correct — check your reasoning below.' : 'Let’s work through it.'}</strong><p>Answer: ${escapeHtml(spr ? currentQuestion.answer : currentQuestion.options[currentQuestion.answer])}</p>${why ? `<p class="mistake-note"><b>About your answer, ${escapeHtml(spr ? response : currentQuestion.options[response])}:</b> ${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(currentQuestion.explanation)}</p>${currentQuestion.rule ? `<p><b>Rule:</b> ${escapeHtml(currentQuestion.rule)}</p>` : `<p><b>Remember:</b> ${escapeHtml(currentQuestion.hint)}</p>`}<label for="reflection">What will you remember next time?</label><textarea id="reflection" rows="2" maxlength="300" placeholder="${isRw() ? 'Example: check whether both sides of a semicolon are complete sentences.' : 'Example: subtract the fixed fee before dividing.'}"></textarea><button class="secondary-button" type="button" id="save-reflection">Save my note</button></div>`;
+  document.querySelector('#question-support').innerHTML = `<div class="feedback-box ${correct ? 'correct' : 'incorrect'}"><strong>${correct ? 'Correct — check your reasoning below.' : 'Let’s work through it.'}</strong><p>Answer: ${escapeHtml(spr ? currentQuestion.answer : currentQuestion.options[currentQuestion.answer])}</p>${correct ? '' : yourAnswerNote(currentQuestion, response, why)}<p>${escapeHtml(currentQuestion.explanation)}</p>${currentQuestion.rule ? `<p><b>Rule:</b> ${escapeHtml(currentQuestion.rule)}</p>` : (hintShown ? '' : `<p><b>Remember:</b> ${escapeHtml(currentQuestion.hint)}</p>`)}<label for="reflection">What will you remember next time?</label><textarea id="reflection" rows="2" maxlength="300" placeholder="${isRw() ? 'Example: check whether both sides of a semicolon are complete sentences.' : 'Example: subtract the fixed fee before dividing.'}"></textarea><button class="secondary-button" type="button" id="save-reflection">Save my note</button></div>`;
   const actions = document.querySelector('.question-actions');
   actions.innerHTML = `<button class="secondary-button" type="button" id="similar-question">Try a similar question</button><button class="primary-button" type="button" id="next-question">Next question →</button>`;
   const today = state.attempts.filter(a => a.source !== 'test' && a.date.slice(0, 10) === todayKey()).length;
-  document.querySelector('#question-support').insertAdjacentHTML('beforeend', `<p class="hint-box">${today} questions practiced today · ${today >= 10 ? 'Daily goal reached. Take a break or keep learning.' : `${10 - today} more to your daily goal of 10.`}</p>`);
+  document.querySelector('#question-support').insertAdjacentHTML('beforeend', `<p class="hint-box">${today} question${today === 1 ? '' : 's'} practiced today · ${today >= 10 ? 'Daily goal reached. Take a break or keep learning.' : `${10 - today} more to your daily goal of 10.`}</p>`);
 }
 
 // Free resources picked from StudentSuite/awesome-study-resources (Mathematics, Statistics, STEM tools).
@@ -2883,7 +2886,7 @@ function renderReview() {
     if (!question) return '';
     const why = mistakeFor(question, attempt.selected), plan = plans.get(question.id);
     const planText = plan ? `${plan.due <= Date.now() ? 'Due for review today' : `Next review ${shortDate(plan.due)}`} · review ${plan.step + 1} of ${REVIEW_INTERVALS.length}` : '';
-    return `<article class="mistake-item"><div><span class="mistake-domain">${DOMAINS[question.domain].name} · ${escapeHtml(question.skill)}${planText ? ` · ${planText}` : ''}</span>${question.passage ? `<details class="review-passage"><summary>Show the text</summary>${passageHtml(question.passage)}</details>` : ''}<h3>${escapeHtml(question.prompt)}</h3>${why ? `<p class="mistake-note"><b>You ${isSpr(question) ? 'entered' : 'chose'} ${escapeHtml(isSpr(question) ? attempt.selected : question.options[attempt.selected])}:</b> ${escapeHtml(why)}</p>` : ''}<p>${escapeHtml(question.explanation)}</p>${question.rule ? `<p><b>Rule:</b> ${escapeHtml(question.rule)}</p>` : ''}${attempt.note ? `<p><b>My takeaway:</b> ${escapeHtml(attempt.note)}</p>` : ''} </div><button class="secondary-button" type="button" data-retry="${question.id}">Retry question</button></article>`;
+    return `<article class="mistake-item"><div><span class="mistake-domain">${DOMAINS[question.domain].name} · ${escapeHtml(question.skill)}${planText ? ` · ${planText}` : ''}</span>${question.passage ? `<details class="review-passage"><summary>Show the text</summary>${passageHtml(question.passage)}</details>` : ''}<h3>${escapeHtml(question.prompt)}</h3>${yourAnswerNote(question, attempt.selected, why)}<p>${escapeHtml(question.explanation)}</p>${question.rule ? `<p><b>Rule:</b> ${escapeHtml(question.rule)}</p>` : ''}${attempt.note ? `<p><b>My takeaway:</b> ${escapeHtml(attempt.note)}</p>` : ''} </div><button class="secondary-button" type="button" data-retry="${question.id}">Retry question</button></article>`;
   }).join('');
 }
 
@@ -2905,7 +2908,7 @@ function renderProgress() {
   const history = [
     ...diagnostic.answers.length ? [{ date: diagnostic.completedAt, name: SUBJECTS[subject].diagnosticName, result: `${diagnostic.answers.filter(item => item.correct).length}/${diagnostic.answers.length}`, good: true }] : [],
     ...state.tests.filter(record => testSubject(record) === subject).slice(-3).reverse().map(record => { const { correct, total } = testScore(record); return { date: record.date, name: record.kind === 'section' ? TEST_SETUP[subject].sectionName : 'Timed practice module', result: `${correct}/${total}`, good: correct / total >= 0.7 }; }),
-    ...attempts.slice(-12).reverse().map(attempt => ({ date: attempt.date, name: questionById(attempt.questionId)?.skill || 'Practice question', result: attempt.correct ? 'Correct' : 'Review', good: attempt.correct }))
+    ...attempts.slice(-12).reverse().map(attempt => ({ date: attempt.date, name: questionById(attempt.questionId)?.skill || 'Practice question', result: attempt.correct ? 'Correct' : 'Missed', good: attempt.correct }))
   ];
   document.querySelector('#history-list').innerHTML = history.length ? history.map(item => `<div class="history-row"><time>${new Date(item.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</time><strong>${escapeHtml(item.name)}</strong><span class="history-result ${item.good ? 'good' : ''}">${item.result}</span></div>`).join('') : '<div class="empty-state">Complete the diagnostic or a practice question to start your history.</div>';
 }
@@ -2969,14 +2972,17 @@ function finishDiagnostic() {
   recordStudy(12);
   saveState();
   const correct = diagnosticAnswers.filter(answer => answer.correct).length, misses = diagnosticAnswers.length - correct;
-  const weakest = Object.keys(DOMAINS).sort((a, b) => {
-    const rate = domain => {
-      const items = diagnosticAnswers.filter(answer => answer.domain === domain);
-      return items.filter(answer => answer.correct).length / items.length;
-    };
-    return rate(a) - rate(b);
-  })[0];
-  document.querySelector('#diagnostic-content').innerHTML = `<div class="diagnostic-results"><span class="eyebrow">Plan calibrated</span><h1 id="diagnostic-title">Your starting path is ready.</h1><div class="diagnostic-score"><strong>${correct}/${diagnosticQuestions.length}</strong><small>diagnostic</small></div><p>Start with <strong>${DOMAINS[weakest].name}</strong>, then build breadth across all four domains.${misses ? ` The ${misses === 1 ? 'question' : `${misses} questions`} you missed ${misses === 1 ? 'is' : 'are'} in Review, and ${misses === 1 ? 'it comes' : 'they come'} back for spaced review tomorrow.` : ''}</p><div class="result-domains">${Object.entries(DOMAINS).map(([id, domain]) => {
+  const rate = domain => {
+    const items = diagnosticAnswers.filter(answer => answer.domain === domain);
+    return items.length ? items.filter(answer => answer.correct).length / items.length : Infinity;
+  };
+  const lowest = Math.min(...Object.keys(DOMAINS).map(rate));
+  // Every domain tied for the lowest result is named, not just the first one (QA SL-22).
+  const weakest = Object.keys(DOMAINS).filter(domain => rate(domain) === lowest);
+  const weakNames = weakest.map(domain => `<strong>${DOMAINS[domain].name}</strong>`);
+  const startWith = weakNames.length === 1 ? `Start with ${weakNames[0]}`
+    : `Start with ${weakNames.slice(0, -1).join(', ')}${weakNames.length > 2 ? ',' : ''} and ${weakNames.at(-1)}, tied for your lowest result`;
+  document.querySelector('#diagnostic-content').innerHTML = `<div class="diagnostic-results"><span class="eyebrow">Plan calibrated</span><h1 id="diagnostic-title">Your starting path is ready.</h1><div class="diagnostic-score"><strong>${correct}/${diagnosticQuestions.length}</strong><small>diagnostic</small></div><p>${startWith}, then build breadth across all four domains.${misses ? ` The ${misses === 1 ? 'question' : `${misses} questions`} you missed ${misses === 1 ? 'is' : 'are'} in Review, and ${misses === 1 ? 'it comes' : 'they come'} back for spaced review tomorrow.` : ''}</p><div class="result-domains">${Object.entries(DOMAINS).map(([id, domain]) => {
     const items = diagnosticAnswers.filter(answer => answer.domain === id);
     const count = items.filter(answer => answer.correct).length;
     return `<div class="result-domain"><strong>${domain.name}</strong><small>${count} of ${items.length} correct</small></div>`;
@@ -3226,6 +3232,14 @@ function mistakeFor(q, response) {
   if (trap) return trap.why;
   if (parsed.decimal !== undefined && !terminates(q.exact[1]) && fillsBox(parsed, q.exact[0] / q.exact[1])) return `Close, but on the SAT a repeating decimal has to fill the answer box. Enter ${q.answer} as a fraction, or use all ${parsed.text.startsWith('-') ? 6 : 5} spaces.`;
   return null;
+}
+
+// The "You chose / You entered" line on every missed question, in practice and in Review (QA SL-06).
+function yourAnswerNote(q, response, why) {
+  if (response === null || response === undefined || response === '') return '';
+  const letters = ['A', 'B', 'C', 'D'];
+  const label = isSpr(q) ? `You entered ${escapeHtml(response)}` : `You chose ${letters[response] ?? ''}${q.options[response] !== undefined ? `, ${escapeHtml(q.options[response])}` : ''}`;
+  return `<p class="mistake-note"><b>${label}${why ? ':' : '.'}</b>${why ? ` ${escapeHtml(why)}` : ''}</p>`;
 }
 
 function sprPreview(input) {
@@ -4019,6 +4033,11 @@ function init() {
     if (['learner-pin', 'pin-setting', 'pin-input'].includes(event.target.id)) {
       event.target.value = event.target.value.replace(/\D/g, '').slice(0, 8);
       event.target.setCustomValidity('');
+    }
+    if (['spr-input', 'diagnostic-spr-input', 'test-spr-input'].includes(event.target.id)) {
+      const raw = event.target.value, max = /^\s*[-−–]/.test(raw) ? 6 : 5;
+      const capped = raw.trimStart().slice(0, max);
+      if (capped !== raw) event.target.value = capped;
     }
     if (event.target.id === 'diagnostic-spr-input') {
       const value = event.target.value.trim(), next = document.querySelector('#diagnostic-next');
